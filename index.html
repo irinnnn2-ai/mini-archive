@@ -480,6 +480,11 @@
 
   .routine[open] > summary::after { transform: rotate(180deg); }
 
+  .routine > summary .emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 15px;
+  }
+
   .routine-meta {
     font-family: var(--sans);
     font-size: 11px;
@@ -724,7 +729,7 @@
 
     <details class="routine" open>
       <summary>
-        🧹 우리 집 청소 루틴
+        <span class="emoji" aria-hidden="true">🧹</span> 우리 집 청소 루틴
         <span class="routine-meta">7개 항목 · 하비 &amp; 미니</span>
       </summary>
       <div class="routine-body">
