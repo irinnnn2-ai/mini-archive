@@ -673,7 +673,8 @@
   "use strict";
 
   var STORE_KEY = "mini-archive.v1";
-  var CATEGORIES = ["노무사 시험", "부동산", "개원 플랜", "자산관리", "기타"];
+  var PRESET_KEY = "mini-archive.presets.v1";
+  var CATEGORIES = ["금융", "집", "노무사 시험", "부동산", "개원 플랜", "자산관리", "기타"];
   var STATUSES = ["관심 / 예정", "진행 중", "완료"];
   var STATUS_NEXT = { "관심 / 예정": "진행 중", "진행 중": "완료", "완료": "관심 / 예정" };
   var STATUS_CLASS = { "관심 / 예정": "s-wish", "진행 중": "s-doing", "완료": "s-done" };
@@ -790,12 +791,123 @@
     ].map(normalize);
   }
 
+  /* 프리셋 목록: 새로 추가된 카테고리의 기본 항목. id가 고정되어 있어
+     한 번 주입된 항목은 다시 생기지 않습니다(지우거나 고쳐도 유지). */
+  var PRESETS = [
+    {
+      id: "preset-fin-1",
+      title: "[카드 분산] 공통·고정비 카드 (통신비·보험 등)",
+      category: "금융",
+      status: "진행 중",
+      memo: "통신비·민간보험 등 고정비 집중 결제, 전월 실적 제외 항목(관리비·렌털·4대보험 등) 체크"
+    },
+    {
+      id: "preset-fin-2",
+      title: "[카드 분산] 개인 메인 카드 (일상 소비·주유·관리비)",
+      category: "금융",
+      status: "진행 중",
+      memo: "주유·관리비·일상 지출용 메인 카드(예: 신한 Deep Oil 등) 전월 실적 구간 및 혜택 효율 점검"
+    },
+    {
+      id: "preset-fin-3",
+      title: "[카드 분산] 철도·교통·외식 특화 카드 비교",
+      category: "금융",
+      status: "관심 / 예정",
+      memo: "KTX·택시·고속버스·외식 비중 및 연회비·플랫폼 신규 가입 캐시백 기준 비교"
+    },
+    {
+      id: "preset-fin-4",
+      title: "[소비 절감] 미사용 카드 정리 및 해지 전 체크",
+      category: "금융",
+      status: "관심 / 예정",
+      memo: "남은 할부 잔액, 일할 정산 통신비, 묶여 있는 정기결제 확인 후 해지"
+    },
+    {
+      id: "preset-fin-5",
+      title: "[소비 절감] 정기구독·멤버십·통신요금 점검",
+      category: "금융",
+      status: "진행 중",
+      memo: "OTT·유료 멤버십 혜택 대비 유지 여부, 알뜰폰 요금제·결합할인 비교"
+    },
+    {
+      id: "preset-home-1",
+      title: "[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
+      category: "집",
+      status: "관심 / 예정",
+      memo: "카올린·이산화규소 미세 연마 크림. 탄 냄비·인덕션 탄 자국·수전 찌든 물때용(타올로 문질러 헹굼)"
+    },
+    {
+      id: "preset-home-2",
+      title: "[청소용품] 대쉬 워터팝·매직팝 vs 쿼시 롤티슈 비교",
+      category: "집",
+      status: "관심 / 예정",
+      memo: "대쉬: 뿌려 녹이는 물때(산성·대리석 주의)/기름때 스프레이 / 쿼시: 일상 먼지·가벼운 기름때 수시 닦기용"
+    },
+    {
+      id: "preset-home-3",
+      title: "[가구·관리] 패브릭 소파 관리 및 교체 기준",
+      category: "집",
+      status: "진행 중",
+      memo: "직조 패브릭(세탁기 불가, 펫 브러시·보풀제거기·방수 패드 활용) vs 아쿠아텍스 비교, 이사 시 교체 검토"
+    },
+    {
+      id: "preset-home-4",
+      title: "[생활용품] 위시리스트·구매 비교 목록",
+      category: "집",
+      status: "관심 / 예정",
+      memo: "화이트 1구 인덕션(화력·크기·최저가 비교), 데일리 쿠션 등 구매 보류/비교 항목 관리"
+    },
+    {
+      id: "preset-home-5",
+      title: "[재고관리] 생필품·반려동물·영양제 리필 주기",
+      category: "집",
+      status: "관심 / 예정",
+      memo: "배변패드·물티슈·세정제·영양제 등 떨어지기 전 체크 및 최저가 재주문 메모"
+    }
+  ];
+
+  function readInjectedIds() {
+    var raw = null;
+    try { raw = localStorage.getItem(PRESET_KEY); } catch (err) { raw = null; }
+    if (!raw) return [];
+    try {
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter(function (v) { return typeof v === "string"; }) : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  /* 아직 한 번도 주입되지 않은 프리셋만 기존 목록에 더합니다.
+     주입한 id는 따로 남겨, 사용자가 지우거나 수정한 항목이 되살아나지 않게 합니다. */
+  function mergePresets() {
+    var injected = readInjectedIds();
+    var changed = false;
+    var base = Date.now();
+
+    PRESETS.forEach(function (preset, index) {
+      if (injected.indexOf(preset.id) >= 0) return;
+      injected.push(preset.id);
+      changed = true;
+      if (findItem(preset.id)) return; /* 이미 같은 id가 있으면 건너뜀 */
+      var copy = normalize(preset);
+      copy.id = preset.id;
+      copy.createdAt = base - index * 1000;
+      copy.updatedAt = copy.createdAt;
+      items.push(copy);
+    });
+
+    if (!changed) return;
+    try { localStorage.setItem(PRESET_KEY, JSON.stringify(injected)); } catch (err) { /* 저장 실패 시 다음 방문에 다시 시도 */ }
+    save();
+  }
+
   function load() {
     var raw = null;
     try { raw = localStorage.getItem(STORE_KEY); } catch (err) { raw = null; }
     if (!raw) {
       items = seed();
-      save();
+      mergePresets();
       return;
     }
     try {
@@ -805,6 +917,7 @@
     } catch (err) {
       items = seed();
     }
+    mergePresets();
   }
 
   function save() {
