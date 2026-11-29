@@ -131,32 +131,23 @@
     margin-bottom: 9px;
   }
 
-  .briefing-kicker {
-    margin: 0 0 4px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: var(--clay);
+  .briefing-sun {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    margin-right: 7px;
+    font-size: 15px;
+    vertical-align: 1px;
   }
 
   .briefing-label {
     margin: 0;
     font-family: var(--sans);
-    font-size: 16.5px;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1.35;
     letter-spacing: 0;
   }
 
   .briefing-label .ko { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
-
-  .briefing-stamp {
-    flex: 0 0 auto;
-    font-size: 11.5px;
-    color: #b0a79c;
-    letter-spacing: .04em;
-  }
 
   .briefing-body {
     font-size: 14.5px;
@@ -166,6 +157,15 @@
   }
 
   .briefing-body p { margin: 0 0 9px; }
+  .briefing-body > p > strong:first-child {
+    display: inline-block;
+    margin-bottom: 1px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
   .briefing-hint { font-size: 12.5px; color: #a49b8f; letter-spacing: .01em; }
   .briefing-body p:last-child { margin-bottom: 0; }
   .briefing-body ul, .briefing-body ol { margin: 6px 0 9px; padding-left: 18px; }
@@ -756,11 +756,7 @@
 
     <section class="briefing" aria-labelledby="briefingLabel">
       <div class="briefing-head">
-        <div>
-          <p class="briefing-kicker">Morning Briefing · 아침 브리핑</p>
-          <h2 class="briefing-label" id="briefingLabel">Today's Morning Briefing<span class="ko">오늘의 아침 브리핑</span></h2>
-        </div>
-        <span class="briefing-stamp" id="briefingStamp"></span>
+        <h2 class="briefing-label" id="briefingLabel"><span class="briefing-sun" aria-hidden="true">☀️</span>Morning Briefing<span class="ko">오늘의 아침 브리핑</span></h2>
       </div>
       <!-- MORNING_BRIEFING_START -->
       <div class="briefing-body" id="morningBriefing">
@@ -1722,8 +1718,6 @@
   document.getElementById("dateline").innerHTML =
     '<span lang="en">' + esc(new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(now)) + "</span>" +
     '<span class="ko" lang="ko">' + esc(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(now)) + "</span>";
-  document.getElementById("briefingStamp").textContent =
-    new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(now);
 
   fillSelects();
   load();
