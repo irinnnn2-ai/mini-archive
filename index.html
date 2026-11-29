@@ -6,18 +6,11 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="googlebot" content="noindex, nofollow" />
 <meta name="theme-color" content="#faf7f0" />
-<title>미니의 스크랩 아카이브</title>
-<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin />
+<title>MINI'S ARCHIVE · 미니의 스크랩 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-  /* 제목용 귀여운 폰트: 카페24 써라운드 에어 (눈누 CDN, 얇은 버전) */
-  @font-face {
-    font-family: 'Cafe24SsurroundAir';
-    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-  }
-
   *, *::before, *::after { box-sizing: border-box; }
 
   :root {
@@ -32,9 +25,8 @@
     --clay: #a2674a;
     --radius: 14px;
     --shadow: 0 1px 2px rgba(60, 50, 35, .04), 0 10px 24px -18px rgba(60, 50, 35, .45);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Nanum Myeongjo", "Noto Serif KR", serif;
-    --title-font: "Cafe24SsurroundAir", "Cafe24 Ssurround air", "Cafe24 SsurroundAir", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    --sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --display: "Baloo 2", "Pretendard", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
   }
 
   html { -webkit-text-size-adjust: 100%; }
@@ -69,30 +61,47 @@
   }
 
   .kicker {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: .3em;
+    letter-spacing: .28em;
     text-transform: uppercase;
     color: var(--clay);
   }
 
+  .kicker .kicker-ko { letter-spacing: .02em; font-weight: 600; color: #b08b70; text-transform: none; }
+
   .masthead h1 {
     margin: 0;
-    font-family: var(--title-font);
-    font-size: clamp(26px, 6.9vw, 34px);
-    font-weight: 400;
-    line-height: 1.36;
-    letter-spacing: .01em;
+    font-family: var(--display);
+    font-size: clamp(30px, 8.6vw, 40px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: .005em;
+    text-transform: uppercase;
+    color: var(--ink);
     word-break: keep-all;
   }
 
+  .masthead-sub {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #9b9285;
+    letter-spacing: .01em;
+  }
+
   .dateline {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
     margin: 9px 0 0;
     font-size: 12.5px;
     color: var(--muted);
     letter-spacing: .02em;
   }
+
+  .dateline .ko { font-size: 11.5px; color: #ada59a; }
 
   /* ── morning briefing ───────────────────── */
   .briefing {
@@ -116,7 +125,7 @@
 
   .briefing-head {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 9px;
@@ -126,19 +135,21 @@
     margin: 0 0 4px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: .24em;
+    letter-spacing: .22em;
     text-transform: uppercase;
     color: var(--clay);
   }
 
   .briefing-label {
     margin: 0;
-    font-family: var(--title-font);
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.45;
-    letter-spacing: .02em;
+    font-family: var(--sans);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
   }
+
+  .briefing-label .ko { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 
   .briefing-stamp {
     flex: 0 0 auto;
@@ -222,6 +233,7 @@
   .btn-primary:hover { background: #35322b; }
   .btn-ghost { background: transparent; border-color: var(--sand-deep); color: var(--ink-soft); }
   .btn-ghost:hover { background: rgba(239, 229, 213, .5); }
+  .btn .btn-ko { font-size: 11.5px; font-weight: 500; opacity: .78; }
 
   .chip-row {
     display: flex;
@@ -237,17 +249,25 @@
   .chip {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     flex: 0 0 auto;
     font: inherit;
     font-size: 12.5px;
-    padding: 6px 12px;
+    line-height: 1.18;
+    padding: 6px 12px 5px;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--paper);
     color: var(--muted);
     cursor: pointer;
+    text-align: left;
     transition: background-color .15s, color .15s, border-color .15s;
   }
+
+  .chip-labels { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+  .chip .c-en { font-size: 12.5px; font-weight: 600; }
+  .chip .c-ko { font-size: 10px; font-weight: 500; opacity: .78; letter-spacing: 0; }
+  .chip-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
 
   .chip:hover { border-color: var(--sand-deep); color: var(--ink-soft); }
 
@@ -259,18 +279,6 @@
 
   .chip-row--status .chip[aria-pressed="true"] { background: var(--ink-soft); border-color: var(--ink-soft); }
 
-  .chip--wish::before,
-  .chip--doing::before,
-  .chip--done::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    margin-right: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: .7;
-  }
-
   .chip--wish { color: #96713c; }
   .chip--doing { color: #526d56; }
   .chip--done { color: #8d8579; }
@@ -279,22 +287,23 @@
   .chip--doing[aria-pressed="true"],
   .chip--done[aria-pressed="true"] { color: #fbf7ef; }
 
-  .chip--wish[aria-pressed="true"]::before,
-  .chip--doing[aria-pressed="true"]::before,
-  .chip--done[aria-pressed="true"]::before { opacity: .9; }
+  .chip--wish[aria-pressed="true"] .chip-dot,
+  .chip--doing[aria-pressed="true"] .chip-dot,
+  .chip--done[aria-pressed="true"] .chip-dot { opacity: .9; }
 
   /* ── summary & grid ─────────────────────── */
   .summary {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
+    flex-direction: column;
+    gap: 1px;
     margin: 0 0 12px;
     font-size: 12.5px;
     color: var(--muted);
   }
 
-  .summary .count { font-weight: 600; color: var(--ink-soft); }
+  .summary .count { font-weight: 700; color: var(--ink-soft); letter-spacing: .01em; }
+  .summary .sum-ko { font-size: 11.5px; color: #a49b8f; }
+  .summary .sum-filter { margin-top: 2px; font-size: 11px; color: #a49b8f; }
 
   .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
@@ -331,10 +340,19 @@
     text-transform: uppercase;
   }
 
+  .tag .tag-ko {
+    margin-left: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #ab9d8a;
+  }
+
   .status-chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     font: inherit;
     font-size: 11.5px;
     font-weight: 600;
@@ -355,25 +373,32 @@
     opacity: .8;
   }
 
+  .status-chip .st-en { font-weight: 700; letter-spacing: .01em; }
+  .status-chip .st-ko { font-size: 10px; font-weight: 500; opacity: .78; }
+
   .s-wish { color: #8a6a3d; background: #fdf7ea; border-color: #e9dcc4; }
   .s-doing { color: #4c6952; background: #f3f7f0; border-color: #d9e4d4; }
   .s-done { color: #948b7f; background: #f7f5f0; border-color: #e6e1d8; }
 
   .card-title {
     margin: 0;
-    font-family: var(--title-font);
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: .005em;
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.34;
+    letter-spacing: 0;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
-  .card-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+  .card-title .t-en { display: block; font-weight: 700; }
+  .card-title .t-ko { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; color: #7d7468; }
+
+  .card-title a { display: block; color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
   .card-title a:hover { border-bottom-color: var(--sand-deep); }
 
   .card.is-done .card-title { color: var(--muted); }
+  .card.is-done .card-title .t-ko { color: #9d978c; }
 
   .memo {
     display: block;
@@ -382,7 +407,7 @@
     padding: 6px 7px 6px 10px;
     font: inherit;
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.55;
     text-align: left;
     color: var(--ink-soft);
     background: transparent;
@@ -395,19 +420,26 @@
     transition: background-color .15s, border-color .15s;
   }
 
+  .memo .m-en { display: block; }
+  .memo .m-ko { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: #908778; }
+
   .memo:hover { background: rgba(239, 229, 213, .38); border-left-color: var(--sand-deep); }
   .memo--empty { color: #aca398; font-style: italic; }
 
   .memo-input {
+    display: block;
     width: 100%;
-    padding: 6px 9px;
+    min-height: 58px;
+    padding: 7px 9px;
     font: inherit;
     font-size: 13.5px;
+    line-height: 1.55;
     color: var(--ink);
     background: #fff;
     border: 1px solid var(--sand-deep);
     border-radius: 6px;
     outline: none;
+    resize: vertical;
     box-shadow: 0 0 0 3px rgba(162, 103, 74, .08);
   }
 
@@ -424,6 +456,7 @@
   }
 
   .card-actions { display: flex; gap: 2px; }
+  .card-foot .b-ko { margin-left: 3px; font-size: 10.5px; font-weight: 500; opacity: .75; }
 
   .icon-btn {
     font: inherit;
@@ -436,6 +469,8 @@
     cursor: pointer;
     transition: background-color .15s, color .15s;
   }
+
+  .icon-btn .b-ko { font-size: 11px; opacity: .72; margin-left: 2px; }
 
   .icon-btn:hover { background: rgba(239, 229, 213, .62); color: var(--ink); }
   .icon-btn--danger:hover { background: #fbf0ec; color: #a4452f; }
@@ -453,7 +488,8 @@
     word-break: keep-all;
   }
 
-  .empty strong { display: block; margin-bottom: 4px; font-family: var(--title-font); font-size: 17.5px; font-weight: 400; letter-spacing: .01em; color: var(--ink-soft); }
+  .empty strong { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: 16.5px; font-weight: 700; letter-spacing: 0; color: var(--ink-soft); }
+  .empty .empty-ko { display: block; margin-bottom: 8px; font-size: 12.5px; font-weight: 600; color: #9d978c; }
 
   /* ── house cleaning routine ─────────────── */
   .routine {
@@ -472,11 +508,11 @@
     padding: 13px 16px;
     cursor: pointer;
     list-style: none;
-    font-family: var(--title-font);
+    font-family: var(--sans);
     font-size: 16.5px;
-    font-weight: 400;
-    line-height: 1.42;
-    letter-spacing: .01em;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
     color: var(--ink);
     background: linear-gradient(180deg, rgba(255, 253, 248, 0) 0%, rgba(239, 229, 213, .3) 100%);
   }
@@ -485,7 +521,7 @@
 
   .routine > summary::after {
     content: "▾";
-    margin-left: auto;
+    margin-left: 8px;
     font-size: 11px;
     color: var(--muted);
     transition: transform .18s ease;
@@ -498,14 +534,21 @@
     font-size: 15px;
   }
 
+  .routine-title { display: flex; flex-direction: column; gap: 1px; }
+  .routine-title .en { font-size: 16.5px; font-weight: 700; }
+  .routine-title .ko { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
   .routine-meta {
+    margin-left: auto;
     font-family: var(--sans);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: .02em;
+    line-height: 1.4;
     color: #a49b8f;
-    white-space: nowrap;
+    text-align: right;
   }
+  .routine-meta .ko { display: block; font-size: 10.5px; color: #b3aa9f; }
 
   .routine-body { padding: 2px 14px 15px; }
 
@@ -516,6 +559,7 @@
     color: #ada59a;
     word-break: keep-all;
   }
+  .routine-hint .ko { display: block; color: #b7afa4; }
 
   .routine-scroll {
     overflow-x: auto;
@@ -527,10 +571,10 @@
 
   .routine-table {
     width: 100%;
-    min-width: 540px;
+    min-width: 700px;
     border-collapse: collapse;
     font-size: 12.5px;
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--ink-soft);
   }
 
@@ -546,12 +590,15 @@
   .routine-table thead th {
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: .05em;
+    letter-spacing: .04em;
     color: var(--ink-soft);
     white-space: nowrap;
     background: rgba(239, 229, 213, .55);
     border-bottom: 1px solid var(--sand-deep);
   }
+
+  .routine-table thead th .en { display: block; font-weight: 700; }
+  .routine-table thead th .ko { display: block; margin-top: 1px; font-size: 10px; font-weight: 600; letter-spacing: 0; color: #a89d8c; }
 
   .routine-table tbody th {
     padding-left: 12px;
@@ -559,6 +606,10 @@
     color: var(--ink);
     white-space: nowrap;
   }
+
+  .routine-table .en { display: block; font-weight: 500; color: var(--ink-soft); }
+  .routine-table .ko { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+  .routine-table tbody th .en { font-weight: 700; color: var(--ink); }
 
   .routine-table tbody tr:nth-child(even) { background: rgba(250, 247, 240, .62); }
 
@@ -574,6 +625,8 @@
     font-weight: 600;
     white-space: nowrap;
   }
+
+  .who .who-ko { margin-left: 4px; font-size: 10px; font-weight: 500; opacity: .75; }
 
   .who--mini { color: #8a5a3f; background: #fbf0e7; border: 1px solid #f0e0d2; }
   .who--habi { color: #4c6952; background: #f1f6ee; border: 1px solid #dde7d8; }
@@ -592,6 +645,7 @@
   .foot-actions .btn { font-size: 12.5px; padding: 9px 14px; }
 
   .foot-note { margin: 0; font-size: 11.5px; line-height: 1.75; color: #ada59a; word-break: keep-all; }
+  .foot-note .ko { display: block; margin-top: 2px; color: #b7afa4; }
 
   /* ── modal ──────────────────────────────── */
   .modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
@@ -622,17 +676,19 @@
 
   .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 
-  .sheet-head h2 { margin: 0; font-family: var(--title-font); font-size: 19.5px; font-weight: 400; line-height: 1.4; letter-spacing: .005em; }
+  .sheet-head h2 { margin: 0; font-family: var(--sans); font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
+  .sheet-head h2 .ko { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 
   .sheet-close { font: inherit; font-size: 16px; line-height: 1; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
   .sheet-close:hover { background: rgba(239, 229, 213, .6); color: var(--ink); }
 
   .field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
 
-  .field > span { font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .02em; }
+  .field > span { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: .02em; }
+  .field > span .f-ko { font-weight: 500; color: #a49b8f; }
   .field em { margin-left: 4px; font-style: normal; font-size: 11px; font-weight: 500; color: #b3aa9f; }
 
-  .field input, .field select {
+  .field input, .field select, .field textarea {
     width: 100%;
     padding: 11px 12px;
     font: inherit;
@@ -645,8 +701,13 @@
     transition: border-color .15s, box-shadow .15s;
   }
 
-  .field input:focus, .field select:focus { border-color: var(--sand-deep); box-shadow: 0 0 0 3px rgba(162, 103, 74, .09); }
-  .field input::placeholder { color: #b6ada2; }
+  .field textarea { line-height: 1.55; resize: vertical; min-height: 62px; }
+
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sand-deep); box-shadow: 0 0 0 3px rgba(162, 103, 74, .09); }
+  .field input::placeholder, .field textarea::placeholder { color: #b6ada2; }
+
+  .field-hint { margin: -2px 0 0; font-size: 11px; line-height: 1.5; color: #b0a79b; }
+  .field-hint .ko { display: block; }
 
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -687,16 +748,17 @@
 <body>
   <div class="wrap">
     <header class="masthead">
-      <p class="kicker">Personal Archive</p>
-      <h1>미니의 스크랩 아카이브</h1>
+      <p class="kicker">Personal Archive <span class="kicker-ko">· 개인 아카이브</span></p>
+      <h1>MINI'S ARCHIVE</h1>
+      <p class="masthead-sub">미니의 스크랩 아카이브 · 기록과 정리</p>
       <p class="dateline" id="dateline"></p>
     </header>
 
     <section class="briefing" aria-labelledby="briefingLabel">
       <div class="briefing-head">
         <div>
-          <p class="briefing-kicker">Morning Briefing</p>
-          <h2 class="briefing-label" id="briefingLabel">오늘의 아침 브리핑</h2>
+          <p class="briefing-kicker">Morning Briefing · 아침 브리핑</p>
+          <h2 class="briefing-label" id="briefingLabel">Today's Morning Briefing<span class="ko">오늘의 아침 브리핑</span></h2>
         </div>
         <span class="briefing-stamp" id="briefingStamp"></span>
       </div>
@@ -727,13 +789,13 @@
             <circle cx="7" cy="7" r="4.6"></circle>
             <line x1="10.6" y1="10.6" x2="14" y2="14" stroke-linecap="round"></line>
           </svg>
-          <span class="sr-only">검색</span>
-          <input id="searchInput" type="search" placeholder="제목·메모 검색" autocomplete="off" />
+          <span class="sr-only">Search · 검색</span>
+          <input id="searchInput" type="search" placeholder="Search title · memo / 제목·메모 검색" autocomplete="off" />
         </label>
-        <button class="btn btn-primary" id="openAdd" type="button">＋ 추가</button>
+        <button class="btn btn-primary" id="openAdd" type="button">＋ Add<span class="btn-ko"> · 추가</span></button>
       </div>
-      <div class="chip-row" id="categoryChips" role="group" aria-label="카테고리 필터"></div>
-      <div class="chip-row chip-row--status" id="statusChips" role="group" aria-label="상태 필터"></div>
+      <div class="chip-row" id="categoryChips" role="group" aria-label="Category filter · 카테고리 필터"></div>
+      <div class="chip-row chip-row--status" id="statusChips" role="group" aria-label="Status filter · 상태 필터"></div>
     </div>
 
     <p class="summary" id="summary"></p>
@@ -742,76 +804,81 @@
 
     <details class="routine" open>
       <summary>
-        <span class="emoji" aria-hidden="true">🧹</span> 우리 집 청소 루틴
-        <span class="routine-meta">9개 항목 · 하비 &amp; 미니</span>
+        <span class="emoji" aria-hidden="true">🧹</span>
+        <span class="routine-title">
+          <span class="en">Home Cleaning Routine</span>
+          <span class="ko">우리 집 청소 루틴</span>
+        </span>
+        <span class="routine-meta">9 items · Habi &amp; Mini<span class="ko">9개 항목 · 하비 &amp; 미니</span></span>
       </summary>
       <div class="routine-body">
-        <p class="routine-hint">평소 실시 주기와 최근 기록이에요. 표는 옆으로 넘겨 볼 수 있어요.</p>
+        <p class="routine-hint">Usual frequency and recent records. Scroll the table sideways.
+          <span class="ko">평소 실시 주기와 최근 기록이에요. 표는 옆으로 넘겨 볼 수 있어요.</span></p>
         <div class="routine-scroll">
           <table class="routine-table">
-            <caption class="sr-only">우리 집 청소 항목별 평균 실시 주기, 담당자, 방법과 최근 기록</caption>
+            <caption class="sr-only">Cleaning routine by area: usual frequency, who does it, method and latest record · 우리 집 청소 항목별 평균 실시 주기, 담당자, 방법과 최근 기록</caption>
             <thead>
               <tr>
-                <th scope="col">구역 / 항목</th>
-                <th scope="col">평균 주기</th>
-                <th scope="col">담당</th>
-                <th scope="col">방법 · 최근 기록</th>
+                <th scope="col"><span class="en" lang="en">Area / Item</span><span class="ko" lang="ko">구역 · 항목</span></th>
+                <th scope="col"><span class="en" lang="en">Frequency</span><span class="ko" lang="ko">평균 주기</span></th>
+                <th scope="col"><span class="en" lang="en">Who</span><span class="ko" lang="ko">담당</span></th>
+                <th scope="col"><span class="en" lang="en">Method · Recent</span><span class="ko" lang="ko">방법 · 최근 기록</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">세탁기 돌리기</th>
-                <td>주 1회 (목)</td>
-                <td><span class="who who--habi">하비</span></td>
-                <td>매주 목요일 정기 루틴</td>
+                <th scope="row"><span class="en" lang="en">Laundry (washing machine)</span><span class="ko" lang="ko">세탁기 돌리기</span></th>
+                <td><span class="en" lang="en">Weekly (Thu)</span><span class="ko" lang="ko">주 1회 (목)</span></td>
+                <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
+                <td><span class="en" lang="en">Regular routine every Thursday</span><span class="ko" lang="ko">매주 목요일 정기 루틴</span></td>
               </tr>
               <tr>
-                <th scope="row">분리수거</th>
-                <td>주 1회 (목, 필요 시 일)</td>
-                <td><span class="who who--habi">하비</span></td>
-                <td>주 1회 목(필요 시 일) · 최근 11/29(일) 하비·미니 함께 완료</td>
+                <th scope="row"><span class="en" lang="en">Recycling sorting</span><span class="ko" lang="ko">분리수거</span></th>
+                <td><span class="en" lang="en">Weekly (Thu; Sun if needed)</span><span class="ko" lang="ko">주 1회 (목, 필요 시 일)</span></td>
+                <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
+                <td><span class="en" lang="en">Weekly on Thu (Sun if needed) · Last done 11/29 (Sun), Habi &amp; Mini together</span><span class="ko" lang="ko">주 1회 목(필요 시 일) · 최근 11/29(일) 하비·미니 함께 완료</span></td>
               </tr>
               <tr>
-                <th scope="row">청소기 돌리기</th>
-                <td>주 2회 (목·일)</td>
-                <td><span class="who who--habi">하비</span></td>
-                <td>목·일 정기 루틴 · 최근 11/29(일) 완료</td>
+                <th scope="row"><span class="en" lang="en">Vacuuming</span><span class="ko" lang="ko">청소기 돌리기</span></th>
+                <td><span class="en" lang="en">Twice a week (Thu · Sun)</span><span class="ko" lang="ko">주 2회 (목·일)</span></td>
+                <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
+                <td><span class="en" lang="en">Regular routine on Thu &amp; Sun · Last done 11/29 (Sun)</span><span class="ko" lang="ko">목·일 정기 루틴 · 최근 11/29(일) 완료</span></td>
               </tr>
               <tr>
-                <th scope="row">물걸레질</th>
-                <td>주 1회 (일)</td>
-                <td><span class="who who--habi">하비</span></td>
-                <td>일요일 청소기 직후 실시</td>
+                <th scope="row"><span class="en" lang="en">Mopping</span><span class="ko" lang="ko">물걸레질</span></th>
+                <td><span class="en" lang="en">Weekly (Sun)</span><span class="ko" lang="ko">주 1회 (일)</span></td>
+                <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
+                <td><span class="en" lang="en">Right after vacuuming on Sundays</span><span class="ko" lang="ko">일요일 청소기 직후 실시</span></td>
               </tr>
               <tr>
-                <th scope="row">음식물 쓰레기</th>
-                <td>주 1~2회 (목·필요 시 일)</td>
-                <td><span class="who who--habi">하비</span><span class="who who--mini">미니</span></td>
-                <td>① 냉장고→미닉스·③ 배출: 하비 / ② 건조분 옮기기: 미니</td>
+                <th scope="row"><span class="en" lang="en">Food waste</span><span class="ko" lang="ko">음식물 쓰레기</span></th>
+                <td><span class="en" lang="en">1–2 times a week (Thu; Sun if needed)</span><span class="ko" lang="ko">주 1~2회 (목·필요 시 일)</span></td>
+                <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
+                <td><span class="en" lang="en">① Fridge → Minix, ③ take out: Habi / ② move dried bits: Mini</span><span class="ko" lang="ko">① 냉장고→미닉스·③ 배출: 하비 / ② 건조분 옮기기: 미니</span></td>
               </tr>
               <tr>
-                <th scope="row">반려견 배변판 세척</th>
-                <td>3일 주기</td>
-                <td><span class="who who--habi">하비</span></td>
-                <td>11/27(금) 완료 · 다음 11/30(월) 예정</td>
+                <th scope="row"><span class="en" lang="en">Dog potty tray wash</span><span class="ko" lang="ko">반려견 배변판 세척</span></th>
+                <td><span class="en" lang="en">Every 3 days</span><span class="ko" lang="ko">3일 주기</span></td>
+                <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
+                <td><span class="en" lang="en">Done 11/27 (Fri) · Next 11/30 (Mon)</span><span class="ko" lang="ko">11/27(금) 완료 · 다음 11/30(월) 예정</span></td>
               </tr>
               <tr>
-                <th scope="row">소파 쿠션 보풀 제거</th>
-                <td>비정기 (필요 시)</td>
-                <td><span class="who who--mini">미니</span></td>
-                <td>보풀제거기 사용 · 최근 11/29(일) 완료</td>
+                <th scope="row"><span class="en" lang="en">Sofa cushion lint removal</span><span class="ko" lang="ko">소파 쿠션 보풀 제거</span></th>
+                <td><span class="en" lang="en">As needed</span><span class="ko" lang="ko">비정기 (필요 시)</span></td>
+                <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
+                <td><span class="en" lang="en">Using a lint remover · Last done 11/29 (Sun)</span><span class="ko" lang="ko">보풀제거기 사용 · 최근 11/29(일) 완료</span></td>
               </tr>
               <tr>
-                <th scope="row">이불·매트리스 시트 세탁</th>
-                <td>월 1~2회 (비정기)</td>
-                <td><span class="who who--mini">미니</span></td>
-                <td>최근 11/28(토) 완료</td>
+                <th scope="row"><span class="en" lang="en">Duvet &amp; mattress sheet laundry</span><span class="ko" lang="ko">이불·매트리스 시트 세탁</span></th>
+                <td><span class="en" lang="en">1–2 times a month (as needed)</span><span class="ko" lang="ko">월 1~2회 (비정기)</span></td>
+                <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
+                <td><span class="en" lang="en">Last done 11/28 (Sat)</span><span class="ko" lang="ko">최근 11/28(토) 완료</span></td>
               </tr>
               <tr>
-                <th scope="row">베개커버 세탁</th>
-                <td>주 1~2회</td>
-                <td><span class="who who--mini">미니</span></td>
-                <td>12월 첫째 주 주말(12/5~6) 예정</td>
+                <th scope="row"><span class="en" lang="en">Pillowcase laundry</span><span class="ko" lang="ko">베개커버 세탁</span></th>
+                <td><span class="en" lang="en">1–2 times a week</span><span class="ko" lang="ko">주 1~2회</span></td>
+                <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
+                <td><span class="en" lang="en">Planned for the first weekend of December (12/5–6)</span><span class="ko" lang="ko">12월 첫째 주 주말(12/5~6) 예정</span></td>
               </tr>
             </tbody>
           </table>
@@ -821,13 +888,15 @@
 
     <footer class="foot">
       <div class="foot-actions">
-        <button class="btn btn-ghost" id="exportBtn" type="button">JSON 내보내기</button>
-        <label class="btn btn-ghost" for="importFile">JSON 불러오기</label>
+        <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON<span class="btn-ko"> · 내보내기</span></button>
+        <label class="btn btn-ghost" for="importFile">Import JSON<span class="btn-ko"> · 불러오기</span></label>
         <input id="importFile" type="file" accept="application/json,.json" hidden />
       </div>
       <p class="foot-note">
-        기록은 이 브라우저에 자동으로 저장돼요. 기기를 바꾸거나 백업하려면 ‘JSON 내보내기’로 파일을 받아 두세요.
-        이 페이지는 검색엔진에 노출되지 않도록 설정되어 있습니다.
+        Records are saved automatically in this browser. To switch devices or back up, use “Export JSON” to download a file.
+        <span class="ko">기록은 이 브라우저에 자동으로 저장돼요. 기기를 바꾸거나 백업하려면 ‘JSON 내보내기’로 파일을 받아 두세요.</span>
+        This page is set so search engines do not index it.
+        <span class="ko">이 페이지는 검색엔진에 노출되지 않도록 설정되어 있습니다.</span>
       </p>
     </footer>
   </div>
@@ -836,39 +905,41 @@
     <div class="modal-backdrop" data-close></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="sheet-head">
-        <h2 id="modalTitle">새 항목</h2>
-        <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+        <h2 id="modalTitle">New Item<span class="ko">새 항목</span></h2>
+        <button class="sheet-close" type="button" data-close aria-label="Close · 닫기">✕</button>
       </div>
       <form id="itemForm" novalidate>
         <label class="field">
-          <span>제목</span>
-          <input id="fTitle" maxlength="120" placeholder="예: 주간 학습 계획 체크하기" required />
+          <span>Title <span class="f-ko">· 제목</span></span>
+          <textarea id="fTitle" rows="2" maxlength="260" placeholder="e.g. Weekly study plan / 예: 주간 학습 계획 체크하기" required></textarea>
         </label>
+        <p class="field-hint">English on the first line, Korean below — either alone is fine.
+          <span class="ko">첫 줄 영어, 다음 줄 국문. 하나만 써도 괜찮아요.</span></p>
         <div class="field-row">
           <label class="field">
-            <span>카테고리</span>
+            <span>Category <span class="f-ko">· 카테고리</span></span>
             <select id="fCategory"></select>
           </label>
           <label class="field">
-            <span>상태</span>
+            <span>Status <span class="f-ko">· 상태</span></span>
             <select id="fStatus"></select>
           </label>
         </div>
         <label class="field">
-          <span>링크 URL <em>선택</em></span>
+          <span>Link URL <span class="f-ko">· 링크 주소</span> <em>optional · 선택</em></span>
           <input id="fUrl" type="url" inputmode="url" placeholder="https://" />
         </label>
         <label class="field">
-          <span>썸네일 이미지 URL <em>선택</em></span>
+          <span>Thumbnail image URL <span class="f-ko">· 썸네일 주소</span> <em>optional · 선택</em></span>
           <input id="fThumb" type="url" inputmode="url" placeholder="https://" />
         </label>
         <label class="field">
-          <span>한 줄 메모 <em>선택</em></span>
-          <input id="fMemo" maxlength="140" placeholder="예: 이번 주 목표 정리 / 확인할 조건 메모" />
+          <span>Memo <span class="f-ko">· 메모</span> <em>optional · 선택</em></span>
+          <textarea id="fMemo" rows="2" maxlength="600" placeholder="e.g. What to check next / 예: 다음에 확인할 조건 메모"></textarea>
         </label>
         <div class="sheet-actions">
-          <button class="btn btn-ghost" type="button" data-close>취소</button>
-          <button class="btn btn-primary" type="submit">저장</button>
+          <button class="btn btn-ghost" type="button" data-close>Cancel · 취소</button>
+          <button class="btn btn-primary" type="submit">Save · 저장</button>
         </div>
       </form>
     </div>
@@ -878,6 +949,7 @@
 
 <noscript>
   <p style="max-width:760px;margin:0 auto;padding:0 18px 40px;color:#8a8175;font-size:13px;">
+    This archive saves and shows records in your browser. Please turn on JavaScript.<br>
     이 아카이브는 브라우저에서 기록을 저장하고 보여 줍니다. JavaScript를 켜 주세요.
   </p>
 </noscript>
@@ -887,11 +959,39 @@
   "use strict";
 
   var STORE_KEY = "mini-archive.v1";
-  var PRESET_KEY = "mini-archive.presets.v1";
-  var CATEGORIES = ["금융", "집", "노무사 시험", "부동산", "개원 플랜", "자산관리", "기타"];
+  var PRESET_KEY = "mini-archive.presets.v1";        /* 이미 주입한 프리셋 id 목록 */
+  var PRESET_META_KEY = "mini-archive.presets.v2";   /* 프리셋별 적용 리비전·내용 지문 */
+  var PRESET_REV = 2;
+
+  var ALL = "*";
+
+  var CATEGORIES = ["Finance", "Home", "CPLA Exam", "Real Estate", "Clinic Plan", "Assets", "Other"];
+  var CATEGORY_KO = {
+    Finance: "금융",
+    Home: "집",
+    "CPLA Exam": "노무사 시험",
+    "Real Estate": "부동산",
+    "Clinic Plan": "개원 플랜",
+    Assets: "자산관리",
+    Other: "기타"
+  };
+  var CATEGORY_MIGRATION = {
+    "금융": "Finance",
+    "집": "Home",
+    "노무사 시험": "CPLA Exam",
+    "부동산": "Real Estate",
+    "개원 플랜": "Clinic Plan",
+    "자산관리": "Assets",
+    "기타": "Other"
+  };
+
   var STATUSES = ["관심 / 예정", "진행 중", "완료"];
+  var STATUS_META = {
+    "관심 / 예정": { en: "Planned", ko: "관심 · 예정", cls: "s-wish", chip: "chip--wish" },
+    "진행 중": { en: "In Progress", ko: "진행 중", cls: "s-doing", chip: "chip--doing" },
+    "완료": { en: "Done", ko: "완료", cls: "s-done", chip: "chip--done" }
+  };
   var STATUS_NEXT = { "관심 / 예정": "진행 중", "진행 중": "완료", "완료": "관심 / 예정" };
-  var STATUS_CLASS = { "관심 / 예정": "s-wish", "진행 중": "s-doing", "완료": "s-done" };
   var STATUS_RANK = { "관심 / 예정": 0, "진행 중": 1, "완료": 2 };
 
   var listEl = document.getElementById("list");
@@ -904,8 +1004,8 @@
   var toastEl = document.getElementById("toast");
 
   var items = [];
-  var filterCategory = "전체";
-  var filterStatus = "전체";
+  var filterCategory = ALL;
+  var filterStatus = ALL;
   var query = "";
   var editingId = null;
   var toastTimer = null;
@@ -934,16 +1034,42 @@
     }
   }
 
+  /* 제목·메모는 "영어 첫 줄 + 국문 아래 줄"을 줄바꿈으로 함께 저장합니다. */
+  function textLines(text) {
+    return String(text == null ? "" : text)
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 0; });
+  }
+
+  function bi(text, enClass, koClass) {
+    var parts = textLines(text);
+    if (!parts.length) return "";
+    if (parts.length === 1) {
+      return '<span class="' + enClass + '" lang="en">' + esc(parts[0]) + "</span>";
+    }
+    return '<span class="' + enClass + '" lang="en">' + esc(parts[0]) + "</span>" +
+      '<span class="' + koClass + '" lang="ko">' + esc(parts.slice(1).join(" ")) + "</span>";
+  }
+
+  function firstLine(text) {
+    var parts = textLines(text);
+    return parts.length ? parts[0] : "";
+  }
+
   function normalize(item) {
     var status = STATUSES.indexOf(item.status) >= 0 ? item.status : STATUSES[0];
+    var category = item.category;
+    if (CATEGORIES.indexOf(category) < 0) category = CATEGORY_MIGRATION[category] || "Other";
     return {
       id: typeof item.id === "string" && item.id ? item.id : uid(),
-      title: String(item.title == null ? "" : item.title).slice(0, 200),
-      category: CATEGORIES.indexOf(item.category) >= 0 ? item.category : "기타",
+      title: String(item.title == null ? "" : item.title).slice(0, 260),
+      category: category,
       status: status,
       url: safeUrl(item.url),
       thumb: safeUrl(item.thumb),
-      memo: String(item.memo == null ? "" : item.memo).slice(0, 300),
+      memo: String(item.memo == null ? "" : item.memo).slice(0, 600),
       createdAt: Number(item.createdAt) || Date.now(),
       updatedAt: Number(item.updatedAt) || Number(item.createdAt) || Date.now()
     };
@@ -971,133 +1097,152 @@
     return [
       {
         id: uid(),
-        title: "샘플: 주간 학습 계획 체크하기",
-        category: "노무사 시험",
+        title: "Sample: weekly study plan check\n샘플: 주간 학습 계획 체크하기",
+        category: "CPLA Exam",
         status: "진행 중",
         url: "",
         thumb: "",
-        memo: "샘플 항목이에요. 지우고 내 기록으로 바꿔 보세요.",
+        memo: "A sample item. Delete it and make this yours.\n샘플 항목이에요. 지우고 내 기록으로 바꿔 보세요.",
         createdAt: base,
         updatedAt: base
       },
       {
         id: uid(),
-        title: "샘플: 관심 지역 체크리스트",
-        category: "부동산",
+        title: "Sample: shortlist checklist for areas of interest\n샘플: 관심 지역 체크리스트",
+        category: "Real Estate",
         status: "관심 / 예정",
         url: "",
         thumb: "",
-        memo: "샘플: 보고 싶은 조건과 예산은 직접 적어 두세요.",
+        memo: "Sample: write down the conditions and budget you want to check.\n샘플: 보고 싶은 조건과 예산은 직접 적어 두세요.",
         createdAt: base - hour * 4,
         updatedAt: base - hour * 4
       },
       {
         id: uid(),
-        title: "샘플: 이번 달 고정지출 점검",
-        category: "자산관리",
+        title: "Sample: monthly fixed-cost check\n샘플: 이번 달 고정지출 점검",
+        category: "Assets",
         status: "완료",
         url: "",
         thumb: "",
-        memo: "샘플: 자동이체 목록을 한 번 정리해 보세요.",
+        memo: "Sample: tidy up your automatic payment list once.\n샘플: 자동이체 목록을 한 번 정리해 보세요.",
         createdAt: base - hour * 30,
         updatedAt: base - hour * 30
       }
     ].map(normalize);
   }
 
-  /* 프리셋 목록: 새로 추가된 카테고리의 기본 항목. id가 고정되어 있어
-     한 번 주입된 항목은 다시 생기지 않습니다(지우거나 고쳐도 유지). */
+  /* 프리셋 목록: 카테고리별 기본 항목. id가 고정되어 있어
+     한 번 주입된 항목은 다시 생기지 않습니다(지우거나 고쳐도 유지).
+     제목·메모는 "영어 첫 줄 / 국문 아래 줄" 형식입니다. */
   var PRESETS = [
     {
       id: "preset-fin-1",
-      title: "[카드 분산] 공통·고정비 카드 (통신비·보험 등)",
-      category: "금융",
+      title: "Card split: shared fixed-cost card (phone, insurance)\n[카드 분산] 공통·고정비 카드 (통신비·보험 등)",
+      category: "Finance",
       status: "진행 중",
-      memo: "통신비·민간보험 등 고정비 집중 결제, 전월 실적 제외 항목(관리비·렌털·4대보험 등) 체크"
+      memo: "Put fixed costs like phone and private insurance on one card; check items excluded from monthly spend (maintenance fees, rentals, the four major insurances).\n통신비·민간보험 등 고정비 집중 결제, 전월 실적 제외 항목(관리비·렌털·4대보험 등) 체크"
     },
     {
       id: "preset-fin-2",
-      title: "[카드 분산] 개인 메인 카드 (일상 소비·주유·관리비)",
-      category: "금융",
+      title: "Card split: personal main card (daily spending, fuel, maintenance)\n[카드 분산] 개인 메인 카드 (일상 소비·주유·관리비)",
+      category: "Finance",
       status: "진행 중",
-      memo: "주유·관리비·일상 지출용 메인 카드(예: 신한 Deep Oil 등) 전월 실적 구간 및 혜택 효율 점검"
+      memo: "Check the monthly-spend tier and reward efficiency of the main card for fuel, maintenance fees and daily spending (e.g. Shinhan Deep Oil).\n주유·관리비·일상 지출용 메인 카드(예: 신한 Deep Oil 등) 전월 실적 구간 및 혜택 효율 점검"
     },
     {
       id: "preset-fin-3",
-      title: "[카드 분산] 철도·교통·외식 특화 카드 비교",
-      category: "금융",
+      title: "Card split: compare rail, transit & dining cards\n[카드 분산] 철도·교통·외식 특화 카드 비교",
+      category: "Finance",
       status: "관심 / 예정",
-      memo: "KTX·택시·고속버스·외식 비중 및 연회비·플랫폼 신규 가입 캐시백 기준 비교"
+      memo: "Compare by share of KTX, taxi, express bus and dining spending, plus annual fees and sign-up cashback on each platform.\nKTX·택시·고속버스·외식 비중 및 연회비·플랫폼 신규 가입 캐시백 기준 비교"
     },
     {
       id: "preset-fin-4",
-      title: "[소비 절감] 미사용 카드 정리 및 해지 전 체크",
-      category: "금융",
+      title: "Cut spending: review unused cards before cancelling\n[소비 절감] 미사용 카드 정리 및 해지 전 체크",
+      category: "Finance",
       status: "관심 / 예정",
-      memo: "남은 할부 잔액, 일할 정산 통신비, 묶여 있는 정기결제 확인 후 해지"
+      memo: "Check the remaining installment balance, prorated phone bill and linked recurring payments before cancelling.\n남은 할부 잔액, 일할 정산 통신비, 묶여 있는 정기결제 확인 후 해지"
     },
     {
       id: "preset-fin-5",
-      title: "[소비 절감] 정기구독·멤버십·통신요금 점검",
-      category: "금융",
+      title: "Cut spending: review subscriptions, memberships & phone plans\n[소비 절감] 정기구독·멤버십·통신요금 점검",
+      category: "Finance",
       status: "진행 중",
-      memo: "OTT·유료 멤버십 혜택 대비 유지 여부, 알뜰폰 요금제·결합할인 비교"
+      memo: "Decide whether to keep OTT and paid memberships against their benefits; compare budget mobile plans and bundle discounts.\nOTT·유료 멤버십 혜택 대비 유지 여부, 알뜰폰 요금제·결합할인 비교"
     },
     {
       id: "preset-home-1",
-      title: "[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
-      category: "집",
+      title: "Cleaning supplies: Latiti Nano Fit micro sander (wishlist / recommendation)\n[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "카올린·이산화규소 미세 연마 크림. 탄 냄비·인덕션 탄 자국·수전 찌든 물때용(타올로 문질러 헹굼)"
+      memo: "Kaolin and silicon dioxide fine polishing cream. For burnt pots, scorch marks on the induction top and tough water stains on faucets (rub with a towel, then rinse).\n카올린·이산화규소 미세 연마 크림. 탄 냄비·인덕션 탄 자국·수전 찌든 물때용(타올로 문질러 헹굼)"
     },
     {
       id: "preset-home-supp",
-      title: "[영양제] 코큐텐 & 고함량 B콤플렉스",
-      category: "집",
+      title: "Supplements: CoQ10 & high-dose B complex\n[영양제] 코큐텐 & 고함량 B콤플렉스",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "아직 구매 전 · 기존 2주분 소진 후 구매 예정"
+      memo: "Not purchased yet · buy after the current 2-week supply runs out.\n아직 구매 전 · 기존 2주분 소진 후 구매 예정"
     },
     {
       id: "preset-home-sofa-inv",
-      title: "[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
-      category: "집",
+      title: "Furniture & stock: 3 sofa seat-cushion covers · cushion lint removal planned\n[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "구매 안 함 · 집에 있는 보풀제거기로 쿠션 보풀 제거 예정 · 좌방석 커버 재고 3개"
+      memo: "No purchase · use the lint remover at home on the cushions · 3 seat-cushion covers in stock.\n구매 안 함 · 집에 있는 보풀제거기로 쿠션 보풀 제거 예정 · 좌방석 커버 재고 3개"
     },
     {
       id: "preset-home-sofa-fix",
-      title: "[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
-      category: "집",
+      title: "Furniture & repair: zippers broken on 2 sofa cushions (take to a repair shop)\n[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "지퍼 고장 수선 필요"
+      memo: "Zippers need repairing.\n지퍼 고장 수선 필요"
     },
     {
       id: "preset-home-stock",
-      title: "[재고] 생필품(배변패드·물티슈·세정제) 리필 주기",
-      category: "집",
+      title: "Stock: refill cycle for daily supplies (pee pads, wet wipes, cleaner)\n[재고] 생필품(배변패드·물티슈·세정제) 리필 주기",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "배변패드·물티슈·세정제 등 떨어지기 전 체크 및 최저가 재주문 메모"
+      memo: "Check pee pads, wet wipes and cleaner before they run out, and note where to reorder at the lowest price.\n배변패드·물티슈·세정제 등 떨어지기 전 체크 및 최저가 재주문 메모"
     },
     {
       id: "preset-home-goodwill",
-      title: "[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
-      category: "집",
+      title: "Declutter & donate: Goodwill Store clothing donation (free 1-box courier pickup)\n[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "상태 양호한 옷만 1박스(5호 박스, 15kg 이하) 포장해 무상 택배수거 신청 · 기부금영수증 신청(연말정산 세액공제)",
+      memo: "Pack only clothes in good condition into one box (No. 5 box, under 15 kg) and request free courier pickup · apply for a donation receipt (year-end tax deduction).\n상태 양호한 옷만 1박스(5호 박스, 15kg 이하) 포장해 무상 택배수거 신청 · 기부금영수증 신청(연말정산 세액공제)",
       url: "https://www.goodwillstore.org/donation/donate_items.php"
     },
     {
       id: "preset-home-books",
-      title: "[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)",
-      category: "집",
+      title: "Declutter & sell: used-book buyback (Aladin · YES24)\n[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)",
+      category: "Home",
       status: "관심 / 예정",
-      memo: "바코드 조회 후 알라딘 중고·YES24 바이백 중 매입가 높은 곳으로 택배 수거 신청",
+      memo: "Scan the barcodes, then request courier pickup from whichever pays more — Aladin used books or YES24 Buyback.\n바코드 조회 후 알라딘 중고·YES24 바이백 중 매입가 높은 곳으로 택배 수거 신청",
       url: "https://www.aladin.co.kr/shop/usedshop/wc2b_gate.aspx"
     }
   ];
 
   /* 더 이상 쓰지 않는 프리셋: 이미 브라우저에 저장된 항목도 load()에서 걷어냅니다. */
   var DEPRECATED_PRESET_IDS = ["preset-home-2", "preset-home-3", "preset-home-4", "preset-home-5"];
+
+  /* 이번 영문+국문 리비전 이전에 쓰던 프리셋 제목(국문).
+     저장된 항목 제목이 이 값과 같을 때만 새 내용으로 바꿔,
+     사용자가 직접 고쳐 둔 프리셋은 덮어쓰지 않습니다. */
+  var LEGACY_PRESET_TITLES = {
+    "preset-fin-1": "[카드 분산] 공통·고정비 카드 (통신비·보험 등)",
+    "preset-fin-2": "[카드 분산] 개인 메인 카드 (일상 소비·주유·관리비)",
+    "preset-fin-3": "[카드 분산] 철도·교통·외식 특화 카드 비교",
+    "preset-fin-4": "[소비 절감] 미사용 카드 정리 및 해지 전 체크",
+    "preset-fin-5": "[소비 절감] 정기구독·멤버십·통신요금 점검",
+    "preset-home-1": "[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
+    "preset-home-supp": "[영양제] 코큐텐 & 고함량 B콤플렉스",
+    "preset-home-sofa-inv": "[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
+    "preset-home-sofa-fix": "[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
+    "preset-home-stock": "[재고] 생필품(배변패드·물티슈·세정제) 리필 주기",
+    "preset-home-goodwill": "[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
+    "preset-home-books": "[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)"
+  };
 
   function readInjectedIds() {
     var raw = null;
@@ -1111,28 +1256,69 @@
     }
   }
 
-  /* 아직 한 번도 주입되지 않은 프리셋만 기존 목록에 더합니다.
-     주입한 id는 따로 남겨, 사용자가 지우거나 수정한 항목이 되살아나지 않게 합니다. */
+  function readPresetMeta() {
+    var raw = null;
+    try { raw = localStorage.getItem(PRESET_META_KEY); } catch (err) { raw = null; }
+    if (!raw) return {};
+    try {
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  /* 프리셋 병합:
+     - 아직 주입 안 된 프리셋만 새로 추가
+     - 사용자가 지운 프리셋은 다시 살리지 않음
+     - 이미 저장된 프리셋은, 사용자가 제목/메모를 고치지 않았다면
+       새 리비전의 영문+국문 내용으로 조용히 업데이트 */
   function mergePresets() {
     var injected = readInjectedIds();
+    var meta = readPresetMeta();
     var changed = false;
     var base = Date.now();
 
     PRESETS.forEach(function (preset, index) {
-      if (injected.indexOf(preset.id) >= 0) return;
-      injected.push(preset.id);
-      changed = true;
-      if (findItem(preset.id)) return; /* 이미 같은 id가 있으면 건너뜀 */
-      var copy = normalize(preset);
-      copy.id = preset.id;
-      copy.createdAt = base - index * 1000;
-      copy.updatedAt = copy.createdAt;
-      items.push(copy);
+      var item = findItem(preset.id);
+      var known = injected.indexOf(preset.id) >= 0;
+
+      if (!item) {
+        if (known) return; /* 사용자가 지운 프리셋은 되살리지 않음 */
+        var copy = normalize(preset);
+        copy.id = preset.id;
+        copy.createdAt = base - index * 1000;
+        copy.updatedAt = copy.createdAt;
+        items.push(copy);
+        injected.push(preset.id);
+        meta[preset.id] = { rev: PRESET_REV, title: copy.title, memo: copy.memo };
+        changed = true;
+        return;
+      }
+
+      if (!known) { injected.push(preset.id); changed = true; }
+
+      var record = meta[preset.id];
+      if (record && record.rev >= PRESET_REV) return;
+
+      /* 기록이 없으면(이번 리비전 이전 데이터) 예전 프리셋 제목 그대로일 때만,
+         기록이 있으면 사용자가 고친 흔적이 없을 때만 업데이트합니다. */
+      var untouched = record
+        ? (item.title === record.title && item.memo === record.memo)
+        : (!LEGACY_PRESET_TITLES[preset.id] || item.title.trim() === LEGACY_PRESET_TITLES[preset.id]);
+      if (untouched) {
+        item.title = preset.title;
+        item.memo = preset.memo;
+        if (!item.url && preset.url) item.url = safeUrl(preset.url);
+        item.updatedAt = Date.now();
+        changed = true;
+      }
+      meta[preset.id] = { rev: PRESET_REV, title: item.title, memo: item.memo };
     });
 
-    if (!changed) return;
     try { localStorage.setItem(PRESET_KEY, JSON.stringify(injected)); } catch (err) { /* 저장 실패 시 다음 방문에 다시 시도 */ }
-    save();
+    try { localStorage.setItem(PRESET_META_KEY, JSON.stringify(meta)); } catch (err) { /* 위와 같음 */ }
+    return changed;
   }
 
   function load() {
@@ -1140,20 +1326,19 @@
     try { raw = localStorage.getItem(STORE_KEY); } catch (err) { raw = null; }
     if (!raw) {
       items = seed();
-      mergePresets();
-      purgeDeprecated();
-      save();
-      return;
+    } else {
+      try {
+        var parsed = JSON.parse(raw);
+        var rows = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
+        items = rows.filter(function (r) { return r && typeof r === "object"; }).map(normalize);
+      } catch (err) {
+        items = seed();
+      }
     }
-    try {
-      var parsed = JSON.parse(raw);
-      var rows = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
-      items = rows.filter(function (r) { return r && typeof r === "object"; }).map(normalize);
-    } catch (err) {
-      items = seed();
-    }
-    mergePresets();
-    if (purgeDeprecated()) save();
+
+    var presetsChanged = mergePresets();
+    var purged = purgeDeprecated();
+    if (!raw || presetsChanged || purged) save();
   }
 
   function purgeDeprecated() {
@@ -1166,7 +1351,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({ app: "mini-archive", version: 1, items: items }));
     } catch (err) {
-      toast("저장 공간이 부족해 이번 변경은 저장되지 않았어요");
+      toast("Storage is full — this change wasn't saved · 저장 공간이 부족해 이번 변경은 저장되지 않았어요");
     }
   }
 
@@ -1176,28 +1361,38 @@
   }
 
   /* ── rendering ─────────────────────────── */
-  function buildChips() {
-    var cats = ["전체"].concat(CATEGORIES);
-    categoryChipsEl.innerHTML = cats.map(function (c) {
-      return '<button type="button" class="chip" data-filter-cat="' + esc(c) + '" aria-pressed="' +
-        (filterCategory === c ? "true" : "false") + '">' + esc(c) + "</button>";
-    }).join("");
+  function chipHtml(value, en, ko, active, extraClass, dot) {
+    return '<button type="button" class="chip' + (extraClass ? " " + extraClass : "") +
+      '" data-value="' + esc(value) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+      (dot ? '<span class="chip-dot" aria-hidden="true"></span>' : "") +
+      '<span class="chip-labels"><span class="c-en" lang="en">' + esc(en) + "</span>" +
+      '<span class="c-ko" lang="ko">' + esc(ko) + "</span></span></button>";
+  }
 
-    var stats = ["전체"].concat(STATUSES);
-    statusChipsEl.innerHTML = stats.map(function (s) {
-      var cls = s === "관심 / 예정" ? " chip--wish" : s === "진행 중" ? " chip--doing" : s === "완료" ? " chip--done" : "";
-      return '<button type="button" class="chip' + cls + '" data-filter-status="' + esc(s) + '" aria-pressed="' +
-        (filterStatus === s ? "true" : "false") + '">' + esc(s) + "</button>";
-    }).join("");
+  function buildChips() {
+    categoryChipsEl.innerHTML =
+      chipHtml(ALL, "All", "전체", filterCategory === ALL, "", false) +
+      CATEGORIES.map(function (c) {
+        return chipHtml(c, c, CATEGORY_KO[c], filterCategory === c, "", false);
+      }).join("");
+
+    statusChipsEl.innerHTML =
+      chipHtml(ALL, "All", "전체", filterStatus === ALL, "", false) +
+      STATUSES.map(function (s) {
+        var m = STATUS_META[s];
+        return chipHtml(s, m.en, m.ko, filterStatus === s, m.chip, true);
+      }).join("");
   }
 
   function visibleItems() {
     var q = query.trim().toLowerCase();
     return items.filter(function (item) {
-      if (filterCategory !== "전체" && item.category !== filterCategory) return false;
-      if (filterStatus !== "전체" && item.status !== filterStatus) return false;
+      if (filterCategory !== ALL && item.category !== filterCategory) return false;
+      if (filterStatus !== ALL && item.status !== filterStatus) return false;
       if (q) {
-        var hay = (item.title + " " + item.memo + " " + item.category).toLowerCase();
+        var meta = STATUS_META[item.status] || { en: "", ko: "" };
+        var hay = (item.title + " " + item.memo + " " + item.category + " " +
+          (CATEGORY_KO[item.category] || "") + " " + meta.en + " " + meta.ko).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -1209,10 +1404,10 @@
   }
 
   function cardHtml(item) {
-    var link = item.url;
-    var title = link
-      ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) + "</a>"
-      : esc(item.title);
+    var title = bi(item.title, "t-en", "t-ko");
+    if (item.url) {
+      title = '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + title + "</a>";
+    }
 
     var thumb = item.thumb
       ? '<figure class="thumb"><img src="' + esc(item.thumb) + '" alt="" loading="lazy" ' +
@@ -1220,25 +1415,31 @@
       : "";
 
     var memo = item.memo
-      ? '<button type="button" class="memo" data-act="memo" data-id="' + esc(item.id) + '" title="눌러서 메모 수정">' + esc(item.memo) + "</button>"
-      : '<button type="button" class="memo memo--empty" data-act="memo" data-id="' + esc(item.id) + '" title="눌러서 메모 추가">＋ 한 줄 메모</button>';
+      ? '<button type="button" class="memo" data-act="memo" data-id="' + esc(item.id) + '" title="Click to edit memo · 눌러서 메모 수정">' +
+        bi(item.memo, "m-en", "m-ko") + "</button>"
+      : '<button type="button" class="memo memo--empty" data-act="memo" data-id="' + esc(item.id) + '" title="Click to add a memo · 눌러서 메모 추가">＋ Memo · 메모</button>';
+
+    var sm = STATUS_META[item.status] || STATUS_META[STATUSES[0]];
+    var koCat = CATEGORY_KO[item.category] || "";
 
     return '<article class="card' + (item.status === "완료" ? " is-done" : "") + '" data-card="' + esc(item.id) + '">' +
       thumb +
       '<div class="card-body">' +
         '<div class="card-top">' +
-          '<span class="tag">' + esc(item.category) + "</span>" +
-          '<button type="button" class="status-chip ' + STATUS_CLASS[item.status] + '" data-act="status" data-id="' +
-            esc(item.id) + '" title="눌러서 상태 바꾸기" aria-label="상태: ' + esc(item.status) + ' · 눌러서 변경">' +
-            esc(item.status) + "</button>" +
+          '<span class="tag" lang="en">' + esc(item.category) +
+            (koCat ? '<span class="tag-ko" lang="ko">' + esc(koCat) + "</span>" : "") + "</span>" +
+          '<button type="button" class="status-chip ' + sm.cls + '" data-act="status" data-id="' + esc(item.id) +
+            '" title="Click to change status · 눌러서 상태 바꾸기" aria-label="Status ' + esc(sm.en) + " · " + esc(sm.ko) + '">' +
+            '<span class="st-en" lang="en">' + esc(sm.en) + "</span>" +
+            '<span class="st-ko" lang="ko">' + esc(sm.ko) + "</span></button>" +
         "</div>" +
         '<h2 class="card-title">' + title + "</h2>" +
         memo +
         '<div class="card-foot">' +
-          "<time datetime=\"" + new Date(item.createdAt).toISOString() + "\">" + shortDate(item.createdAt) + " 기록</time>" +
+          '<time datetime="' + new Date(item.createdAt).toISOString() + '">' + shortDate(item.createdAt) + ' · Added<span class="b-ko">기록</span></time>' +
           '<div class="card-actions">' +
-            '<button type="button" class="icon-btn" data-act="edit" data-id="' + esc(item.id) + '">수정</button>' +
-            '<button type="button" class="icon-btn icon-btn--danger" data-act="delete" data-id="' + esc(item.id) + '">삭제</button>' +
+            '<button type="button" class="icon-btn" data-act="edit" data-id="' + esc(item.id) + '">Edit<span class="b-ko">수정</span></button>' +
+            '<button type="button" class="icon-btn icon-btn--danger" data-act="delete" data-id="' + esc(item.id) + '">Delete<span class="b-ko">삭제</span></button>' +
           "</div>" +
         "</div>" +
       "</div>" +
@@ -1250,19 +1451,25 @@
 
     listEl.innerHTML = rows.length
       ? rows.map(cardHtml).join("")
-      : '<div class="empty"><strong>아직 여기에 담긴 게 없어요</strong>' +
-        (items.length ? "조건에 맞는 항목이 없습니다. 필터나 검색어를 바꿔 보세요." : "오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
+      : '<div class="empty"><strong>Nothing here yet</strong><span class="empty-ko">아직 여기에 담긴 게 없어요</span>' +
+        (items.length
+          ? "No items match these filters. Try another filter or search word.<br>조건에 맞는 항목이 없습니다. 필터나 검색어를 바꿔 보세요."
+          : "Use ‘＋ Add’ at the top right to save your first scrap.<br>오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
         "</div>";
 
     var counts = {};
     STATUSES.forEach(function (s) { counts[s] = 0; });
     items.forEach(function (item) { counts[item.status] = (counts[item.status] || 0) + 1; });
 
-    var totalText = "총 " + items.length + "개 · 관심 " + counts["관심 / 예정"] +
+    var enLine = "Total " + items.length + " · Planned " + counts["관심 / 예정"] +
+      " · In Progress " + counts["진행 중"] + " · Done " + counts["완료"];
+    var koLine = "전체 " + items.length + " · 관심 " + counts["관심 / 예정"] +
       " · 진행 중 " + counts["진행 중"] + " · 완료 " + counts["완료"];
     var filtered = rows.length !== items.length;
-    summaryEl.innerHTML = '<span class="count">' + esc(totalText) + "</span>" +
-      (filtered ? "<span>" + rows.length + "개 표시 중</span>" : "");
+
+    summaryEl.innerHTML = '<span class="count" lang="en">' + esc(enLine) + "</span>" +
+      '<span class="sum-ko" lang="ko">' + esc(koLine) + "</span>" +
+      (filtered ? '<span class="sum-filter">Showing ' + rows.length + " · " + rows.length + "개 표시 중</span>" : "");
 
     buildChips();
   }
@@ -1274,13 +1481,13 @@
     var current = listEl.querySelector('[data-act="memo"][data-id="' + id + '"]');
     if (!current) return;
 
-    var input = document.createElement("input");
-    input.type = "text";
+    var input = document.createElement("textarea");
     input.className = "memo-input";
-    input.maxLength = 140;
+    input.rows = 2;
+    input.maxLength = 600;
     input.value = item.memo;
-    input.placeholder = "한 줄 메모";
-    input.setAttribute("aria-label", "한 줄 메모 수정");
+    input.placeholder = "First line English, Korean below · 첫 줄 영어, 아래 줄 국문";
+    input.setAttribute("aria-label", "Edit memo · 메모 수정");
 
     current.replaceWith(input);
     input.focus();
@@ -1291,16 +1498,17 @@
       if (done) return;
       done = true;
       if (saveIt) {
-        item.memo = input.value.trim().slice(0, 300);
+        var next = input.value.replace(/\r\n/g, "\n").trim().slice(0, 600);
+        item.memo = next;
         item.updatedAt = Date.now();
         save();
-        toast(item.memo ? "메모를 저장했어요" : "메모를 비웠어요");
+        toast(next ? "Memo saved · 메모를 저장했어요" : "Memo cleared · 메모를 비웠어요");
       }
       render();
     }
 
     input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") { event.preventDefault(); commit(true); }
+      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) { event.preventDefault(); commit(true); }
       else if (event.key === "Escape") { event.preventDefault(); commit(false); }
     });
     input.addEventListener("blur", function () { commit(true); });
@@ -1310,14 +1518,21 @@
   function fillSelects() {
     var catSel = document.getElementById("fCategory");
     var statSel = document.getElementById("fStatus");
-    catSel.innerHTML = CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
-    statSel.innerHTML = STATUSES.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+    catSel.innerHTML = CATEGORIES.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + " · " + esc(CATEGORY_KO[c]) + "</option>";
+    }).join("");
+    statSel.innerHTML = STATUSES.map(function (s) {
+      var m = STATUS_META[s];
+      return '<option value="' + esc(s) + '">' + esc(m.en) + " · " + esc(m.ko) + "</option>";
+    }).join("");
   }
 
   function openModal(id) {
     editingId = id || null;
     var item = id ? findItem(id) : null;
-    document.getElementById("modalTitle").textContent = item ? "항목 수정" : "새 항목";
+    document.getElementById("modalTitle").innerHTML = item
+      ? 'Edit Item<span class="ko">항목 수정</span>'
+      : 'New Item<span class="ko">새 항목</span>';
     document.getElementById("fTitle").value = item ? item.title : "";
     document.getElementById("fCategory").value = item ? item.category : CATEGORIES[0];
     document.getElementById("fStatus").value = item ? item.status : STATUSES[0];
@@ -1337,10 +1552,11 @@
 
   formEl.addEventListener("submit", function (event) {
     event.preventDefault();
-    var title = document.getElementById("fTitle").value.trim();
+    var titleRaw = document.getElementById("fTitle").value.replace(/\r\n/g, "\n");
+    var title = textLines(titleRaw).join("\n").slice(0, 260);
     if (!title) {
       document.getElementById("fTitle").focus();
-      toast("제목을 먼저 적어 주세요");
+      toast("Add a title first · 제목을 먼저 적어 주세요");
       return;
     }
 
@@ -1350,7 +1566,7 @@
       status: document.getElementById("fStatus").value,
       url: document.getElementById("fUrl").value,
       thumb: document.getElementById("fThumb").value,
-      memo: document.getElementById("fMemo").value
+      memo: document.getElementById("fMemo").value.replace(/\r\n/g, "\n").trim().slice(0, 600)
     };
 
     if (editingId) {
@@ -1361,10 +1577,10 @@
         item.status = payload.status;
         item.url = safeUrl(payload.url);
         item.thumb = safeUrl(payload.thumb);
-        item.memo = payload.memo.trim();
+        item.memo = payload.memo;
         item.updatedAt = Date.now();
         save();
-        toast("수정했어요");
+        toast("Saved · 수정했어요");
       }
     } else {
       var created = normalize(payload);
@@ -1373,7 +1589,7 @@
       created.updatedAt = created.createdAt;
       items.unshift(created);
       save();
-      toast("아카이브에 담았어요");
+      toast("Added to your archive · 아카이브에 담았어요");
     }
 
     closeModal();
@@ -1394,32 +1610,34 @@
       item.updatedAt = Date.now();
       save();
       render();
-      toast("상태: " + item.status);
+      var m = STATUS_META[item.status];
+      toast("Status · 상태: " + m.en + " " + m.ko);
     } else if (act === "memo") {
       startMemoEdit(id);
     } else if (act === "edit") {
       openModal(id);
     } else if (act === "delete") {
-      if (confirm("‘" + item.title + "’ 항목을 지울까요?\n지운 항목은 되돌릴 수 없어요.")) {
+      var label = firstLine(item.title);
+      if (confirm("Delete ‘" + label + "’?\nThis can't be undone.\n\n‘" + label + "’ 항목을 지울까요?\n지운 항목은 되돌릴 수 없어요.")) {
         items = items.filter(function (row) { return row.id !== id; });
         save();
         render();
-        toast("삭제했어요");
+        toast("Deleted · 삭제했어요");
       }
     }
   });
 
   categoryChipsEl.addEventListener("click", function (event) {
-    var chip = event.target.closest("[data-filter-cat]");
+    var chip = event.target.closest("[data-value]");
     if (!chip) return;
-    filterCategory = chip.getAttribute("data-filter-cat");
+    filterCategory = chip.getAttribute("data-value");
     render();
   });
 
   statusChipsEl.addEventListener("click", function (event) {
-    var chip = event.target.closest("[data-filter-status]");
+    var chip = event.target.closest("[data-value]");
     if (!chip) return;
-    filterStatus = chip.getAttribute("data-filter-status");
+    filterStatus = chip.getAttribute("data-value");
     render();
   });
 
@@ -1453,7 +1671,7 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    toast(items.length + "개 항목을 내보냈어요");
+    toast("Exported " + items.length + " items · " + items.length + "개 항목을 내보냈어요");
   });
 
   document.getElementById("importFile").addEventListener("change", function (event) {
@@ -1469,31 +1687,31 @@
         rows = null;
       }
       if (!rows) {
-        toast("JSON 파일을 읽을 수 없어요");
+        toast("Couldn't read that JSON file · JSON 파일을 읽을 수 없어요");
         event.target.value = "";
         return;
       }
       var clean = rows.filter(function (r) { return r && typeof r === "object" && String(r.title || "").trim(); }).map(normalize);
       if (!clean.length) {
-        toast("불러올 항목이 없어요");
+        toast("No items to import · 불러올 항목이 없어요");
         event.target.value = "";
         return;
       }
-      var ok = confirm("지금 " + items.length + "개 항목을 불러온 " + clean.length + "개 항목으로 바꿀까요?\n지금 목록은 사라집니다.");
+      var ok = confirm("Replace the current " + items.length + " items with " + clean.length + " imported ones?\nThe current list will be gone.\n\n지금 " + items.length + "개 항목을 불러온 " + clean.length + "개 항목으로 바꿀까요?\n지금 목록은 사라집니다.");
       if (ok) {
         items = clean;
         save();
-        filterCategory = "전체";
-        filterStatus = "전체";
+        filterCategory = ALL;
+        filterStatus = ALL;
         query = "";
         searchEl.value = "";
         render();
-        toast(clean.length + "개 항목을 불러왔어요");
+        toast("Imported " + clean.length + " items · " + clean.length + "개 항목을 불러왔어요");
       }
       event.target.value = "";
     };
     reader.onerror = function () {
-      toast("파일을 읽지 못했어요");
+      toast("Couldn't read the file · 파일을 읽지 못했어요");
       event.target.value = "";
     };
     reader.readAsText(file);
@@ -1501,8 +1719,9 @@
 
   /* ── boot ──────────────────────────────── */
   var now = new Date();
-  document.getElementById("dateline").textContent =
-    new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(now);
+  document.getElementById("dateline").innerHTML =
+    '<span lang="en">' + esc(new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(now)) + "</span>" +
+    '<span class="ko" lang="ko">' + esc(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(now)) + "</span>";
   document.getElementById("briefingStamp").textContent =
     new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(now);
 
