@@ -267,7 +267,7 @@
   .chip-labels { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; }
   .chip .c-en { font-size: 12.5px; font-weight: 600; }
   .chip .c-ko { font-size: 10px; font-weight: 500; opacity: .78; letter-spacing: 0; }
-  .chip-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
+  .chip-dot { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; opacity: .7; vertical-align: 1px; }
 
   .chip:hover { border-color: var(--sand-deep); color: var(--ink-soft); }
 
@@ -1364,8 +1364,8 @@
   function chipHtml(value, en, ko, active, extraClass, dot) {
     return '<button type="button" class="chip' + (extraClass ? " " + extraClass : "") +
       '" data-value="' + esc(value) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
-      (dot ? '<span class="chip-dot" aria-hidden="true"></span>' : "") +
-      '<span class="chip-labels"><span class="c-en" lang="en">' + esc(en) + "</span>" +
+      '<span class="chip-labels"><span class="c-en" lang="en">' +
+      (dot ? '<span class="chip-dot" aria-hidden="true"></span>' : "") + esc(en) + "</span>" +
       '<span class="c-ko" lang="ko">' + esc(ko) + "</span></span></button>";
   }
 
