@@ -837,27 +837,6 @@
       memo: "카올린·이산화규소 미세 연마 크림. 탄 냄비·인덕션 탄 자국·수전 찌든 물때용(타올로 문질러 헹굼)"
     },
     {
-      id: "preset-home-2",
-      title: "[청소용품] 대쉬 워터팝·매직팝 vs 쿼시 롤티슈 비교",
-      category: "집",
-      status: "관심 / 예정",
-      memo: "대쉬: 뿌려 녹이는 물때(산성·대리석 주의)/기름때 스프레이 / 쿼시: 일상 먼지·가벼운 기름때 수시 닦기용"
-    },
-    {
-      id: "preset-home-3",
-      title: "[가구·관리] 패브릭 소파 관리 및 교체 기준",
-      category: "집",
-      status: "진행 중",
-      memo: "직조 패브릭(세탁기 불가, 펫 브러시·보풀제거기·방수 패드 활용) vs 아쿠아텍스 비교, 이사 시 교체 검토"
-    },
-    {
-      id: "preset-home-4",
-      title: "[생활용품] 위시리스트·구매 비교 목록",
-      category: "집",
-      status: "관심 / 예정",
-      memo: "화이트 1구 인덕션(화력·크기·최저가 비교), 데일리 쿠션 등 구매 보류/비교 항목 관리"
-    },
-    {
       id: "preset-home-5",
       title: "[재고관리] 생필품·반려동물·영양제 리필 주기",
       category: "집",
@@ -865,6 +844,9 @@
       memo: "배변패드·물티슈·세정제·영양제 등 떨어지기 전 체크 및 최저가 재주문 메모"
     }
   ];
+
+  /* 더 이상 쓰지 않는 프리셋: 이미 브라우저에 저장된 항목도 load()에서 걷어냅니다. */
+  var DEPRECATED_PRESET_IDS = ["preset-home-2", "preset-home-3", "preset-home-4"];
 
   function readInjectedIds() {
     var raw = null;
@@ -908,6 +890,7 @@
     if (!raw) {
       items = seed();
       mergePresets();
+      purgeDeprecated();
       save();
       return;
     }
@@ -919,6 +902,13 @@
       items = seed();
     }
     mergePresets();
+    if (purgeDeprecated()) save();
+  }
+
+  function purgeDeprecated() {
+    var before = items.length;
+    items = items.filter(function (item) { return DEPRECATED_PRESET_IDS.indexOf(item.id) < 0; });
+    return items.length !== before;
   }
 
   function save() {
