@@ -957,7 +957,7 @@
   var STORE_KEY = "mini-archive.v1";
   var PRESET_KEY = "mini-archive.presets.v1";        /* 이미 주입한 프리셋 id 목록 */
   var PRESET_META_KEY = "mini-archive.presets.v2";   /* 프리셋별 적용 리비전·내용 지문 */
-  var PRESET_REV = 2;
+  var PRESET_REV = 2;            /* 프리셋 기본 리비전 · 프리셋별 rev 값이 있으면 그 값을 씁니다 */
 
   var ALL = "*";
 
@@ -1175,10 +1175,11 @@
     },
     {
       id: "preset-home-supp",
-      title: "Supplements: CoQ10 & high-dose B complex\n[영양제] 코큐텐 & 고함량 B콤플렉스",
+      rev: 3,
+      title: "[Supplements] Couple's Stack: Shared · Habi · Mini\n[영양제] 부부 조합: 공통 · 하비 · 미니 구분",
       category: "Home",
       status: "관심 / 예정",
-      memo: "Not purchased yet · buy after the current 2-week supply runs out.\n아직 구매 전 · 기존 2주분 소진 후 구매 예정"
+      memo: "Shared: rTG Omega-3 (1000), Vitamin D3 (2000 IU), High-dose B-Complex (planned) | Habi only: Jarrow-Dophilus, CoQ10 (planned) | Mini only: Fem-Dophilus, Theracurmin Super Plus 100\n공통: rTG 오메가3 · 비타민 D 2000IU · 고함량 B콤플렉스(예정) | 하비: 자로우 도필러스 · 코큐텐(예정) | 미니: 자로우 펨 도피러스 · 테라큐민 슈퍼플러스 100"
     },
     {
       id: "preset-home-sofa-inv",
@@ -1232,13 +1233,35 @@
     "preset-fin-4": "[소비 절감] 미사용 카드 정리 및 해지 전 체크",
     "preset-fin-5": "[소비 절감] 정기구독·멤버십·통신요금 점검",
     "preset-home-1": "[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
-    "preset-home-supp": "[영양제] 코큐텐 & 고함량 B콤플렉스",
+    "preset-home-supp": [
+      "[영양제] 코큐텐 & 고함량 B콤플렉스",
+      "Supplements: CoQ10 & high-dose B complex\n[영양제] 코큐텐 & 고함량 B콤플렉스"
+    ],
     "preset-home-sofa-inv": "[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
     "preset-home-sofa-fix": "[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
     "preset-home-stock": "[재고] 생필품(배변패드·물티슈·세정제) 리필 주기",
     "preset-home-goodwill": "[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
     "preset-home-books": "[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)"
   };
+
+  /* 프리셋 하나가 적용하려는 리비전: 프리셋에 rev가 있으면 그 값, 없으면 기본 PRESET_REV.
+     이렇게 하면 한 프리셋만 내용을 바꿀 때 다른 프리셋의 저장 기록을 건드리지 않습니다. */
+  function presetRevOf(preset) {
+    var rev = Number(preset && preset.rev);
+    return rev > 0 ? rev : PRESET_REV;
+  }
+
+  /* 저장된 제목이 예전 프리셋 제목(문자열 또는 문자열 배열)과 같으면 true */
+  function matchesLegacyTitle(preset, title) {
+    var legacy = LEGACY_PRESET_TITLES[preset.id];
+    if (!legacy) return false;
+    var list = Array.isArray(legacy) ? legacy : [legacy];
+    var value = String(title == null ? "" : title).trim();
+    for (var i = 0; i < list.length; i++) {
+      if (value === String(list[i]).trim()) return true;
+    }
+    return false;
+  }
 
   function readInjectedIds() {
     var raw = null;
@@ -1278,6 +1301,7 @@
     PRESETS.forEach(function (preset, index) {
       var item = findItem(preset.id);
       var known = injected.indexOf(preset.id) >= 0;
+      var targetRev = presetRevOf(preset);
 
       if (!item) {
         if (known) return; /* 사용자가 지운 프리셋은 되살리지 않음 */
@@ -1287,7 +1311,7 @@
         copy.updatedAt = copy.createdAt;
         items.push(copy);
         injected.push(preset.id);
-        meta[preset.id] = { rev: PRESET_REV, title: copy.title, memo: copy.memo };
+        meta[preset.id] = { rev: targetRev, title: copy.title, memo: copy.memo };
         changed = true;
         return;
       }
@@ -1295,13 +1319,13 @@
       if (!known) { injected.push(preset.id); changed = true; }
 
       var record = meta[preset.id];
-      if (record && record.rev >= PRESET_REV) return;
+      if (record && record.rev >= targetRev) return;
 
       /* 기록이 없으면(이번 리비전 이전 데이터) 예전 프리셋 제목 그대로일 때만,
          기록이 있으면 사용자가 고친 흔적이 없을 때만 업데이트합니다. */
       var untouched = record
         ? (item.title === record.title && item.memo === record.memo)
-        : (!LEGACY_PRESET_TITLES[preset.id] || item.title.trim() === LEGACY_PRESET_TITLES[preset.id]);
+        : (!LEGACY_PRESET_TITLES[preset.id] || matchesLegacyTitle(preset, item.title));
       if (untouched) {
         item.title = preset.title;
         item.memo = preset.memo;
@@ -1309,7 +1333,7 @@
         item.updatedAt = Date.now();
         changed = true;
       }
-      meta[preset.id] = { rev: PRESET_REV, title: item.title, memo: item.memo };
+      meta[preset.id] = { rev: targetRev, title: item.title, memo: item.memo };
     });
 
     try { localStorage.setItem(PRESET_KEY, JSON.stringify(injected)); } catch (err) { /* 저장 실패 시 다음 방문에 다시 시도 */ }
