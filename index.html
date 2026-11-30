@@ -2925,7 +2925,7 @@
     var check = opts.check
       ? '<input class="fin-check tb-check" type="checkbox" data-id="' + esc(item.id) + '"' +
         (item.status === "완료" ? " checked" : "") +
-        ' aria-label="Done · 완료: ' + esc(en || ko) + '" onclick="event.stopPropagation()" />'
+        ' aria-label="' + esc((en || ko) + " · Done") + '" onclick="event.stopPropagation()" />'
       : "";
 
     /* 제목 아래 줄: 카테고리 · 담당 · 예정일 */
@@ -3000,7 +3000,7 @@
       var ac = CATEGORIES.indexOf(a.category);
       var bc = CATEGORIES.indexOf(b.category);
       if (ac !== bc) return ac - bc;
-      return a.createdAt - b.createdAt;
+      return b.createdAt - a.createdAt;
     });
     boardEl.innerHTML = todoBoardHtml(list);
     boardEl.hidden = false;
