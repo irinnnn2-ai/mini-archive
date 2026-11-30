@@ -120,7 +120,7 @@
     position: absolute;
     top: 0; bottom: 0; left: 0;
     width: 4px;
-    background: linear-gradient(180deg, #d9b972, var(--clay));
+    background: linear-gradient(180deg, #ecd7a9, #9fcbe6);
   }
 
   .briefing-head {
@@ -351,6 +351,11 @@
     text-transform: none;
     color: #8a93a0;
   }
+
+  /* 미니언·하비스 3D 캐릭터 (인라인 SVG) */
+  .pick-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .pick { width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; }
+  .cf-name .pick { width: 18px; height: 18px; margin-right: 5px; vertical-align: -4px; }
 
   /* 3D 푹신 아이콘 (Fluent 3D Emoji, 로컬 assets/icons) */
   .ico3d {
@@ -688,9 +693,18 @@
 
   .who .who-ko { margin-left: 4px; font-size: 10px; font-weight: 500; opacity: .75; }
 
-  .who--mini { color: #8c6b32; background: #fbf3de; border: 1px solid #ebd9b4; }
-  .who--habi { color: #3b82b6; background: #eaf4fb; border: 1px solid #cfe6f5; }
+  /* 미니언·하비스 캐릭터 배지 — 3D 입체 아이콘을 배경으로 깔아 마크업 수정 없이 모든 배지에 적용 */
+  .who--mini, .who--habi {
+    padding-left: 21px;
+    background-repeat: no-repeat;
+    background-position: 5px 50%;
+    background-size: 13px 13px;
+    line-height: 1.65;
+  }
+  .who--mini { color: #8c6b32; background-color: #fbf3de; border: 1px solid #ebd9b4; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cellipse%20cx%3D%2712%27%20cy%3D%2720.8%27%20rx%3D%275.8%27%20ry%3D%271.5%27%20fill%3D%27%230f172a%27%20opacity%3D%270.16%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%273%27%20width%3D%2716%27%20height%3D%2715.6%27%20rx%3D%275.6%27%20fill%3D%27%23e7cb90%27%20stroke%3D%27%23e2c68d%27%20stroke-width%3D%27.6%27%2F%3E%3Crect%20x%3D%274.9%27%20y%3D%273.9%27%20width%3D%2714.2%27%20height%3D%2713.6%27%20rx%3D%274.9%27%20fill%3D%27%23fef6e2%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%275%27%20y%3D%273.2%27%20width%3D%2714%27%20height%3D%278%27%20rx%3D%274.6%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%279.3%27%20cy%3D%2711.9%27%20r%3D%271.05%27%20fill%3D%27%237a5a22%27%2F%3E%3Ccircle%20cx%3D%2714.7%27%20cy%3D%2711.9%27%20r%3D%271.05%27%20fill%3D%27%237a5a22%27%2F%3E%3Cpath%20d%3D%27M9.7%2014.9c.8.9%202%20.9%202.8%200%27%20fill%3D%27none%27%20stroke%3D%27%237a5a22%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
+  .who--habi { color: #3b82b6; background-color: #eaf4fb; border: 1px solid #cfe6f5; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cellipse%20cx%3D%2712%27%20cy%3D%2720.8%27%20rx%3D%275.8%27%20ry%3D%271.5%27%20fill%3D%27%230f172a%27%20opacity%3D%270.16%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%273%27%20width%3D%2716%27%20height%3D%2715.6%27%20rx%3D%275.6%27%20fill%3D%27%23a8d3ec%27%20stroke%3D%27%239fcbe6%27%20stroke-width%3D%27.6%27%2F%3E%3Crect%20x%3D%274.9%27%20y%3D%273.9%27%20width%3D%2714.2%27%20height%3D%2713.6%27%20rx%3D%274.9%27%20fill%3D%27%23f2faff%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%275%27%20y%3D%273.2%27%20width%3D%2714%27%20height%3D%278%27%20rx%3D%274.6%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%279.3%27%20cy%3D%2711.9%27%20r%3D%271.05%27%20fill%3D%27%2324566f%27%2F%3E%3Ccircle%20cx%3D%2714.7%27%20cy%3D%2711.9%27%20r%3D%271.05%27%20fill%3D%27%2324566f%27%2F%3E%3Cpath%20d%3D%27M9.7%2014.9c.8.9%202%20.9%202.8%200%27%20fill%3D%27none%27%20stroke%3D%27%2324566f%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
   .who--both { color: #5b6470; background: #f3f4f6; border: 1px solid #e3e7ed; }
+  .who--both .pick { width: 13px; height: 13px; margin-right: 2px; vertical-align: -2.5px; }
 
   /* ── finance cash flow ──────────────────── */
   .cf-teaser {
@@ -714,16 +728,10 @@
 
   .cf-teaser .ct-ico {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #ffffff;
-    background: var(--clay);
-    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    border-radius: 0;
+    background: none;
   }
 
   .cf-teaser .ct-text { flex: 1 1 auto; font-size: 12.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
@@ -1169,6 +1177,34 @@
 </style>
 </head>
 <body>
+  <svg class="pick-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pickMiniGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fef6e2" />
+        <stop offset="1" stop-color="#e7cb90" />
+      </linearGradient>
+      <linearGradient id="pickHabiGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2faff" />
+        <stop offset="1" stop-color="#a8d3ec" />
+      </linearGradient>
+    </defs>
+    <symbol id="pick-mini" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="20.8" rx="5.8" ry="1.5" fill="#0f172a" opacity=".16" />
+      <rect x="4" y="3" width="16" height="15.6" rx="5.6" fill="url(#pickMiniGrad)" stroke="#e2c68d" stroke-width=".6" />
+      <rect x="5" y="3.3" width="14" height="7.6" rx="4.4" fill="#ffffff" opacity=".5" />
+      <circle cx="9.3" cy="11.9" r="1.05" fill="#7a5a22" />
+      <circle cx="14.7" cy="11.9" r="1.05" fill="#7a5a22" />
+      <path d="M9.7 14.9c.8.9 2 .9 2.8 0" fill="none" stroke="#7a5a22" stroke-width="1.1" stroke-linecap="round" />
+    </symbol>
+    <symbol id="pick-habi" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="20.8" rx="5.8" ry="1.5" fill="#0f172a" opacity=".16" />
+      <rect x="4" y="3" width="16" height="15.6" rx="5.6" fill="url(#pickHabiGrad)" stroke="#9fcbe6" stroke-width=".6" />
+      <rect x="5" y="3.3" width="14" height="7.6" rx="4.4" fill="#ffffff" opacity=".5" />
+      <circle cx="9.3" cy="11.9" r="1.05" fill="#24566f" />
+      <circle cx="14.7" cy="11.9" r="1.05" fill="#24566f" />
+      <path d="M9.7 14.9c.8.9 2 .9 2.8 0" fill="none" stroke="#24566f" stroke-width="1.1" stroke-linecap="round" />
+    </symbol>
+  </svg>
   <div class="wrap">
     <header class="masthead">
       <p class="kicker">Personal Archive <span class="kicker-ko">· 개인 아카이브</span></p>
@@ -1218,7 +1254,7 @@
     </div>
 
     <button class="cf-teaser" id="cfTeaser" type="button" data-goto-category="Finance" hidden>
-      <span class="ct-ico" aria-hidden="true">₩</span>
+      <img class="ico3d ct-ico" src="assets/icons/money-bag.png" alt="" aria-hidden="true" />
       <span class="ct-text">Monthly Cash Flow · Mini vs Habi<span class="ko">이번 달 현금흐름 · 미니 · 하비 비교 보기</span></span>
       <span class="ct-arrow" aria-hidden="true">→</span>
     </button>
@@ -1233,7 +1269,7 @@
       <div class="cf-pair">
         <article class="cf-col cf-col--habi">
           <div class="cf-top">
-            <p class="cf-name">Habi <span class="ko">하비</span></p>
+            <p class="cf-name"><svg class="pick" aria-hidden="true"><use href="#pick-habi"></use></svg>Habi <span class="ko">하비</span></p>
             <p class="cf-income-box">
               <span class="cf-income-label">Income <span class="ko">소득</span></span>
               <span class="cf-income">₩7,000,000</span>
@@ -1305,7 +1341,7 @@
 
         <article class="cf-col cf-col--mini">
           <div class="cf-top">
-            <p class="cf-name">Mini <span class="ko">미니</span></p>
+            <p class="cf-name"><svg class="pick" aria-hidden="true"><use href="#pick-mini"></use></svg>Mini <span class="ko">미니</span></p>
             <p class="cf-income-box">
               <span class="cf-income-label">Income <span class="ko">소득</span></span>
               <span class="cf-income">₩4,571,632</span>
@@ -1476,7 +1512,7 @@
           </li>
           <li class="fin-item">
             <input class="fin-check" type="checkbox" data-id="ft-pay-route" aria-label="하비 폰요금·인터넷 코웨이 현대카드 결제 변경 · Done" />
-            <span class="who who--both">미니·하비</span>
+            <span class="who who--both"><svg class="pick" aria-hidden="true"><use href="#pick-mini"></use></svg><svg class="pick" aria-hidden="true"><use href="#pick-habi"></use></svg>미니·하비</span>
             <span class="fin-title">하비 폰요금(2.1만)·인터넷(3.08만) 코웨이 현대카드 결제 변경</span>
             <span class="fin-date">결제</span>
           </li>
