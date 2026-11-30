@@ -783,8 +783,8 @@
     border-radius: 11px;
   }
 
-  .cf-col--mini { background: #fffdf7; border-color: #ede1c8; }
-  .cf-col--habi { background: #f8fbfe; border-color: #cfe6f5; }
+  .cf-col--mini { background: #fffdf8; border-color: #ede1c8; border-top: 3px solid #ecd7a9; }
+  .cf-col--habi { background: #f8fbfe; border-color: #cfe6f5; border-top: 3px solid #bfdff3; }
 
   .cf-name {
     align-self: flex-start;
@@ -854,7 +854,10 @@
 
   .cf-fig { min-height: 40px; padding: 5px 7px 6px; border: 1px solid var(--line); border-radius: 8px; }
   .cf-fig--fixed { background: #fcf4e1; border-color: #eddcbe; }
-  .cf-fig--free { background: #edf6fc; border-color: #cfe6f5; }
+  .cf-fig--free { background: #f6f8fa; border-color: #e6e9ee; }
+  .cf-col--habi .cf-fig--fixed { background: #eaf4fb; border-color: #cfe6f5; }
+  .cf-col--mini .cf-fig--fixed .cf-fig-label { color: #8c6b32; }
+  .cf-col--habi .cf-fig--fixed .cf-fig-label { color: #3b82b6; }
 
   .cf-fig-label { margin: 0; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8a93a0; line-height: 1.35; }
   .cf-fig-label .ko { margin-left: 2px; letter-spacing: 0; text-transform: none; }
