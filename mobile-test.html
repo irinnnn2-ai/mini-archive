@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>mobile preview</title>
+<script>
+  /* 미리보기용: iframe이 읽기 전에 이 브라우저의 아카이브 저장을 비워 프리셋 기준 화면을 그립니다. */
+  (function () {
+    try {
+      ['mini-archive.v1', 'mini-archive.presets.v1', 'mini-archive.presets.v2', 'mini-archive.fintodo.v1']
+        .forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+  })();
+</script>
 <style>
   body { margin: 0; background: #dfe3e8; font: 12px/1.4 sans-serif; }
   .row { display: flex; flex-direction: column; gap: 14px; padding: 14px; align-items: flex-start; }
@@ -15,23 +24,15 @@
 </head>
 <body>
 <div class="row">
-  <div class="col"><div class="cap">390 · briefing + unified to-do</div><iframe id="f1" src="index.html?v=14" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · to-do checked + wish closed</div><iframe id="f2" src="index.html?v=14" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · wish · 갈망템 open</div><iframe id="f3" src="index.html?v=14" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · wish detail (best price button)</div><iframe id="f4" src="index.html?v=14" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · idea open (all categories)</div><iframe id="f5" src="index.html?v=14" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · finance tab (its own to-do + idea)</div><iframe id="f6" src="index.html?v=14" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · home tab (its own to-do + wish)</div><iframe id="f7" src="index.html?v=14" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · briefing + unified to-do</div><iframe id="f1" src="index.html?v=15" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · to-do checked + wish closed</div><iframe id="f2" src="index.html?v=15" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · wish · 갈망템 open</div><iframe id="f3" src="index.html?v=15" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · wish detail (best price button)</div><iframe id="f4" src="index.html?v=15" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · idea open (all categories)</div><iframe id="f5" src="index.html?v=15" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · finance tab (its own to-do + idea)</div><iframe id="f6" src="index.html?v=15" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · home tab (its own to-do + wish)</div><iframe id="f7" src="index.html?v=15" width="390" height="900"></iframe></div>
 </div>
 <script>
-  /* 미리보기용: 이 브라우저에 저장된 아카이브 상태를 비워 프리셋 기준 화면을 다시 그립니다. */
-  (function () {
-    try {
-      ['mini-archive.v1', 'mini-archive.presets.v1', 'mini-archive.presets.v2', 'mini-archive.fintodo.v1']
-        .forEach(function (k) { localStorage.removeItem(k); });
-    } catch (e) {}
-  })();
-
   function scrollToSel(f, sel, offset) {
     try {
       var d = f.contentDocument, w = f.contentWindow;
