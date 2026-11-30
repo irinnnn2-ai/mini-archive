@@ -679,7 +679,7 @@
     border: 1px solid var(--sand-deep);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    scroll-margin-top: 96px;
+    scroll-margin-top: 130px;
   }
 
   .cf-teaser[hidden],
@@ -820,6 +820,29 @@
 
   .cf-pay-note { margin: 5px 0 0; font-size: 8px; line-height: 1.45; color: #a89d8c; word-break: keep-all; }
   .cf-pay-note .lbl { display: block; font-size: 6.8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b6aa98; }
+
+  /* 넓은 화면에서는 같은 표를 조금 더 크게 */
+  @media (min-width: 640px) {
+    .cf-col { padding: 12px 12px 13px; }
+    .cf-name { font-size: 13px; }
+    .cf-income-label { font-size: 9.5px; }
+    .cf-income { font-size: 21px; }
+    .cf-fig-label { font-size: 9px; }
+    .cf-fig-value { font-size: 11.5px; }
+    .cf-table thead th { font-size: 8px; }
+    .cf-col-date { width: 32px; }
+    .cf-col-amt { width: 76px; }
+    .c-date { font-size: 9px; }
+    .c-item .i-en { font-size: 7.5px; }
+    .c-item .i-ko { font-size: 11px; }
+    .c-amt { font-size: 10px; }
+    .cf-pay-note { font-size: 9px; }
+    .cf-pay-note .lbl { font-size: 7.5px; }
+    .cf-table--joint .c-item .i-ko { font-size: 11.5px; }
+    .cf-table--joint .c-amt { font-size: 12px; }
+    .fin-title { font-size: 13.5px; }
+    .fin-date { font-size: 11px; }
+  }
 
   .cf-joint {
     margin-top: 11px;
