@@ -576,9 +576,9 @@
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: .01em;
-    color: #8e3d59;
+    color: #7c2d47;
     text-decoration: none;
-    background: linear-gradient(180deg, #fff9fb 0%, #fde9f0 62%, #fbdde8 100%);
+    background: linear-gradient(180deg, #fffafc 0%, #fde6ef 62%, #fbd9e5 100%);
     border: 1px solid #f7d8e3;
     border-radius: 999px;
     box-shadow:
@@ -593,7 +593,7 @@
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0;
-    color: #b4698a;
+    color: #a2517a;
   }
   .wish-cta:hover {
     filter: brightness(1.015);
@@ -2863,7 +2863,9 @@
     var memo = item.memo ? '<div class="wish-memo">' + bi(item.memo, "m-en", "m-ko") + "</div>" : "";
 
     /* 최저가 바로가기 — 3D 카트 아이콘 + 영문 라벨 + 작은 국문 */
-    var buyLabel = item.buyLabel || "Best Price · 최저가 바로가기";
+    var buyLabel = item.buyLabel && item.buyLabel !== "최저가 바로가기"
+      ? item.buyLabel
+      : "Best Price · 최저가 바로가기";
     var buyLabelHtml;
     if (buyLabel.indexOf("·") >= 0) {
       var bits = buyLabel.split("·");
