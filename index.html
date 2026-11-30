@@ -1297,8 +1297,6 @@
     .c-item .i-en { font-size: 7.5px; }
     .c-item .i-ko { font-size: 11px; }
     .c-amt { font-size: 10px; }
-    .fin-title { font-size: 13.5px; }
-    .fin-date { font-size: 11px; }
   }
 
   .cf-sum {
@@ -1377,30 +1375,7 @@
 
   .cashflow .who { margin: 0; }
 
-  /* ── finance to-do checklist ────────────── */
-  .fin-todo { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
-
-  .fin-todo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
-
-  .fin-todo-title { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
-  .fin-todo-title .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #8a93a0; }
-  .fin-todo-count { font-size: 9.5px; font-weight: 700; color: #8a93a0; font-variant-numeric: tabular-nums; }
-
-  .fin-todo-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-
-  .fin-item {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 9px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-  }
-
-  .fin-item.is-done { background: #f7f8fa; border-color: #eceef2; }
-
+  /* ── checklist checkbox (통합 To-Do에서 사용) ── */
   .fin-check {
     appearance: none;
     -webkit-appearance: none;
@@ -1421,46 +1396,6 @@
   .fin-check:checked { background: var(--clay); border-color: var(--clay); }
   .fin-check:checked::after { content: "✓"; font-size: 12px; font-weight: 700; line-height: 1; color: #ffffff; }
   .fin-check:focus-visible { outline: 2px solid rgba(59, 130, 182, .45); outline-offset: 2px; }
-
-  .fin-title { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--ink); word-break: keep-all; -webkit-user-select: text; user-select: text; }
-  .fin-item.is-done .fin-title { color: #8a93a0; text-decoration: line-through; text-decoration-thickness: 1px; }
-
-  .fin-date { font-size: 10px; font-weight: 700; color: #8a93a0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .fin-item.is-done .fin-date { color: #b0b8c4; }
-
-  /* Finance Idea — Finance To-Do와 같은 섹션 단위(기본 접힘) */
-  .fin-idea { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
-  .fin-idea-head { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
-  .fin-idea-head::-webkit-details-marker { display: none; }
-  .fin-idea-title {
-    display: inline-flex;
-    align-items: center;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: #3b82b6;
-  }
-  .fin-idea-title .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #8a93a0; }
-  .fin-idea-count { margin-left: auto; font-size: 9.5px; font-weight: 700; color: #8a93a0; font-variant-numeric: tabular-nums; }
-  .fin-idea-chev { color: #9aa3b0; font-size: 10px; transition: transform .18s ease; }
-  .fin-idea[open] .fin-idea-chev { transform: rotate(180deg); }
-
-  .fin-idea-sub { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: #78818f; word-break: keep-all; }
-
-  .fin-idea-list { display: grid; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none; }
-  .fin-idea-list li {
-    display: grid;
-    gap: 2px;
-    padding: 8px 10px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-  }
-  .fin-idea-list .fi-name { font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
-  .fin-idea-list .fi-note { font-size: 11px; line-height: 1.4; color: #78818f; word-break: keep-all; }
-  .fin-idea-list .fin-idea-when { background: #f7fafd; border-color: #e3eef8; }
-  .fin-idea-list .fin-idea-when .fi-name { color: #2f6b96; }
 
   /* ── footer ─────────────────────────────── */
   .foot {
