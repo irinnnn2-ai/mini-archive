@@ -352,6 +352,42 @@
     color: #ab9d8a;
   }
 
+  .card-flags { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+
+  /* To-Do / Wish / Idea / Stock 배지 */
+  .kind {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px 2px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .kind--todo { color: #9a5b3b; background: #fbeee5; border-color: #f0dccb; }
+  .kind--wish { color: #a4567c; background: #fdf0f5; border-color: #f2d9e4; }
+  .kind--idea { color: #625aa3; background: #f2f1fb; border-color: #e0dcf3; }
+  .kind--stock { color: #3f7a6c; background: #eef7f4; border-color: #d5eae3; }
+
+  /* Home 목록의 종류별 묶음 제목 */
+  .group-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 -4px;
+  }
+
+  .group-head:first-child { margin-top: 0; }
+  .group-head .g-ko { font-size: 11.5px; font-weight: 700; color: #a49b8f; }
+  .group-head .g-line { flex: 1; height: 1px; background: var(--sand); }
+  .group-head .g-count { font-size: 10px; font-weight: 700; color: #b3aa9f; font-variant-numeric: tabular-nums; }
+
   .status-chip {
     display: inline-flex;
     align-items: center;
@@ -633,6 +669,7 @@
 
   .who--mini { color: #8a5a3f; background: #fbf0e7; border: 1px solid #f0e0d2; }
   .who--habi { color: #4c6952; background: #f1f6ee; border: 1px solid #dde7d8; }
+  .who--both { color: #6d5f4d; background: #f7f1e6; border: 1px solid #e9dcc6; }
 
   /* ── finance cash flow ──────────────────── */
   .cf-teaser {
@@ -879,19 +916,25 @@
   .cf-total-fixed b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cf-total-fixed .pct { margin-left: 3px; font-weight: 700; color: #a2927f; }
 
+  /* 둘 합산 가용 현금 — 한 줄로 눌러 담은 요약 상자 */
   .cf-result {
-    margin-top: 12px;
-    padding: 10px 11px 11px;
-    background: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin: 10px 0 0;
+    padding: 10px 14px;
+    background: #f4f8f1;
+    border: 1px solid #dde7d8;
+    border-left: 3px solid #8faa93;
     border-radius: 10px;
-    color: #fdfaf3;
   }
 
-  .cf-result-label { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: #f2e5d2; }
-  .cf-result-en { margin: 1px 0 0; font-size: 7.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a89d8c; }
-  .cf-result-val { margin: 5px 0 0; font-size: clamp(15px, 4.9vw, 20px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #fffdf8; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .cf-result-sub { margin: 2px 0 0; font-size: 8.5px; font-weight: 600; color: #b5ab9c; }
-  .cf-result-sub span { display: block; }
+  .cf-result-text { min-width: 0; }
+  .cf-result-label { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #3f5c45; }
+  .cf-result-en { margin: 2px 0 0; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8ba291; }
+  .cf-result-val { margin: 0; font-size: clamp(18px, 5vw, 20px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .cf-total-label { margin: 0; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a89d8c; }
   .cf-total-label .ko { margin-left: 3px; letter-spacing: 0; text-transform: none; }
@@ -976,6 +1019,29 @@
 
   .fin-date { font-size: 10px; font-weight: 700; color: #a89d8c; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .fin-item.is-done .fin-date { color: #b8b0a3; }
+
+  /* Finance Idea — to-do와 구분되는 후보 요약 상자 */
+  .fin-idea {
+    margin: 10px 0 0;
+    padding: 10px 12px 11px;
+    background: #f6f5fd;
+    border: 1px solid #e2dff4;
+    border-left: 3px solid #8d86cf;
+    border-radius: 10px;
+  }
+
+  .fin-idea-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+
+  .fin-idea-title { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #625aa3; }
+  .fin-idea-title .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #948dae; }
+
+  .fin-idea-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+  .fin-idea-lead .ko { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: #6f6a63; }
+
+  .fin-idea-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .fin-idea-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; font-size: 11px; line-height: 1.45; color: #5f594f; word-break: keep-all; }
+  .fin-idea-list b { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: #625aa3; }
+  .fin-idea-list .ko { display: block; color: #8b857c; }
 
   /* ── footer ─────────────────────────────── */
   .foot {
@@ -1150,7 +1216,7 @@
       <header class="cf-head">
         <p class="cf-kicker">Monthly Cash Flow · 월 현금흐름</p>
         <h2 class="cf-title" id="cfTitle">2026년 12월<span class="ko">Dec 2026</span></h2>
-        <p class="cf-sub">Income − fixed costs = available cash · ranges are estimates<span class="ko">소득 − 고정비 = 가용 현금 · 범위는 최소~최대 예상치</span></p>
+        <p class="cf-sub">Income − fixed costs = available cash<span class="ko">소득 − 고정비 = 가용 현금</span></p>
       </header>
 
       <div class="cf-pair">
@@ -1158,22 +1224,22 @@
           <p class="cf-name">Mini <span class="ko">미니</span></p>
           <p class="cf-income-label">Income <span class="ko">소득</span></p>
           <p class="cf-income">₩4,571,632</p>
-          <div class="cf-bar" role="img" aria-label="Mini: fixed costs about 62 percent, available cash about 38 percent · 미니 고정비 약 62%, 가용 현금 약 38%">
-            <span class="seg seg--fixed" style="width:62%"></span>
-            <span class="seg seg--free" style="width:38%"></span>
+          <div class="cf-bar" role="img" aria-label="Mini: fixed costs about 63 percent, available cash about 37 percent · 미니 고정비 63%, 가용 현금 37%">
+            <span class="seg seg--fixed" style="width:63%"></span>
+            <span class="seg seg--free" style="width:37%"></span>
           </div>
           <p class="cf-bar-key">
-            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 62%<span class="ko">고정비</span></span>
-            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 38%<span class="ko">가용</span></span>
+            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 63%<span class="ko">고정비</span></span>
+            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 37%<span class="ko">가용</span></span>
           </p>
           <div class="cf-figures">
             <div class="cf-fig cf-fig--fixed">
               <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
-              <p class="cf-fig-value">₩2,773,609–2,873,609 <span class="pct">62%</span></p>
+              <p class="cf-fig-value">₩2,873,609 <span class="pct">63%</span></p>
             </div>
             <div class="cf-fig cf-fig--free">
               <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
-              <p class="cf-fig-value">₩1,698,023–1,798,023 <span class="pct">38%</span></p>
+              <p class="cf-fig-value">₩1,698,023 <span class="pct">37%</span></p>
             </div>
           </div>
           <table class="cf-table">
@@ -1190,7 +1256,7 @@
               <tr>
                 <td class="c-date">–</td>
                 <td class="c-item"><span class="i-en">Mortgage</span><span class="i-ko">주담대</span></td>
-                <td class="c-amt"><span>2,000,000</span><span>~2,100,000</span></td>
+                <td class="c-amt"><span>2,100,000</span></td>
               </tr>
               <tr>
                 <td class="c-date">–</td>
@@ -1200,7 +1266,7 @@
               <tr>
                 <td class="c-date">카드</td>
                 <td class="c-item"><span class="i-en">Maintenance · Cheonan</span><span class="i-ko">천안 관리비</span></td>
-                <td class="c-amt"><span>~250,000</span></td>
+                <td class="c-amt"><span>250,000</span></td>
               </tr>
               <tr>
                 <td class="c-date">–</td>
@@ -1242,11 +1308,11 @@
           <div class="cf-figures">
             <div class="cf-fig cf-fig--fixed">
               <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
-              <p class="cf-fig-value">~₩1,389,800 <span class="pct">20%</span></p>
+              <p class="cf-fig-value">₩1,389,800 <span class="pct">20%</span></p>
             </div>
             <div class="cf-fig cf-fig--free">
               <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
-              <p class="cf-fig-value">~₩5,610,200 <span class="pct">80%</span></p>
+              <p class="cf-fig-value">₩5,610,200 <span class="pct">80%</span></p>
             </div>
           </div>
           <table class="cf-table">
@@ -1273,12 +1339,12 @@
               <tr>
                 <td class="c-date">–</td>
                 <td class="c-item"><span class="i-en">Insurance ×2</span><span class="i-ko">보험 2건</span></td>
-                <td class="c-amt"><span>~188,000</span></td>
+                <td class="c-amt"><span>188,000</span></td>
               </tr>
               <tr>
                 <td class="c-date">카드</td>
                 <td class="c-item"><span class="i-en">Internet</span><span class="i-ko">인터넷</span></td>
-                <td class="c-amt"><span>~30,800</span></td>
+                <td class="c-amt"><span>30,800</span></td>
               </tr>
               <tr>
                 <td class="c-date">카드</td>
@@ -1315,7 +1381,7 @@
 
         <p class="cf-total-label">Household income <span class="ko">부부 총수입</span></p>
         <p class="cf-total">₩11,571,632</p>
-        <p class="cf-total-fixed">− Fixed costs 고정비 <b>₩4,201,199–4,301,199</b> <span class="pct">37%</span></p>
+        <p class="cf-total-fixed">− Fixed costs 고정비 <b>₩4,301,199</b> <span class="pct">37%</span></p>
         <div class="cf-bar" role="img" aria-label="Household: fixed costs about 37 percent, available cash about 63 percent · 부부 합계 고정비 약 37%, 가용 현금 약 63%">
           <span class="seg seg--fixed" style="width:37%"></span>
           <span class="seg seg--free" style="width:63%"></span>
@@ -1326,10 +1392,11 @@
         </p>
 
         <div class="cf-result">
-          <p class="cf-result-label">= 둘 합산 가용 현금</p>
-          <p class="cf-result-en">Combined Available Cash</p>
-          <p class="cf-result-val">~₩7,270,433 – 7,370,433</p>
-          <p class="cf-result-sub">63% of household income<span>부부 총수입의 63%</span></p>
+          <div class="cf-result-text">
+            <p class="cf-result-label">= 둘 합산 가용 현금</p>
+            <p class="cf-result-en">Combined Available Cash · 63% of household income</p>
+          </div>
+          <p class="cf-result-val">₩7,270,433</p>
         </div>
       </div>
 
@@ -1342,17 +1409,17 @@
           <span style="width:8%;background:#c9c0ae"></span>
         </div>
         <ul class="cf-cat-legend">
-          <li><span class="sw" style="background:#a2674a" aria-hidden="true"></span><span class="cl">Housing · Mortgage + Rent<span class="ko">주거 · 주담대 + 월세</span></span><em>~70%</em></li>
-          <li><span class="sw" style="background:#c99a72" aria-hidden="true"></span><span class="cl">Family &amp; Loan<span class="ko">가족 · 부모님 차용금</span></span><em>~13%</em></li>
-          <li><span class="sw" style="background:#8faa93" aria-hidden="true"></span><span class="cl">Insurance<span class="ko">보험</span></span><em>~9%</em></li>
-          <li><span class="sw" style="background:#c9c0ae" aria-hidden="true"></span><span class="cl">Living · Subscription · Telecom<span class="ko">생활 · 구독 · 통신</span></span><em>~8%</em></li>
+          <li><span class="sw" style="background:#a2674a" aria-hidden="true"></span><span class="cl">Housing · Mortgage + Rent<span class="ko">주거 · 주담대 + 월세</span></span><em>70%</em></li>
+          <li><span class="sw" style="background:#c99a72" aria-hidden="true"></span><span class="cl">Family &amp; Loan<span class="ko">가족 · 부모님 차용금</span></span><em>13%</em></li>
+          <li><span class="sw" style="background:#8faa93" aria-hidden="true"></span><span class="cl">Insurance<span class="ko">보험</span></span><em>9%</em></li>
+          <li><span class="sw" style="background:#c9c0ae" aria-hidden="true"></span><span class="cl">Living · Subscription · Telecom<span class="ko">생활 · 구독 · 통신</span></span><em>8%</em></li>
         </ul>
       </div>
 
       <div class="fin-todo" id="finTodo">
         <div class="fin-todo-head">
           <p class="fin-todo-title">Finance To-Do <span class="ko">금융 할 일</span></p>
-          <span class="fin-todo-count" id="finTodoCount">0 / 4</span>
+          <span class="fin-todo-count" id="finTodoCount">0 / 5</span>
         </div>
         <ul class="fin-todo-list">
           <li class="fin-item">
@@ -1379,6 +1446,25 @@
             <span class="fin-title">추천 신용카드 발급</span>
             <span class="fin-date">12/20</span>
           </li>
+          <li class="fin-item">
+            <input class="fin-check" type="checkbox" data-id="ft-pay-route" aria-label="하비 폰요금·인터넷 코웨이 현대카드 결제 변경 · Done" />
+            <span class="who who--both">미니·하비</span>
+            <span class="fin-title">하비 폰요금(2.1만)·인터넷(3.08만) 코웨이 현대카드 결제 변경</span>
+            <span class="fin-date">결제</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="fin-idea" id="finIdea">
+        <div class="fin-idea-head">
+          <p class="fin-idea-title">Finance Idea <span class="ko">카드 후보 요약</span></p>
+          <span class="kind kind--idea">Idea</span>
+        </div>
+        <p class="fin-idea-lead">신한카드 처음(ANNIVERSE) 1순위 — KTX·택시·고속버스·외식 5%<span class="ko">하비 소비형태에 맞춰 추린 개인카드 후보 · 12/20 연회비·신규 캐시백 반영 후 최종 결정</span></p>
+        <ul class="fin-idea-list">
+          <li><b>1순위</b><span>신한카드 처음(ANNIVERSE) · KTX·택시·고속버스·외식 5%<span class="ko">교통·외식 비중이 큰 하비 소비에 맞는 1순위</span></span></li>
+          <li><b>비교군</b><span>KB WE:SH Travel · 신한 B.Big · NH 올바른지구<span class="ko">연회비·혜택 조건 비교용</span></span></li>
+          <li><b>결정</b><span>12/20 연회비·신규 캐시백 반영 후 최종 발급<span class="ko">발급은 위 To-Do 4번과 같이 진행</span></span></li>
         </ul>
       </div>
 
@@ -1526,12 +1612,16 @@
           </label>
         </div>
         <label class="field">
+          <span>Type <span class="f-ko">· 종류</span> <em>optional · 선택</em></span>
+          <select id="fKind"></select>
+        </label>
+        <label class="field">
           <span>Link URL <span class="f-ko">· 링크 주소</span> <em>optional · 선택</em></span>
           <input id="fUrl" type="url" inputmode="url" placeholder="https://" />
         </label>
         <label class="field">
-          <span>Thumbnail image URL <span class="f-ko">· 썸네일 주소</span> <em>optional · 선택</em></span>
-          <input id="fThumb" type="url" inputmode="url" placeholder="https://" />
+          <span>Thumbnail image <span class="f-ko">· 썸네일</span> <em>optional · 선택</em></span>
+          <input id="fThumb" type="text" inputmode="url" placeholder="https:// or assets/photo.jpg" />
         </label>
         <label class="field">
           <span>Memo <span class="f-ko">· 메모</span> <em>optional · 선택</em></span>
@@ -1594,6 +1684,15 @@
   var STATUS_NEXT = { "관심 / 예정": "진행 중", "진행 중": "완료", "완료": "관심 / 예정" };
   var STATUS_RANK = { "관심 / 예정": 0, "진행 중": 1, "완료": 2 };
 
+  /* 종류: To-Do · Wish · Idea · Stock */
+  var KINDS = ["todo", "wish", "idea", "stock"];
+  var KIND_META = {
+    todo: { en: "To-Do", ko: "할 일", cls: "kind--todo" },
+    wish: { en: "Wish", ko: "갖고 싶은 것", cls: "kind--wish" },
+    idea: { en: "Idea", ko: "아이디어", cls: "kind--idea" },
+    stock: { en: "Stock", ko: "재고", cls: "kind--stock" }
+  };
+
   var listEl = document.getElementById("list");
   var summaryEl = document.getElementById("summary");
   var categoryChipsEl = document.getElementById("categoryChips");
@@ -1624,6 +1723,10 @@
   function safeUrl(raw) {
     var value = String(raw || "").trim();
     if (!value) return "";
+    /* assets/… 같은 상대 경로는 이 페이지 기준 파일 주소로 그대로 둡니다. */
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(value) && value.indexOf("//") !== 0 && value.charAt(0) !== "/") {
+      return value.replace(/[\s"'<>]/g, "");
+    }
     try {
       var parsed = new URL(value, "https://example.invalid/");
       if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
@@ -1667,6 +1770,7 @@
       title: String(item.title == null ? "" : item.title).slice(0, 260),
       category: category,
       status: status,
+      kind: KINDS.indexOf(item.kind) >= 0 ? item.kind : "",
       url: safeUrl(item.url),
       thumb: safeUrl(item.thumb),
       memo: String(item.memo == null ? "" : item.memo).slice(0, 600),
@@ -1721,20 +1825,15 @@
     {
       id: "preset-home-supp",
       rev: 3,
+      kind: "todo",
       title: "[Supplements] Couple's Stack: Shared · Habi · Mini\n[영양제] 부부 조합: 공통 · 하비 · 미니 구분",
       category: "Home",
       status: "관심 / 예정",
       memo: "Shared: rTG Omega-3 (1000), Vitamin D3 (2000 IU), High-dose B-Complex (planned) | Habi only: Jarrow-Dophilus, CoQ10 (planned) | Mini only: Fem-Dophilus, Theracurmin Super Plus 100\n공통: rTG 오메가3 · 비타민 D 2000IU · 고함량 B콤플렉스(예정) | 하비: 자로우 도필러스 · 코큐텐(예정) | 미니: 자로우 펨 도피러스 · 테라큐민 슈퍼플러스 100"
     },
     {
-      id: "preset-home-sofa-inv",
-      title: "Furniture & stock: 3 sofa seat-cushion covers · cushion lint removal planned\n[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
-      category: "Home",
-      status: "관심 / 예정",
-      memo: "No purchase · use the lint remover at home on the cushions · 3 seat-cushion covers in stock.\n구매 안 함 · 집에 있는 보풀제거기로 쿠션 보풀 제거 예정 · 좌방석 커버 재고 3개"
-    },
-    {
       id: "preset-home-sofa-fix",
+      kind: "todo",
       title: "Furniture & repair: zippers broken on 2 sofa cushions (take to a repair shop)\n[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
       category: "Home",
       status: "관심 / 예정",
@@ -1742,6 +1841,7 @@
     },
     {
       id: "preset-home-goodwill",
+      kind: "todo",
       title: "Declutter & donate: Goodwill Store clothing donation (free 1-box courier pickup)\n[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
       category: "Home",
       status: "관심 / 예정",
@@ -1750,6 +1850,7 @@
     },
     {
       id: "preset-home-books",
+      kind: "todo",
       title: "Declutter & sell: used-book buyback (Aladin · YES24)\n[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)",
       category: "Home",
       status: "관심 / 예정",
@@ -1758,32 +1859,67 @@
     },
     {
       id: "preset-home-wedding-gift",
-      title: "[Family · Gift] Wedding photo frame or album for parents\n[가족·선물] 부모님 결혼식 사진 액자·앨범 제작",
+      rev: 3,
+      kind: "todo",
+      title: "[Family · Gift] Print wedding photos for parents\n[가족·선물] 부모님 웨딩사진 인화해 드리기",
       category: "Home",
       status: "관심 / 예정",
-      memo: "Select photos and order a frame or photo album for both sets of parents.\n결혼식 사진 셀렉 후 양가 부모님께 드릴 액자 또는 앨범 주문하기"
-    },
-    {
-      id: "preset-home-wedding-keyring",
-      title: "[Idea · Home] Outdoor wedding snap & entryway couple keyring\n[아이디어·집] 야외 웨딩스냅 재촬영 & 현관 커플 키링 제작",
-      category: "Home",
-      status: "관심 / 예정",
-      memo: "Retake outdoor wedding snap photos together and make custom couple keyrings for the entryway.\n야외 웨딩스냅 다시 촬영한 뒤 사진으로 집 현관 앞 커플 키링 등 굿즈 제작해 보기"
+      memo: "Pick the shots and print them for both sets of parents — a frame or album only if they want a display copy.\n결혼식 사진 셀렉 후 양가 부모님께 인화해 드리기 · 액자·앨범으로 드릴지는 인화 후에 결정"
     },
     {
       id: "preset-home-appliance-filters",
+      kind: "todo",
       title: "[Cleaning · Home] Minix filter replacement & dryer filter cleaning\n[청소·가전] 미닉스 필터 교체 & 빨래건조기 필터 청소",
       category: "Home",
       status: "관심 / 예정",
       memo: "Replace Minix filter when due and clean the clothes dryer lint/heat-exchanger filter.\n미닉스 필터 교체 주기 확인 후 교체하고 빨래건조기 먼지·열교환기 필터 청소하기"
     },
     {
-      id: "preset-home-tapo-strip",
+      id: "preset-home-wish-sander",
       rev: 1,
-      title: "[Home Decor · In Stock] Tapo LED light strip — computer room decor idea\n[집 꾸미기 · 재고] 선물받은 Tapo 스트립 조명 보유 중 · 컴퓨터방 장식",
+      kind: "wish",
+      title: "[Cleaning] LATITI NanoFit Micro Sander 500g\n[청소용품] 라티티 나노핏 마이크로 샌더 500g",
       category: "Home",
       status: "관심 / 예정",
-      memo: "Received as a gift and currently in stock. Idea: install in the computer room for indirect/desk mood lighting.\n선물로 받아 재고 보유 중 · 컴퓨터방 책상/벽면 간접조명 장식 아이디어"
+      thumb: "assets/latiti-nanofit-sander.jpg",
+      url: "https://search.shopping.naver.com/search/all?query=라티티 나노핏 마이크로 샌더",
+      memo: "Checked 2026-12-01: ₩13,800–15,790 for one (₩3,500 shipping) · 3-pack ₩41,400 (₩13,800 each) · polishing cream that lifts burn marks and grease from stainless pans, taps and tiles.\n조회일 2026-12-01 기준 1개 13,800~15,790원(배송비 3,500원 별도) · 3개 묶음 41,400원(개당 13,800원) · 스텐 냄비 탄 자국·수전·타일 찌든때를 닦는 연마 크림 500g. 청소용품 위시."
+    },
+    {
+      id: "preset-home-tapo-strip",
+      rev: 3,
+      kind: "idea",
+      title: "[Home Decor] Decorate the computer room with the Tapo LED strip\n[집 꾸미기] Tapo LED 스트립으로 컴퓨터방 꾸미기",
+      category: "Home",
+      status: "관심 / 예정",
+      memo: "Use the gifted strip for desk / back-wall indirect lighting and set scenes in the app.\n선물받은 스트립으로 책상·벽면 간접조명 위치를 잡고 앱 장면(scene) 구성해 보기"
+    },
+    {
+      id: "preset-home-wedding-keyring",
+      rev: 3,
+      kind: "idea",
+      title: "[Home Decor · Craft] Entryway wall frame & couple keyring (with outdoor wedding snap)\n[집 꾸미기·제작] 현관 벽 부착용 액자·커플 키링 제작 (야외 웨딩스냅 포함)",
+      category: "Home",
+      status: "관심 / 예정",
+      memo: "Retake outdoor wedding snap photos together, then use them for a wall-mounted frame and a custom couple keyring at the entryway.\n야외 웨딩스냅 다시 촬영한 뒤 현관 벽 부착형 액자와 커플 키링 굿즈 제작에 쓰기"
+    },
+    {
+      id: "preset-home-sofa-inv",
+      rev: 3,
+      kind: "stock",
+      title: "[Furniture] 3 sofa seat-cushion covers on hand\n[가구] 소파 좌방석 커버 3개 보유",
+      category: "Home",
+      status: "관심 / 예정",
+      memo: "Three covers in stock — nothing to buy; swap and wash them in rotation.\n좌방석 커버 3개 보유 중 · 따로 살 것 없이 돌려 씌우고 세탁"
+    },
+    {
+      id: "preset-home-tapo-stock",
+      rev: 1,
+      kind: "stock",
+      title: "[Home] Tapo LED light strip (received as a gift)\n[집] Tapo LED 스트립 조명 (선물받음)",
+      category: "Home",
+      status: "관심 / 예정",
+      memo: "Gifted and stored unused — the computer-room idea uses this one, so nothing to buy.\n선물로 받아 미사용 보관 중 · 컴퓨터방 꾸미기에 쓸 것이라 따로 살 것 없음"
     }
   ];
 
@@ -1804,10 +1940,18 @@
       "[영양제] 코큐텐 & 고함량 B콤플렉스",
       "Supplements: CoQ10 & high-dose B complex\n[영양제] 코큐텐 & 고함량 B콤플렉스"
     ],
-    "preset-home-sofa-inv": "[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
+    /* 아래는 이번 To-Do · Wish · Idea · Stock 리비전 전에 쓰던 제목입니다.
+       제목이 그대로일 때만 새 내용으로 바꾸고, 사용자가 고쳐 둔 항목은 건드리지 않습니다. */
+    "preset-home-sofa-inv": [
+      "[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
+      "Furniture & stock: 3 sofa seat-cushion covers · cushion lint removal planned\n[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정"
+    ],
     "preset-home-sofa-fix": "[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
     "preset-home-goodwill": "[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
-    "preset-home-books": "[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)"
+    "preset-home-books": "[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)",
+    "preset-home-wedding-gift": "[Family · Gift] Wedding photo frame or album for parents\n[가족·선물] 부모님 결혼식 사진 액자·앨범 제작",
+    "preset-home-wedding-keyring": "[Idea · Home] Outdoor wedding snap & entryway couple keyring\n[아이디어·집] 야외 웨딩스냅 재촬영 & 현관 커플 키링 제작",
+    "preset-home-tapo-strip": "[Home Decor · In Stock] Tapo LED light strip — computer room decor idea\n[집 꾸미기 · 재고] 선물받은 Tapo 스트립 조명 보유 중 · 컴퓨터방 장식"
   };
 
   /* 프리셋 하나가 적용하려는 리비전: 프리셋에 rev가 있으면 그 값, 없으면 기본 PRESET_REV.
@@ -1884,6 +2028,10 @@
 
       if (!known) { injected.push(preset.id); changed = true; }
 
+      /* 종류(kind)는 나중에 생긴 필드라, 저장된 프리셋 항목에는 아직 없습니다.
+         사용자가 직접 고친 카드라도 종류 배지만은 채워 둘 수 있게 여기서 넣어 줍니다. */
+      if (!item.kind && preset.kind) { item.kind = preset.kind; changed = true; }
+
       var record = meta[preset.id];
       if (record && record.rev >= targetRev) return;
 
@@ -1895,7 +2043,9 @@
       if (untouched) {
         item.title = preset.title;
         item.memo = preset.memo;
+        if (preset.kind) item.kind = preset.kind;
         if (!item.url && preset.url) item.url = safeUrl(preset.url);
+        if (!item.thumb && preset.thumb) item.thumb = safeUrl(preset.thumb);
         item.updatedAt = Date.now();
         changed = true;
       }
@@ -2007,13 +2157,17 @@
 
     var sm = STATUS_META[item.status] || STATUS_META[STATUSES[0]];
     var koCat = CATEGORY_KO[item.category] || "";
+    var km = KIND_META[item.kind];
 
     return '<article class="card' + (item.status === "완료" ? " is-done" : "") + '" data-card="' + esc(item.id) + '">' +
       thumb +
       '<div class="card-body">' +
         '<div class="card-top">' +
-          '<span class="tag" lang="en">' + esc(item.category) +
-            (koCat ? '<span class="tag-ko" lang="ko">' + esc(koCat) + "</span>" : "") + "</span>" +
+          '<div class="card-flags">' +
+            (km ? '<span class="kind ' + km.cls + '">' + esc(km.en) + "</span>" : "") +
+            '<span class="tag" lang="en">' + esc(item.category) +
+              (koCat ? '<span class="tag-ko" lang="ko">' + esc(koCat) + "</span>" : "") + "</span>" +
+          "</div>" +
           '<button type="button" class="status-chip ' + sm.cls + '" data-act="status" data-id="' + esc(item.id) +
             '" title="Click to change status · 눌러서 상태 바꾸기" aria-label="Status ' + esc(sm.en) + " · " + esc(sm.ko) + '">' +
             '<span class="st-en" lang="en">' + esc(sm.en) + "</span>" +
@@ -2032,18 +2186,47 @@
     "</article>";
   }
 
+  /* Home 목록은 카드들을 To-Do → Wish → Idea → Stock 순서로 묶어 보여 줍니다. */
+  function groupHeadHtml(key, count) {
+    var meta = KIND_META[key];
+    return '<div class="group-head">' +
+      (meta ? '<span class="kind ' + meta.cls + '">' + esc(meta.en) + "</span>" +
+        '<span class="g-ko">' + esc(meta.ko) + "</span>" :
+        '<span class="g-ko">More · 기타</span>') +
+      '<span class="g-line" aria-hidden="true"></span>' +
+      '<span class="g-count">' + count + "</span>" +
+    "</div>";
+  }
+
+  function groupedHtml(rows) {
+    var buckets = {};
+    rows.forEach(function (row) {
+      var key = KIND_META[row.kind] ? row.kind : "";
+      if (!buckets[key]) buckets[key] = [];
+      buckets[key].push(row);
+    });
+    var html = "";
+    KINDS.concat([""]).forEach(function (key) {
+      var list = buckets[key];
+      if (!list || !list.length) return;
+      html += groupHeadHtml(key, list.length) + list.map(cardHtml).join("");
+    });
+    return html;
+  }
+
   function render() {
     var rows = visibleItems();
 
     /* Finance 필터일 때만 현금흐름 대시보드를 보여 줍니다(다른 탭에서는 숨김). */
     var isFinance = filterCategory === "Finance";
+    var isHome = filterCategory === "Home";
     var cfEl = document.getElementById("cashflow");
     var teaserEl = document.getElementById("cfTeaser");
     if (cfEl) cfEl.hidden = !isFinance;
     if (teaserEl) teaserEl.hidden = isFinance;
 
     listEl.innerHTML = rows.length
-      ? rows.map(cardHtml).join("")
+      ? (isHome ? groupedHtml(rows) : rows.map(cardHtml).join(""))
       : '<div class="empty"><strong>Nothing here yet</strong><span class="empty-ko">아직 여기에 담긴 게 없어요</span>' +
         (isFinance && items.length
           ? "Finance to-dos are in the checklist above. Use ‘＋ Add’ for anything else.<br>금융 할 일은 위 체크리스트에 있어요. 더 담을 것이 있으면 ‘＋ 추가’를 누르세요."
@@ -2073,6 +2256,7 @@
   function fillSelects() {
     var catSel = document.getElementById("fCategory");
     var statSel = document.getElementById("fStatus");
+    var kindSel = document.getElementById("fKind");
     catSel.innerHTML = CATEGORIES.map(function (c) {
       return '<option value="' + esc(c) + '">' + esc(c) + " · " + esc(CATEGORY_KO[c]) + "</option>";
     }).join("");
@@ -2080,6 +2264,12 @@
       var m = STATUS_META[s];
       return '<option value="' + esc(s) + '">' + esc(m.en) + " · " + esc(m.ko) + "</option>";
     }).join("");
+    if (kindSel) {
+      kindSel.innerHTML = '<option value="">No type · 없음</option>' + KINDS.map(function (k) {
+        var m = KIND_META[k];
+        return '<option value="' + esc(k) + '">' + esc(m.en) + " · " + esc(m.ko) + "</option>";
+      }).join("");
+    }
   }
 
   function openModal(id) {
@@ -2091,6 +2281,7 @@
     document.getElementById("fTitle").value = item ? item.title : "";
     document.getElementById("fCategory").value = item ? item.category : CATEGORIES[0];
     document.getElementById("fStatus").value = item ? item.status : STATUSES[0];
+    document.getElementById("fKind").value = item && item.kind ? item.kind : "";
     document.getElementById("fUrl").value = item ? item.url : "";
     document.getElementById("fThumb").value = item ? item.thumb : "";
     document.getElementById("fMemo").value = item ? item.memo : "";
@@ -2119,6 +2310,7 @@
       title: title,
       category: document.getElementById("fCategory").value,
       status: document.getElementById("fStatus").value,
+      kind: document.getElementById("fKind").value,
       url: document.getElementById("fUrl").value,
       thumb: document.getElementById("fThumb").value,
       memo: document.getElementById("fMemo").value.replace(/\r\n/g, "\n").trim().slice(0, 600)
@@ -2130,6 +2322,7 @@
         item.title = payload.title;
         item.category = payload.category;
         item.status = payload.status;
+        item.kind = KINDS.indexOf(payload.kind) >= 0 ? payload.kind : "";
         item.url = safeUrl(payload.url);
         item.thumb = safeUrl(payload.thumb);
         item.memo = payload.memo;
