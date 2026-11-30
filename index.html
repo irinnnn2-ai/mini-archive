@@ -481,6 +481,7 @@
   .item.is-done .item-ko { color: #a0a8b4; }
 
   .item-body { padding: 2px 14px 14px; }
+  .item-body--wish { padding-top: 8px; }
   .item-body .thumb { margin: 0 0 9px; border-radius: 12px; border: 1px solid #eceef2; }
   .item-body .memo { padding: 0 0 0 10px; }
 
@@ -494,6 +495,96 @@
     border-bottom: 1px solid rgba(59, 130, 182, .25);
   }
   .item-link:hover { border-bottom-color: #3b82b6; }
+
+  /* ── 위시 상세 카드 (사진 · 가격 · 특징 · 최저가) ──── */
+  .wish-box {
+    display: grid;
+    gap: 9px;
+    padding: 10px;
+    background: linear-gradient(180deg, #fffdfb 0%, #fdf6ec 100%);
+    border: 1px solid #f0e3cd;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(180, 140, 80, .05);
+  }
+
+  .wish-photo {
+    margin: 0;
+    aspect-ratio: 5 / 2;
+    overflow: hidden;
+    background: #f7f2e9;
+    border: 1px solid #f1e7d8;
+    border-radius: 12px;
+  }
+  .wish-photo[hidden] { display: none; }
+  .wish-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .wish-meta { display: grid; gap: 4px; padding: 0 3px; }
+
+  .wish-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+  .wish-amount {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: #2b2f36;
+    font-variant-numeric: tabular-nums;
+  }
+  .wish-best {
+    padding: 2px 8px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: #8a6b32;
+    background: #f9efdb;
+    border: 1px solid #eddfc2;
+    border-radius: 999px;
+  }
+
+  .wish-pack {
+    margin-top: -1px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #98a1ae;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wish-feats { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
+  .wish-feats li {
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #b25477;
+    background: #fdf0f4;
+    border: 1px solid #f3d8e2;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .wish-memo { margin-top: 3px; font-size: 11px; line-height: 1.45; }
+  .wish-memo .m-en { display: block; font-weight: 600; color: #6b7280; }
+  .wish-memo .m-ko { display: block; margin-top: 1px; font-size: 10.8px; color: #98a1ae; }
+
+  .wish-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    color: #ffffff;
+    text-decoration: none;
+    background: linear-gradient(180deg, #efa6bd 0%, #de7096 100%);
+    border-radius: 999px;
+    box-shadow: 0 8px 16px -10px rgba(199, 82, 124, .85);
+    transition: filter .15s ease, transform .1s ease;
+  }
+  .wish-cta:hover { filter: brightness(1.04); }
+  .wish-cta:active { transform: translateY(1px); }
+  .wish-cta img { display: block; width: 18px; height: 18px; }
 
   .acc-empty { margin: 0; padding: 12px 14px; font-size: 12px; color: #8a93a0; }
   .acc-body { padding: 12px 14px 14px; }
@@ -1239,14 +1330,39 @@
   .fin-date { font-size: 10px; font-weight: 700; color: #8a93a0; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .fin-item.is-done .fin-date { color: #b0b8c4; }
 
-  /* Finance Idea — to-do와 구분되는 후보 요약 상자 */
-  .fin-idea-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
-  .fin-idea-lead .ko { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: #5b6470; }
+  /* Finance Idea — Finance To-Do와 같은 섹션 단위(기본 접힘) */
+  .fin-idea { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  .fin-idea-head { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+  .fin-idea-head::-webkit-details-marker { display: none; }
+  .fin-idea-title {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #3b82b6;
+  }
+  .fin-idea-title .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #8a93a0; }
+  .fin-idea-count { margin-left: auto; font-size: 9.5px; font-weight: 700; color: #8a93a0; font-variant-numeric: tabular-nums; }
+  .fin-idea-chev { color: #9aa3b0; font-size: 10px; transition: transform .18s ease; }
+  .fin-idea[open] .fin-idea-chev { transform: rotate(180deg); }
 
-  .fin-idea-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-  .fin-idea-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; font-size: 11px; line-height: 1.45; color: #4a515c; word-break: keep-all; }
-  .fin-idea-list b { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: #3b82b6; }
-  .fin-idea-list .ko { display: block; color: #78818f; }
+  .fin-idea-sub { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: #78818f; word-break: keep-all; }
+
+  .fin-idea-list { display: grid; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .fin-idea-list li {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+  }
+  .fin-idea-list .fi-name { font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+  .fin-idea-list .fi-note { font-size: 11px; line-height: 1.4; color: #78818f; word-break: keep-all; }
+  .fin-idea-list .fin-idea-when { background: #f7fafd; border-color: #e3eef8; }
+  .fin-idea-list .fin-idea-when .fi-name { color: #2f6b96; }
 
   /* ── footer ─────────────────────────────── */
   .foot {
@@ -1724,21 +1840,20 @@
         </ul>
       </div>
 
-      <details class="acc acc--idea" id="finIdea">
-        <summary class="acc-head">
-          <span class="kind kind--idea"><img class="ico3d" src="assets/icons/idea.png" alt="" aria-hidden="true" />Idea</span>
-          <span class="acc-title">카드 후보 요약</span>
-          <span class="acc-count">1순위</span>
-          <span class="acc-chev" aria-hidden="true">▾</span>
+      <details class="fin-idea" id="finIdea">
+        <summary class="fin-idea-head">
+          <span class="fin-idea-title"><img class="ico3d ico3d--sm" src="assets/icons/idea.png" alt="" aria-hidden="true" />Idea <span class="ko">카드 후보</span></span>
+          <span class="fin-idea-count">4<span class="ko"> 후보</span></span>
+          <span class="fin-idea-chev" aria-hidden="true">▾</span>
         </summary>
-        <div class="acc-body">
-          <p class="fin-idea-lead">신한카드 처음(ANNIVERSE) 1순위 — KTX·택시·고속버스·외식 5%<span class="ko">하비 소비형태에 맞춰 추린 개인카드 후보 · 12/20 연회비·신규 캐시백 반영 후 최종 결정</span></p>
-          <ul class="fin-idea-list">
-            <li><b>1순위</b><span>신한카드 처음(ANNIVERSE) · KTX·택시·고속버스·외식 5%<span class="ko">교통·외식 비중이 큰 하비 소비에 맞는 1순위</span></span></li>
-            <li><b>비교군</b><span>KB WE:SH Travel · 신한 B.Big · NH 올바른지구<span class="ko">연회비·혜택 조건 비교용</span></span></li>
-            <li><b>결정</b><span>12/20 연회비·신규 캐시백 반영 후 최종 발급<span class="ko">발급은 위 To-Do 4번과 같이 진행</span></span></li>
-          </ul>
-        </div>
+        <p class="fin-idea-sub">하비 소비형태(교통·외식 비중)에 맞춰 추린 개인카드 후보 · 순위 없이 조건만 비교</p>
+        <ul class="fin-idea-list">
+          <li><span class="fi-name">신한카드 처음 ANNIVERSE</span><span class="fi-note">KTX · 택시 · 고속버스 · 외식 5%</span></li>
+          <li><span class="fi-name">KB국민 WE:SH Travel</span></li>
+          <li><span class="fi-name">신한카드 B.Big</span></li>
+          <li><span class="fi-name">NH농협 올바른지구</span></li>
+          <li class="fin-idea-when"><span class="fi-name">12/20 최종 확인</span><span class="fi-note">연회비 · 신규 캐시백 반영 후 발급 (위 To-Do와 함께)</span></li>
+        </ul>
       </details>
 
       <p class="cf-note">“카드” means billed to a card; “–” means the due date isn't confirmed yet. Shared items (water purifiers, Coupang Wow) sit under whoever's card pays them — Mini's Coway Hyundai Card. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
@@ -2052,6 +2167,14 @@
     return parts.length ? parts[0] : "";
   }
 
+  /* 위시 특징 목록: 문자열만, 최대 6개·40자까지 */
+  function normalizeFeatures(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (f) { return typeof f === "string" && f.trim(); })
+      .slice(0, 6)
+      .map(function (f) { return f.trim().slice(0, 40); });
+  }
+
   function normalize(item) {
     var status = STATUSES.indexOf(item.status) >= 0 ? item.status : STATUSES[0];
     var category = item.category;
@@ -2065,6 +2188,14 @@
       url: safeUrl(item.url),
       thumb: safeUrl(item.thumb),
       memo: String(item.memo == null ? "" : item.memo).slice(0, 600),
+      /* 위시 상세 카드: 가격 · 묶음 · 특징 · 최저가 링크 */
+      price: String(item.price == null ? "" : item.price).slice(0, 40),
+      priceNote: String(item.priceNote == null ? "" : item.priceNote).slice(0, 60),
+      pack: String(item.pack == null ? "" : item.pack).slice(0, 80),
+      packNote: String(item.packNote == null ? "" : item.packNote).slice(0, 60),
+      features: normalizeFeatures(item.features),
+      buyUrl: safeUrl(item.buyUrl),
+      buyLabel: String(item.buyLabel == null ? "" : item.buyLabel).slice(0, 40),
       createdAt: Number(item.createdAt) || Date.now(),
       updatedAt: Number(item.updatedAt) || Number(item.createdAt) || Date.now()
     };
@@ -2167,14 +2298,21 @@
     },
     {
       id: "preset-home-wish-sander",
-      rev: 1,
+      rev: 2,
       kind: "wish",
       title: "[Cleaning] LATITI NanoFit Micro Sander 500g\n[청소용품] 라티티 나노핏 마이크로 샌더 500g",
       category: "Home",
       status: "관심 / 예정",
       thumb: "assets/latiti-nanofit-sander.jpg",
       url: "https://search.shopping.naver.com/search/all?query=라티티 나노핏 마이크로 샌더",
-      memo: "Checked 2026-12-01: ₩13,800–15,790 for one (₩3,500 shipping) · 3-pack ₩41,400 (₩13,800 each) · polishing cream that lifts burn marks and grease from stainless pans, taps and tiles.\n조회일 2026-12-01 기준 1개 13,800~15,790원(배송비 3,500원 별도) · 3개 묶음 41,400원(개당 13,800원) · 스텐 냄비 탄 자국·수전·타일 찌든때를 닦는 연마 크림 500g. 청소용품 위시."
+      price: "₩13,800",
+      priceNote: "공식몰 최저가",
+      pack: "3개 묶음 ₩41,400",
+      packNote: "2026-12-01 조회",
+      features: ["스텐 냄비 탄 자국", "수전 물때", "타일 찌든때", "연마 크림 500g"],
+      buyUrl: "https://latiti.co.kr/35",
+      buyLabel: "최저가 바로가기",
+      memo: "₩3,500 shipping extra\n배송비 3,500원 별도"
     },
     {
       id: "preset-home-tapo-strip",
@@ -2340,6 +2478,20 @@
         item.updatedAt = Date.now();
         changed = true;
       }
+
+      /* 위시 상세 필드(가격·묶음·특징·구매 링크)는 이번 리비전에 새로 생긴 값이라
+         저장된 항목에 아직 비어 있습니다. 사용자가 제목·메모를 고쳤더라도 비어 있을 때만
+         채워 넣어, 직접 적은 내용은 덮어쓰지 않습니다. */
+      ["price", "priceNote", "pack", "packNote", "buyLabel"].forEach(function (key) {
+        if (preset[key] && !item[key]) { item[key] = String(preset[key]); changed = true; }
+      });
+      if (preset.buyUrl && !item.buyUrl) { item.buyUrl = safeUrl(preset.buyUrl); changed = true; }
+      if (Array.isArray(preset.features) && preset.features.length &&
+          !(item.features && item.features.length)) {
+        item.features = normalizeFeatures(preset.features);
+        changed = true;
+      }
+
       meta[preset.id] = { rev: targetRev, title: item.title, memo: item.memo };
     });
 
@@ -2490,6 +2642,49 @@
       '" alt="" aria-hidden="true" />' + esc(m.en) + "</span>";
   }
 
+  /* 펼친 위시 항목: 사진 · 가격 · 특징 · 최저가 바로가기 */
+  function wishHasDetail(item) {
+    return !!(item.price || item.priceNote || item.pack || item.packNote ||
+      (item.features && item.features.length) || item.buyUrl);
+  }
+
+  function wishBoxHtml(item) {
+    var photo = item.thumb
+      ? '<figure class="wish-photo"><img src="' + esc(item.thumb) + '" alt="' + esc(firstLine(item.title)) +
+        '" loading="lazy" onerror="this.closest(\'.wish-photo\').hidden=true"></figure>'
+      : "";
+
+    var price = item.price
+      ? '<div class="wish-price-row"><span class="wish-amount">' + esc(item.price) + "</span>" +
+        (item.priceNote ? '<span class="wish-best">' + esc(item.priceNote) + "</span>" : "") + "</div>"
+      : "";
+
+    var packBits = [];
+    if (item.pack) packBits.push(item.pack);
+    if (item.packNote) packBits.push(item.packNote);
+    var pack = packBits.length
+      ? '<div class="wish-pack">' + esc(packBits.join(" · ")) + "</div>"
+      : "";
+
+    var feats = item.features && item.features.length
+      ? '<ul class="wish-feats">' + item.features.map(function (f) {
+          return "<li>" + esc(f) + "</li>";
+        }).join("") + "</ul>"
+      : "";
+
+    var memo = item.memo ? '<div class="wish-memo">' + bi(item.memo, "m-en", "m-ko") + "</div>" : "";
+
+    var cta = item.buyUrl
+      ? '<a class="wish-cta" href="' + esc(item.buyUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        '<img src="assets/icons/cart.png" alt="" aria-hidden="true" />' +
+        '<span>' + esc(item.buyLabel || "최저가 바로가기") + "</span></a>"
+      : "";
+
+    return '<div class="wish-box">' + photo +
+      '<div class="wish-meta">' + price + pack + feats + memo + "</div>" +
+      cta + "</div>";
+  }
+
   function itemRowHtml(item, withTag) {
     var parts = textLines(item.title);
     var en = parts.length ? parts[0] : "";
@@ -2504,6 +2699,9 @@
     var link = item.url
       ? '<a class="item-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Open · 열기</a>'
       : "";
+    /* 위시는 사진·가격·특징·최저가 버튼이 들어간 귀여운 상세 카드로 보여 줍니다. */
+    var wishDetail = item.kind === "wish" && wishHasDetail(item);
+    var body = wishDetail ? wishBoxHtml(item) : thumb + memo;
 
     return '<li><details class="item' + (item.status === "완료" ? " is-done" : "") + '"' +
       (openItems[item.id] ? " open" : "") + ' data-id="' + esc(item.id) + '">' +
@@ -2519,7 +2717,7 @@
           : "") +
         '<span class="item-chev" aria-hidden="true">▼</span>' +
       "</summary>" +
-      '<div class="item-body">' + thumb + memo +
+      '<div class="item-body' + (wishDetail ? " item-body--wish" : "") + '">' + body +
         '<div class="item-foot">' +
           '<button type="button" class="status-chip ' + sm.cls + '" data-act="status" data-id="' + esc(item.id) +
             '" title="Click to change status · 눌러서 상태 바꾸기" aria-label="Status ' + esc(sm.en) + " · " + esc(sm.ko) + '">' +

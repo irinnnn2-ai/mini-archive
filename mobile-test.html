@@ -7,7 +7,7 @@
 <title>mobile preview</title>
 <style>
   body { margin: 0; background: #dfe3e8; font: 12px/1.4 sans-serif; }
-  .row { display: flex; gap: 14px; padding: 14px; align-items: flex-start; }
+  .row { display: flex; flex-direction: column; gap: 14px; padding: 14px; align-items: flex-start; }
   .col { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
   .cap { padding: 5px 8px; font-weight: 700; color: #333; background: #f1f3f6; }
   iframe { display: block; border: 0; background: #fff; }
@@ -15,23 +15,48 @@
 </head>
 <body>
 <div class="row">
-  <div class="col"><div class="cap">390 · header + briefing</div><iframe src="index.html?v=7" width="390" height="960"></iframe></div>
-  <div class="col"><div class="cap">390 · weather &amp; outfit</div><iframe id="f2" src="index.html?v=7" width="390" height="960"></iframe></div>
-  <div class="col"><div class="cap">390 · household balance</div><iframe id="f3" src="index.html?v=7" width="390" height="960"></iframe></div>
+  <div class="col"><div class="cap">390 · header + weather</div><iframe id="f1" src="index.html?v=9" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · monthly balance</div><iframe id="f2" src="index.html?v=9" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · wish detail</div><iframe id="f3" src="index.html?v=9" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · finance idea</div><iframe id="f4" src="index.html?v=9" width="390" height="900"></iframe></div>
 </div>
 <script>
-  function jump(id, sel, offset) {
-    var f = document.getElementById(id);
-    f.addEventListener('load', function () {
-      try {
-        var d = f.contentDocument, w = f.contentWindow;
-        var el = d.querySelector(sel);
-        w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - (offset || 6));
-      } catch (e) {}
-    });
+  function scrollToSel(f, sel, offset) {
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var el = d.querySelector(sel);
+      if (!el) return;
+      w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - (offset || 6));
+    } catch (e) {}
   }
-  jump('f2', '#briefingLabel', 6);
-  jump('f3', '.cf-sum', 178);
+
+  document.getElementById('f1').addEventListener('load', function () {
+    try { this.contentWindow.scrollTo(0, 0); } catch (e) {}
+  });
+
+  document.getElementById('f2').addEventListener('load', function () {
+    scrollToSel(this, '.cf-result', 150);
+  });
+
+  document.getElementById('f3').addEventListener('load', function () {
+    try {
+      var d = this.contentDocument;
+      var group = d.querySelector('.acc--wish');
+      if (group) group.open = true;
+      var item = d.querySelector('.item[data-id="preset-home-wish-sander"]');
+      if (item) item.open = true;
+    } catch (e) {}
+    scrollToSel(this, '.item[data-id="preset-home-wish-sander"]', 8);
+  });
+
+  document.getElementById('f4').addEventListener('load', function () {
+    try {
+      var d = this.contentDocument;
+      var idea = d.getElementById('finIdea');
+      if (idea) idea.open = true;
+    } catch (e) {}
+    scrollToSel(this, '#finTodo', 60);
+  });
 </script>
 </body>
 </html>
