@@ -319,6 +319,9 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
+    cursor: default;
+    -webkit-user-select: text;
+    user-select: text;
     transition: border-color .15s, box-shadow .15s;
   }
 
@@ -389,6 +392,8 @@
     letter-spacing: 0;
     word-break: keep-all;
     overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   .card-title .t-en { display: block; font-weight: 700; }
@@ -414,17 +419,15 @@
     border: 0;
     border-left: 2px solid var(--sand);
     border-radius: 2px;
-    cursor: text;
+    cursor: default;
     word-break: keep-all;
     overflow-wrap: anywhere;
-    transition: background-color .15s, border-color .15s;
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   .memo .m-en { display: block; }
   .memo .m-ko { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: #908778; }
-
-  .memo:hover { background: rgba(239, 229, 213, .38); border-left-color: var(--sand-deep); }
-  .memo--empty { color: #aca398; font-style: italic; }
 
   .memo-input {
     display: block;
@@ -680,8 +683,7 @@
   }
 
   .cf-teaser[hidden],
-  .cashflow[hidden],
-  .list-label[hidden] { display: none; }
+  .cashflow[hidden] { display: none; }
 
   .cf-head { margin: 0 0 12px; }
 
@@ -899,19 +901,58 @@
   .cf-note { margin: 10px 0 0; font-size: 9.5px; line-height: 1.55; color: #b0a79b; word-break: keep-all; }
   .cf-note .ko { display: block; color: #b7afa4; }
 
-  .list-label {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin: 0 0 9px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--clay);
+  .cashflow .who { margin: 0; }
+
+  /* ── finance to-do checklist ────────────── */
+  .fin-todo { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+
+  .fin-todo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+
+  .fin-todo-title { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+  .fin-todo-title .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #ab9d8a; }
+  .fin-todo-count { font-size: 9.5px; font-weight: 700; color: #a89d8c; font-variant-numeric: tabular-nums; }
+
+  .fin-todo-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+  .fin-item {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
   }
 
-  .list-label .ko { font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #ab9d8a; }
+  .fin-item.is-done { background: #faf8f2; border-color: #eee7db; }
+
+  .fin-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid #d9cbb6;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .fin-check:checked { background: var(--clay); border-color: var(--clay); }
+  .fin-check:checked::after { content: "✓"; font-size: 12px; font-weight: 700; line-height: 1; color: #fffdf8; }
+  .fin-check:focus-visible { outline: 2px solid rgba(162, 103, 74, .5); outline-offset: 2px; }
+
+  .fin-title { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--ink); word-break: keep-all; -webkit-user-select: text; user-select: text; }
+  .fin-item.is-done .fin-title { color: #9d978c; text-decoration: line-through; text-decoration-thickness: 1px; }
+
+  .fin-date { font-size: 10px; font-weight: 700; color: #a89d8c; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fin-item.is-done .fin-date { color: #b8b0a3; }
 
   /* ── footer ─────────────────────────────── */
   .foot {
@@ -1285,13 +1326,44 @@
         </ul>
       </div>
 
+      <div class="fin-todo" id="finTodo">
+        <div class="fin-todo-head">
+          <p class="fin-todo-title">Finance To-Do <span class="ko">금융 할 일</span></p>
+          <span class="fin-todo-count" id="finTodoCount">0 / 4</span>
+        </div>
+        <ul class="fin-todo-list">
+          <li class="fin-item">
+            <input class="fin-check" type="checkbox" data-id="ft-kb-toss" aria-label="KB국민 토스모바일 카드 해지 · Done" />
+            <span class="who who--mini">미니</span>
+            <span class="fin-title">KB국민 토스모바일 카드 해지</span>
+            <span class="fin-date">12/21</span>
+          </li>
+          <li class="fin-item">
+            <input class="fin-check" type="checkbox" data-id="ft-lotte" aria-label="롯데카드 해지 · Done" />
+            <span class="who who--mini">미니</span>
+            <span class="fin-title">롯데카드 해지</span>
+            <span class="fin-date">12/21</span>
+          </li>
+          <li class="fin-item">
+            <input class="fin-check" type="checkbox" data-id="ft-kb" aria-label="KB국민카드 해지 · Done" />
+            <span class="who who--habi">하비</span>
+            <span class="fin-title">KB국민카드 해지</span>
+            <span class="fin-date">12/20</span>
+          </li>
+          <li class="fin-item">
+            <input class="fin-check" type="checkbox" data-id="ft-new-card" aria-label="추천 신용카드 발급 · Done" />
+            <span class="who who--habi">하비</span>
+            <span class="fin-title">추천 신용카드 발급</span>
+            <span class="fin-date">12/20</span>
+          </li>
+        </ul>
+      </div>
+
       <p class="cf-note">Dates not confirmed yet — “카드” marks card-billed items. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
         <span class="ko">지출예정일은 아직 확인 전이라 결제수단만 표시했어요. 차량 · 반려견 · 생활비 · 저축 차감 전 · 네이버플러스(연 43,800원)는 결제월에만 반영.</span></p>
     </section>
 
     <p class="summary" id="summary"></p>
-
-    <h2 class="list-label" id="listLabel" hidden>Finance To-Dos<span class="ko">금융 할 일</span></h2>
 
     <main id="list" class="grid" aria-live="polite"></main>
 
@@ -1624,27 +1696,6 @@
      제목·메모는 "영어 첫 줄 / 국문 아래 줄" 형식입니다. */
   var PRESETS = [
     {
-      id: "preset-fin-task-cancel",
-      title: "[12/21] Cancel KB Toss Mobile card (after ₩900k payment) & Lotte card (check TVING recurring / installments)\n[12/21 해지] KB 토스모바일(90만 납부 후)·롯데카드 해지 (티빙·할부 확인)",
-      category: "Finance",
-      status: "진행 중",
-      memo: "Check the remaining installment balance, linked recurring payments (TVING) and the prorated phone bill before cancelling.\n남은 할부 잔액 · 묶여 있는 정기결제(티빙) · 일할 정산 통신비 확인 후 해지"
-    },
-    {
-      id: "preset-fin-task-habi-card",
-      title: "[12/20] Pick Habi's personal card (KTX/transit/dining, compare annual fee & sign-up cashback)\n[12/20 추천] 하비 개인 카드 선택 (KTX·교통·외식 · 연회비/캐시백 반영)",
-      category: "Finance",
-      status: "관심 / 예정",
-      memo: "Compare by share of KTX, transit and dining spending, with annual fee and platform sign-up cashback taken into account.\nKTX·교통·외식 지출 비중 기준으로 연회비·플랫폼 신규 가입 캐시백까지 반영해 비교"
-    },
-    {
-      id: "preset-fin-task-card-route",
-      title: "[Card Routing] Switch Habi phone (₩21k) & internet (~₩30.8k) to Coway Hyundai Card · check Mini insurance card billing\n[카드 통합] 하비 폰(2.1만)·인터넷(3.08만) 코웨이 현대카드 변경 · 미니 보험 카드납 확인",
-      category: "Finance",
-      status: "진행 중",
-      memo: "Move Habi's phone and internet billing to Coway Hyundai Card, and check whether Mini's 5 insurance policies can be paid by card.\n하비 폰·인터넷 결제를 코웨이 현대카드로 옮기고, 미니 보험 5건 카드납 전환 가능 여부 확인"
-    },
-    {
       id: "preset-home-supp",
       rev: 3,
       title: "[Supplements] Couple's Stack: Shared · Habi · Mini\n[영양제] 부부 조합: 공통 · 하비 · 미니 구분",
@@ -1717,6 +1768,7 @@
      일반 샘플 금융·집 체크리스트는 사용자가 넣으라고 한 구체 항목이 아니라서 걷어냈습니다. */
   var DEPRECATED_PRESET_IDS = [
     "preset-fin-1", "preset-fin-2", "preset-fin-3", "preset-fin-4", "preset-fin-5", "preset-fin-6",
+    "preset-fin-task-cancel", "preset-fin-task-habi-card", "preset-fin-task-card-route",
     "preset-home-1", "preset-home-stock",
     "preset-home-2", "preset-home-3", "preset-home-4", "preset-home-5"
   ];
@@ -1927,9 +1979,8 @@
       : "";
 
     var memo = item.memo
-      ? '<button type="button" class="memo" data-act="memo" data-id="' + esc(item.id) + '" title="Click to edit memo · 눌러서 메모 수정">' +
-        bi(item.memo, "m-en", "m-ko") + "</button>"
-      : '<button type="button" class="memo memo--empty" data-act="memo" data-id="' + esc(item.id) + '" title="Click to add a memo · 눌러서 메모 추가">＋ Memo · 메모</button>';
+      ? '<div class="memo">' + bi(item.memo, "m-en", "m-ko") + "</div>"
+      : "";
 
     var sm = STATUS_META[item.status] || STATUS_META[STATUSES[0]];
     var koCat = CATEGORY_KO[item.category] || "";
@@ -1950,7 +2001,7 @@
         '<div class="card-foot">' +
           '<time datetime="' + new Date(item.createdAt).toISOString() + '">' + shortDate(item.createdAt) + ' · Added<span class="b-ko">기록</span></time>' +
           '<div class="card-actions">' +
-            '<button type="button" class="icon-btn" data-act="edit" data-id="' + esc(item.id) + '">Edit<span class="b-ko">수정</span></button>' +
+            '<button type="button" class="icon-btn" data-act="edit" data-id="' + esc(item.id) + '" title="Edit this item · 이 항목 수정하기">Edit<span class="b-ko">수정</span></button>' +
             '<button type="button" class="icon-btn icon-btn--danger" data-act="delete" data-id="' + esc(item.id) + '">Delete<span class="b-ko">삭제</span></button>' +
           "</div>" +
         "</div>" +
@@ -1965,17 +2016,17 @@
     var isFinance = filterCategory === "Finance";
     var cfEl = document.getElementById("cashflow");
     var teaserEl = document.getElementById("cfTeaser");
-    var labelEl = document.getElementById("listLabel");
     if (cfEl) cfEl.hidden = !isFinance;
     if (teaserEl) teaserEl.hidden = isFinance;
-    if (labelEl) labelEl.hidden = !isFinance;
 
     listEl.innerHTML = rows.length
       ? rows.map(cardHtml).join("")
       : '<div class="empty"><strong>Nothing here yet</strong><span class="empty-ko">아직 여기에 담긴 게 없어요</span>' +
-        (items.length
-          ? "No items match these filters. Try another filter or search word.<br>조건에 맞는 항목이 없습니다. 필터나 검색어를 바꿔 보세요."
-          : "Use ‘＋ Add’ at the top right to save your first scrap.<br>오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
+        (isFinance && items.length
+          ? "Finance to-dos are in the checklist above. Use ‘＋ Add’ for anything else.<br>금융 할 일은 위 체크리스트에 있어요. 더 담을 것이 있으면 ‘＋ 추가’를 누르세요."
+          : items.length
+            ? "No items match these filters. Try another filter or search word.<br>조건에 맞는 항목이 없습니다. 필터나 검색어를 바꿔 보세요."
+            : "Use ‘＋ Add’ at the top right to save your first scrap.<br>오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
         "</div>";
 
     var counts = {};
@@ -1993,46 +2044,6 @@
       (filtered ? '<span class="sum-filter">Showing ' + rows.length + " · " + rows.length + "개 표시 중</span>" : "");
 
     buildChips();
-  }
-
-  /* ── memo inline edit ──────────────────── */
-  function startMemoEdit(id) {
-    var item = findItem(id);
-    if (!item) return;
-    var current = listEl.querySelector('[data-act="memo"][data-id="' + id + '"]');
-    if (!current) return;
-
-    var input = document.createElement("textarea");
-    input.className = "memo-input";
-    input.rows = 2;
-    input.maxLength = 600;
-    input.value = item.memo;
-    input.placeholder = "First line English, Korean below · 첫 줄 영어, 아래 줄 국문";
-    input.setAttribute("aria-label", "Edit memo · 메모 수정");
-
-    current.replaceWith(input);
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
-
-    var done = false;
-    function commit(saveIt) {
-      if (done) return;
-      done = true;
-      if (saveIt) {
-        var next = input.value.replace(/\r\n/g, "\n").trim().slice(0, 600);
-        item.memo = next;
-        item.updatedAt = Date.now();
-        save();
-        toast(next ? "Memo saved · 메모를 저장했어요" : "Memo cleared · 메모를 비웠어요");
-      }
-      render();
-    }
-
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) { event.preventDefault(); commit(true); }
-      else if (event.key === "Escape") { event.preventDefault(); commit(false); }
-    });
-    input.addEventListener("blur", function () { commit(true); });
   }
 
   /* ── modal ─────────────────────────────── */
@@ -2133,8 +2144,6 @@
       render();
       var m = STATUS_META[item.status];
       toast("Status · 상태: " + m.en + " " + m.ko);
-    } else if (act === "memo") {
-      startMemoEdit(id);
     } else if (act === "edit") {
       openModal(id);
     } else if (act === "delete") {
@@ -2169,6 +2178,57 @@
       render();
       var cf = document.getElementById("cashflow");
       if (cf && cf.scrollIntoView) cf.scrollIntoView({ block: "start" });
+    });
+  }
+
+  /* ── finance to-do checklist ───────────── */
+  var FIN_TODO_KEY = "mini-archive.fintodo.v1";
+  var finTodoEl = document.getElementById("finTodo");
+
+  function readFinDone() {
+    var raw = null;
+    try { raw = localStorage.getItem(FIN_TODO_KEY); } catch (err) { raw = null; }
+    if (!raw) return [];
+    try {
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter(function (v) { return typeof v === "string"; }) : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function writeFinDone(list) {
+    try { localStorage.setItem(FIN_TODO_KEY, JSON.stringify(list)); } catch (err) { /* 저장 실패 시 다음 시도 */ }
+  }
+
+  function applyFinDone() {
+    if (!finTodoEl) return;
+    var done = readFinDone();
+    var boxes = finTodoEl.querySelectorAll(".fin-check");
+    var count = 0;
+    Array.prototype.forEach.call(boxes, function (box) {
+      var isDone = done.indexOf(box.getAttribute("data-id")) >= 0;
+      box.checked = isDone;
+      var row = box.closest(".fin-item");
+      if (row) row.classList.toggle("is-done", isDone);
+      if (isDone) count++;
+    });
+    var counter = document.getElementById("finTodoCount");
+    if (counter) counter.textContent = count + " / " + boxes.length;
+  }
+
+  if (finTodoEl) {
+    finTodoEl.addEventListener("change", function (event) {
+      var box = event.target.closest(".fin-check");
+      if (!box) return;
+      var id = box.getAttribute("data-id");
+      var done = readFinDone();
+      var at = done.indexOf(id);
+      if (box.checked && at < 0) done.push(id);
+      if (!box.checked && at >= 0) done.splice(at, 1);
+      writeFinDone(done);
+      applyFinDone();
+      toast(box.checked ? "Done · 완료로 표시했어요" : "To do · 다시 할 일로 표시했어요");
     });
   }
 
@@ -2256,6 +2316,7 @@
 
   fillSelects();
   load();
+  applyFinDone();
   render();
 })();
 </script>
