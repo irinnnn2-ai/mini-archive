@@ -631,6 +631,282 @@
   .who--mini { color: #8a5a3f; background: #fbf0e7; border: 1px solid #f0e0d2; }
   .who--habi { color: #4c6952; background: #f1f6ee; border: 1px solid #dde7d8; }
 
+  /* ── finance cash flow ──────────────────── */
+  .cf-teaser {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fffdf8, #f8f2e7);
+    border: 1px solid var(--sand-deep);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+
+  .cf-teaser:hover { border-color: #d9c8ae; }
+
+  .cf-teaser .ct-ico {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fdfaf3;
+    background: var(--clay);
+    border-radius: 50%;
+  }
+
+  .cf-teaser .ct-text { flex: 1 1 auto; font-size: 12.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .cf-teaser .ct-text .ko { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .cf-teaser .ct-arrow { flex: 0 0 auto; font-size: 13px; color: var(--muted); }
+
+  .cashflow {
+    margin: 0 0 18px;
+    padding: 14px 12px 13px;
+    background: var(--paper);
+    border: 1px solid var(--sand-deep);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 96px;
+  }
+
+  .cf-teaser[hidden],
+  .cashflow[hidden],
+  .list-label[hidden] { display: none; }
+
+  .cf-head { margin: 0 0 12px; }
+
+  .cf-kicker {
+    margin: 0 0 3px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  .cf-title { margin: 0; font-family: var(--sans); font-size: clamp(21px, 6.4vw, 25px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+  .cf-title .ko { display: block; margin-top: 2px; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  .cf-sub { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #a49b8f; word-break: keep-all; }
+  .cf-sub .ko { display: block; color: #b3aa9f; }
+
+  .cf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+  @media (min-width: 640px) { .cf-pair { gap: 12px; } }
+
+  .cf-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 9px 8px 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+
+  .cf-col--mini { background: #fffaf4; border-color: #efdfcd; }
+  .cf-col--habi { background: #f8fbf5; border-color: #dde7d8; }
+
+  .cf-name {
+    align-self: flex-start;
+    margin: 0 0 7px;
+    padding: 2px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    border-radius: 999px;
+  }
+
+  .cf-col--mini .cf-name { color: #8a5a3f; background: #fbf0e7; border: 1px solid #f0e0d2; }
+  .cf-col--habi .cf-name { color: #4c6952; background: #f1f6ee; border: 1px solid #dde7d8; }
+  .cf-name .ko { margin-left: 2px; font-size: 10.5px; font-weight: 600; opacity: .8; }
+
+  .cf-income-label {
+    margin: 0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #a89d8c;
+  }
+
+  .cf-income-label .ko { margin-left: 3px; letter-spacing: 0; text-transform: none; }
+
+  .cf-income {
+    margin: 1px 0 7px;
+    font-size: clamp(13.5px, 4.1vw, 18px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .cf-bar { display: flex; width: 100%; height: 11px; background: var(--sand); border-radius: 999px; overflow: hidden; }
+  .cf-bar .seg { display: block; height: 100%; }
+  .seg--fixed { background: linear-gradient(90deg, #bd9169, var(--clay)); }
+  .seg--free { background: linear-gradient(90deg, #86a58c, #4c6952); }
+
+  .cf-bar-key { display: flex; flex-wrap: wrap; gap: 2px 7px; margin: 5px 0 8px; font-size: 9.5px; font-weight: 700; line-height: 1.4; }
+  .bk { display: inline-flex; align-items: center; gap: 3px; }
+  .bk .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .bk--fixed { color: #8f5a3c; }
+  .bk--fixed .dot { background: var(--clay); }
+  .bk--free { color: #4c6952; }
+  .bk--free .dot { background: #6d8c74; }
+  .bk .ko { font-size: 9px; font-weight: 600; opacity: .7; }
+
+  .cf-figures { display: grid; gap: 5px; margin: 0 0 8px; }
+
+  .cf-fig { padding: 5px 7px 6px; border: 1px solid var(--line); border-radius: 8px; }
+  .cf-fig--fixed { background: #fdf6ef; border-color: #eddccb; }
+  .cf-fig--free { background: #f5faf2; border-color: #dde7d8; }
+
+  .cf-fig-label { margin: 0; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #9b9184; line-height: 1.35; }
+  .cf-fig-label .ko { margin-left: 2px; letter-spacing: 0; text-transform: none; }
+
+  .cf-fig-value { margin: 1px 0 0; font-size: 10.5px; font-weight: 700; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .cf-fig-value .pct { margin-left: 3px; font-size: 9.5px; font-weight: 700; color: #a2927f; }
+
+  .cf-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
+  .cf-col-date { width: 21px; }
+  .cf-col-amt { width: 52px; }
+
+  .cf-table th, .cf-table td { padding: 0; text-align: left; vertical-align: top; }
+
+  .cf-table thead th {
+    padding: 0 0 3px;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: #ab9f8e;
+    border-bottom: 1px solid #ecdfd0;
+    white-space: nowrap;
+  }
+
+  .cf-table th.c-amt, .cf-table td.c-amt { text-align: right; }
+
+  .cf-table tbody td { padding: 4px 0 3px; border-bottom: 1px solid #f6eee4; }
+  .cf-table tbody tr:last-child td { padding-bottom: 1px; border-bottom: 0; }
+
+  .c-date { font-size: 8px; font-weight: 600; line-height: 1.5; color: #b3a99b; white-space: nowrap; }
+
+  .cf-table td.c-item { padding-right: 3px; }
+  .c-item .i-en { display: block; font-size: 6.6px; font-weight: 700; letter-spacing: .01em; line-height: 1.3; color: #b6aa98; text-transform: uppercase; }
+  .c-item .i-ko { display: block; font-size: 9.5px; font-weight: 700; line-height: 1.32; color: var(--ink); word-break: keep-all; }
+
+  .c-amt { font-size: 8.5px; font-weight: 700; line-height: 1.42; letter-spacing: -.01em; color: var(--clay); font-variant-numeric: tabular-nums; }
+  .c-amt span { display: block; }
+  .cf-col--habi .c-amt { color: #53705a; }
+
+  .cf-pay-note { margin: 5px 0 0; font-size: 7.5px; line-height: 1.45; color: #b0a79b; word-break: keep-all; }
+  .cf-pay-note span { display: block; }
+
+  .cf-joint {
+    margin-top: 11px;
+    padding: 10px 10px 11px;
+    background: linear-gradient(180deg, #fbf7f0, #f5efe4);
+    border: 1px solid var(--sand-deep);
+    border-radius: 11px;
+  }
+
+  .cf-joint-head {
+    margin: 0 0 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  .cf-joint-head .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #ab9d8a; }
+
+  .cf-joint-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 11px; padding-top: 5px; border-top: 1px solid #e6d9c6; }
+  .cf-joint-total span { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+  .cf-joint-total .ko { margin-left: 3px; font-size: 9.5px; font-weight: 600; color: #a49b8f; }
+  .cf-joint-total b { font-size: 13px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .cf-table--joint { margin: 0; }
+  .cf-table--joint .cf-col-date { width: 32px; }
+  .cf-table--joint .cf-col-amt { width: 76px; }
+  .cf-table--joint .c-date { font-size: 9px; }
+  .cf-table--joint .c-item .i-ko { font-size: 10.5px; font-weight: 600; }
+  .cf-table--joint .c-amt { font-size: 10.5px; color: var(--ink); }
+
+  .cf-total-fixed { margin: 0 0 6px; font-size: 10px; font-weight: 600; color: #8f8577; }
+  .cf-total-fixed b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cf-total-fixed .pct { margin-left: 3px; font-weight: 700; color: #a2927f; }
+
+  .cf-result {
+    margin-top: 12px;
+    padding: 10px 11px 11px;
+    background: var(--ink);
+    border-radius: 10px;
+    color: #fdfaf3;
+  }
+
+  .cf-result-label { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: #f2e5d2; }
+  .cf-result-en { margin: 1px 0 0; font-size: 7.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a89d8c; }
+  .cf-result-val { margin: 5px 0 0; font-size: clamp(15px, 4.9vw, 20px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #fffdf8; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .cf-result-sub { margin: 2px 0 0; font-size: 8.5px; font-weight: 600; color: #b5ab9c; }
+  .cf-result-sub span { display: block; }
+
+  .cf-total-label { margin: 0; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a89d8c; }
+  .cf-total-label .ko { margin-left: 3px; letter-spacing: 0; text-transform: none; }
+
+  .cf-total {
+    margin: 1px 0 6px;
+    font-size: clamp(16px, 5vw, 21px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-cats { margin-top: 12px; }
+
+  .cf-cats-head { margin: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+  .cf-cats-head .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #ab9d8a; }
+
+  .cf-cat-bar { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: var(--sand); }
+  .cf-cat-bar span { display: block; height: 100%; }
+
+  .cf-cat-legend { display: grid; gap: 3px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .cf-cat-legend li { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--ink-soft); }
+  .cf-cat-legend .sw { width: 9px; height: 9px; border-radius: 3px; }
+  .cf-cat-legend .cl { word-break: keep-all; }
+  .cf-cat-legend .cl .ko { display: block; font-size: 9px; color: #a49b8f; }
+  .cf-cat-legend em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .cf-note { margin: 10px 0 0; font-size: 9.5px; line-height: 1.55; color: #b0a79b; word-break: keep-all; }
+  .cf-note .ko { display: block; color: #b7afa4; }
+
+  .list-label {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0 0 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  .list-label .ko { font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #ab9d8a; }
+
   /* ── footer ─────────────────────────────── */
   .foot {
     display: flex;
@@ -794,7 +1070,222 @@
       <div class="chip-row chip-row--status" id="statusChips" role="group" aria-label="Status filter · 상태 필터"></div>
     </div>
 
+    <button class="cf-teaser" id="cfTeaser" type="button" data-goto-category="Finance" hidden>
+      <span class="ct-ico" aria-hidden="true">₩</span>
+      <span class="ct-text">Monthly Cash Flow · Mini vs Habi<span class="ko">이번 달 현금흐름 · 미니 · 하비 비교 보기</span></span>
+      <span class="ct-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <section class="cashflow" id="cashflow" hidden aria-labelledby="cfTitle">
+      <header class="cf-head">
+        <p class="cf-kicker">Monthly Cash Flow · 월 현금흐름</p>
+        <h2 class="cf-title" id="cfTitle">2026년 12월<span class="ko">Dec 2026</span></h2>
+        <p class="cf-sub">Income − fixed costs = available cash · ranges are estimates<span class="ko">소득 − 고정비 = 가용 현금 · 범위는 최소~최대 예상치</span></p>
+      </header>
+
+      <div class="cf-pair">
+        <article class="cf-col cf-col--mini">
+          <p class="cf-name">Mini <span class="ko">미니</span></p>
+          <p class="cf-income-label">Income <span class="ko">소득</span></p>
+          <p class="cf-income">₩4,571,632</p>
+          <div class="cf-bar" role="img" aria-label="Mini: fixed costs about 62 percent, available cash about 38 percent · 미니 고정비 약 62%, 가용 현금 약 38%">
+            <span class="seg seg--fixed" style="width:62%"></span>
+            <span class="seg seg--free" style="width:38%"></span>
+          </div>
+          <p class="cf-bar-key">
+            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 62%<span class="ko">고정비</span></span>
+            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 38%<span class="ko">가용</span></span>
+          </p>
+          <div class="cf-figures">
+            <div class="cf-fig cf-fig--fixed">
+              <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
+              <p class="cf-fig-value">₩2,773,609–2,873,609 <span class="pct">62%</span></p>
+            </div>
+            <div class="cf-fig cf-fig--free">
+              <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
+              <p class="cf-fig-value">₩1,698,023–1,798,023 <span class="pct">38%</span></p>
+            </div>
+          </div>
+          <table class="cf-table">
+            <caption class="sr-only">Mini fixed costs: due date, item and amount · 미니 고정비 지출예정일·항목·금액</caption>
+            <colgroup><col class="cf-col-date" /><col /><col class="cf-col-amt" /></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="c-date">예정일</th>
+                <th scope="col">항목</th>
+                <th scope="col" class="c-amt">금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Mortgage</span><span class="i-ko">주담대</span></td>
+                <td class="c-amt"><span>2,000,000</span><span>~2,100,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Parents loan</span><span class="i-ko">부모님 차용금</span></td>
+                <td class="c-amt"><span>300,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Maintenance · Cheonan</span><span class="i-ko">천안 관리비</span></td>
+                <td class="c-amt"><span>~250,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Insurance ×5</span><span class="i-ko">보험 5건</span></td>
+                <td class="c-amt"><span>183,609</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Mobile</span><span class="i-ko">폰요금</span></td>
+                <td class="c-amt"><span>21,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Alumni fee</span><span class="i-ko">동기회비</span></td>
+                <td class="c-amt"><span>10,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">YouTube ×2</span><span class="i-ko">유튜브 2명</span></td>
+                <td class="c-amt"><span>9,000</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="cf-pay-note">Pay: 급여통장 · 신한 Deep Oil · 코웨이 현대<span>결제: 급여통장 · 신한 딥오일 · 코웨이 현대카드</span></p>
+        </article>
+
+        <article class="cf-col cf-col--habi">
+          <p class="cf-name">Habi <span class="ko">하비</span></p>
+          <p class="cf-income-label">Income <span class="ko">소득</span></p>
+          <p class="cf-income">₩7,000,000</p>
+          <div class="cf-bar" role="img" aria-label="Habi: fixed costs about 20 percent, available cash about 80 percent · 하비 고정비 약 20%, 가용 현금 약 80%">
+            <span class="seg seg--fixed" style="width:20%"></span>
+            <span class="seg seg--free" style="width:80%"></span>
+          </div>
+          <p class="cf-bar-key">
+            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 20%<span class="ko">고정비</span></span>
+            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 80%<span class="ko">가용</span></span>
+          </p>
+          <div class="cf-figures">
+            <div class="cf-fig cf-fig--fixed">
+              <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
+              <p class="cf-fig-value">~₩1,389,800 <span class="pct">20%</span></p>
+            </div>
+            <div class="cf-fig cf-fig--free">
+              <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
+              <p class="cf-fig-value">~₩5,610,200 <span class="pct">80%</span></p>
+            </div>
+          </div>
+          <table class="cf-table">
+            <caption class="sr-only">Habi fixed costs: due date, item and amount · 하비 고정비 지출예정일·항목·금액</caption>
+            <colgroup><col class="cf-col-date" /><col /><col class="cf-col-amt" /></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="c-date">예정일</th>
+                <th scope="col">항목</th>
+                <th scope="col" class="c-amt">금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Rent · Cheonan</span><span class="i-ko">천안 월세</span></td>
+                <td class="c-amt"><span>900,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Parents allowance</span><span class="i-ko">시댁 용돈</span></td>
+                <td class="c-amt"><span>250,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Insurance ×2</span><span class="i-ko">보험 2건</span></td>
+                <td class="c-amt"><span>~188,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Internet</span><span class="i-ko">인터넷</span></td>
+                <td class="c-amt"><span>~30,800</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Mobile</span><span class="i-ko">폰요금</span></td>
+                <td class="c-amt"><span>21,000</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="cf-pay-note">Pay: 급여통장 · 하비 카드(→ 코웨이 현대 예정)<span>결제: 급여통장 · 하비 카드(→ 코웨이 현대 예정)</span></p>
+        </article>
+      </div>
+
+      <div class="cf-joint">
+        <p class="cf-joint-head">Joint fixed costs <span class="ko">공통 고정비</span></p>
+        <table class="cf-table cf-table--joint">
+          <colgroup><col class="cf-col-date" /><col /><col class="cf-col-amt" /></colgroup>
+          <tbody>
+            <tr>
+              <td class="c-date">카드</td>
+              <td class="c-item"><span class="i-en">Water purifiers ×2 · Coway Hyundai</span><span class="i-ko">정수기 2대 (기존 19,900 + 신규 10,000)</span></td>
+              <td class="c-amt"><span>29,900</span></td>
+            </tr>
+            <tr>
+              <td class="c-date">카드</td>
+              <td class="c-item"><span class="i-en">Coupang Wow · Coway Hyundai</span><span class="i-ko">쿠팡 와우 멤버십</span></td>
+              <td class="c-amt"><span>7,890</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cf-joint-total">
+          <span>Joint total <span class="ko">공통 합계</span></span>
+          <b>₩37,790</b>
+        </div>
+
+        <p class="cf-total-label">Household income <span class="ko">부부 총수입</span></p>
+        <p class="cf-total">₩11,571,632</p>
+        <p class="cf-total-fixed">− Fixed costs 고정비 <b>₩4,201,199–4,301,199</b> <span class="pct">37%</span></p>
+        <div class="cf-bar" role="img" aria-label="Household: fixed costs about 37 percent, available cash about 63 percent · 부부 합계 고정비 약 37%, 가용 현금 약 63%">
+          <span class="seg seg--fixed" style="width:37%"></span>
+          <span class="seg seg--free" style="width:63%"></span>
+        </div>
+        <p class="cf-bar-key">
+          <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 37%<span class="ko">고정비</span></span>
+          <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 63%<span class="ko">가용</span></span>
+        </p>
+
+        <div class="cf-result">
+          <p class="cf-result-label">= 둘 합산 가용 현금</p>
+          <p class="cf-result-en">Combined Available Cash</p>
+          <p class="cf-result-val">~₩7,270,433 – 7,370,433</p>
+          <p class="cf-result-sub">63% of household income<span>부부 총수입의 63%</span></p>
+        </div>
+      </div>
+
+      <div class="cf-cats">
+        <p class="cf-cats-head">Fixed costs by category <span class="ko">고정비 구성 비중</span></p>
+        <div class="cf-cat-bar" role="img" aria-label="Housing about 70 percent, family and loan about 13, insurance about 9, living, subscription and telecom about 8">
+          <span style="width:70%;background:#a2674a"></span>
+          <span style="width:13%;background:#c99a72"></span>
+          <span style="width:9%;background:#8faa93"></span>
+          <span style="width:8%;background:#c9c0ae"></span>
+        </div>
+        <ul class="cf-cat-legend">
+          <li><span class="sw" style="background:#a2674a" aria-hidden="true"></span><span class="cl">Housing · Mortgage + Rent<span class="ko">주거 · 주담대 + 월세</span></span><em>~70%</em></li>
+          <li><span class="sw" style="background:#c99a72" aria-hidden="true"></span><span class="cl">Family &amp; Loan<span class="ko">가족 · 부모님 차용금</span></span><em>~13%</em></li>
+          <li><span class="sw" style="background:#8faa93" aria-hidden="true"></span><span class="cl">Insurance<span class="ko">보험</span></span><em>~9%</em></li>
+          <li><span class="sw" style="background:#c9c0ae" aria-hidden="true"></span><span class="cl">Living · Subscription · Telecom<span class="ko">생활 · 구독 · 통신</span></span><em>~8%</em></li>
+        </ul>
+      </div>
+
+      <p class="cf-note">Dates not confirmed yet — “카드” marks card-billed items. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
+        <span class="ko">지출예정일은 아직 확인 전이라 결제수단만 표시했어요. 차량 · 반려견 · 생활비 · 저축 차감 전 · 네이버플러스(연 43,800원)는 결제월에만 반영.</span></p>
+    </section>
+
     <p class="summary" id="summary"></p>
+
+    <h2 class="list-label" id="listLabel" hidden>Finance To-Dos<span class="ko">금융 할 일</span></h2>
 
     <main id="list" class="grid" aria-live="polite"></main>
 
@@ -1099,44 +1590,27 @@
   }
 
   /* ── data ──────────────────────────────── */
+
+  /* 예전에 자동으로 깔리던 샘플 3건의 제목(첫 줄). 이제는 새로 넣지도 않고,
+     이미 저장된 브라우저에 남아 있으면 load()에서 걷어냅니다. */
+  var SAMPLE_TITLES = [
+    "sample: weekly study plan check",
+    "sample: shortlist checklist for areas of interest",
+    "sample: monthly fixed-cost check"
+  ];
+
+  /* 새 브라우저에는 빈 목록으로 시작합니다(샘플 항목 없음).
+     사용자가 아카이브에 넣어 달라고 한 프리셋만 mergePresets()가 채웁니다. */
   function seed() {
-    var base = Date.now();
-    var hour = 1000 * 60 * 60;
-    return [
-      {
-        id: uid(),
-        title: "Sample: weekly study plan check\n샘플: 주간 학습 계획 체크하기",
-        category: "CPLA Exam",
-        status: "진행 중",
-        url: "",
-        thumb: "",
-        memo: "A sample item. Delete it and make this yours.\n샘플 항목이에요. 지우고 내 기록으로 바꿔 보세요.",
-        createdAt: base,
-        updatedAt: base
-      },
-      {
-        id: uid(),
-        title: "Sample: shortlist checklist for areas of interest\n샘플: 관심 지역 체크리스트",
-        category: "Real Estate",
-        status: "관심 / 예정",
-        url: "",
-        thumb: "",
-        memo: "Sample: write down the conditions and budget you want to check.\n샘플: 보고 싶은 조건과 예산은 직접 적어 두세요.",
-        createdAt: base - hour * 4,
-        updatedAt: base - hour * 4
-      },
-      {
-        id: uid(),
-        title: "Sample: monthly fixed-cost check\n샘플: 이번 달 고정지출 점검",
-        category: "Assets",
-        status: "완료",
-        url: "",
-        thumb: "",
-        memo: "Sample: tidy up your automatic payment list once.\n샘플: 자동이체 목록을 한 번 정리해 보세요.",
-        createdAt: base - hour * 30,
-        updatedAt: base - hour * 30
-      }
-    ].map(normalize);
+    return [];
+  }
+
+  function purgeSamples() {
+    var before = items.length;
+    items = items.filter(function (item) {
+      return SAMPLE_TITLES.indexOf(firstLine(item.title).toLowerCase()) < 0;
+    });
+    return items.length !== before;
   }
 
   /* 프리셋 목록: 카테고리별 기본 항목. id가 고정되어 있어
@@ -1144,54 +1618,25 @@
      제목·메모는 "영어 첫 줄 / 국문 아래 줄" 형식입니다. */
   var PRESETS = [
     {
-      id: "preset-fin-1",
-      title: "Card split: shared fixed-cost card (phone, insurance)\n[카드 분산] 공통·고정비 카드 (통신비·보험 등)",
+      id: "preset-fin-task-cancel",
+      title: "[12/21] Cancel KB Toss Mobile card (after ₩900k payment) & Lotte card (check TVING recurring / installments)\n[12/21 해지] KB 토스모바일(90만 납부 후)·롯데카드 해지 (티빙·할부 확인)",
       category: "Finance",
       status: "진행 중",
-      memo: "Put fixed costs like phone and private insurance on one card; check items excluded from monthly spend (maintenance fees, rentals, the four major insurances).\n통신비·민간보험 등 고정비 집중 결제, 전월 실적 제외 항목(관리비·렌털·4대보험 등) 체크"
+      memo: "Check the remaining installment balance, linked recurring payments (TVING) and the prorated phone bill before cancelling.\n남은 할부 잔액 · 묶여 있는 정기결제(티빙) · 일할 정산 통신비 확인 후 해지"
     },
     {
-      id: "preset-fin-2",
-      title: "Card split: personal main card (daily spending, fuel, maintenance)\n[카드 분산] 개인 메인 카드 (일상 소비·주유·관리비)",
-      category: "Finance",
-      status: "진행 중",
-      memo: "Check the monthly-spend tier and reward efficiency of the main card for fuel, maintenance fees and daily spending (e.g. Shinhan Deep Oil).\n주유·관리비·일상 지출용 메인 카드(예: 신한 Deep Oil 등) 전월 실적 구간 및 혜택 효율 점검"
-    },
-    {
-      id: "preset-fin-3",
-      title: "Card split: compare rail, transit & dining cards\n[카드 분산] 철도·교통·외식 특화 카드 비교",
+      id: "preset-fin-task-habi-card",
+      title: "[12/20] Pick Habi's personal card (KTX/transit/dining, compare annual fee & sign-up cashback)\n[12/20 추천] 하비 개인 카드 선택 (KTX·교통·외식 · 연회비/캐시백 반영)",
       category: "Finance",
       status: "관심 / 예정",
-      memo: "Compare by share of KTX, taxi, express bus and dining spending, plus annual fees and sign-up cashback on each platform.\nKTX·택시·고속버스·외식 비중 및 연회비·플랫폼 신규 가입 캐시백 기준 비교"
+      memo: "Compare by share of KTX, transit and dining spending, with annual fee and platform sign-up cashback taken into account.\nKTX·교통·외식 지출 비중 기준으로 연회비·플랫폼 신규 가입 캐시백까지 반영해 비교"
     },
     {
-      id: "preset-fin-4",
-      title: "Cut spending: review unused cards before cancelling\n[소비 절감] 미사용 카드 정리 및 해지 전 체크",
-      category: "Finance",
-      status: "관심 / 예정",
-      memo: "Check the remaining installment balance, prorated phone bill and linked recurring payments before cancelling.\n남은 할부 잔액, 일할 정산 통신비, 묶여 있는 정기결제 확인 후 해지"
-    },
-    {
-      id: "preset-fin-5",
-      title: "Cut spending: review subscriptions, memberships & phone plans\n[소비 절감] 정기구독·멤버십·통신요금 점검",
+      id: "preset-fin-task-card-route",
+      title: "[Card Routing] Switch Habi phone (₩21k) & internet (~₩30.8k) to Coway Hyundai Card · check Mini insurance card billing\n[카드 통합] 하비 폰(2.1만)·인터넷(3.08만) 코웨이 현대카드 변경 · 미니 보험 카드납 확인",
       category: "Finance",
       status: "진행 중",
-      memo: "Decide whether to keep OTT and paid memberships against their benefits; compare budget mobile plans and bundle discounts.\nOTT·유료 멤버십 혜택 대비 유지 여부, 알뜰폰 요금제·결합할인 비교"
-    },
-    {
-      id: "preset-fin-6",
-      rev: 1,
-      title: "Phone bills: Mini & Habi ₩21,000/mo each (Coway Hyundai Card · Habi's card)\n[폰요금 결제카드] 미니·하비 각 월 21,000원 (코웨이 현대카드 · 하비 카드)",
-      category: "Finance",
-      status: "진행 중",
-      memo: "Both on a budget 71GB+ mobile plan at ₩21,000/mo. Mini is billed to Coway Hyundai Card; Habi is billed to Habi's card, with a switch to Coway Hyundai Card planned. Update this card when a card changes.\n두 사람 모두 에스원안심모바일 71GB+ 요금제 월 21,000원. 미니는 코웨이 현대카드, 하비는 하비 카드로 결제 중 · 하비 몫은 추후 코웨이 현대카드로 변경 예정 · 카드 변경 시 이 항목 수정"
-    },
-    {
-      id: "preset-home-1",
-      title: "Cleaning supplies: Latiti Nano Fit micro sander (wishlist / recommendation)\n[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
-      category: "Home",
-      status: "관심 / 예정",
-      memo: "Kaolin and silicon dioxide fine polishing cream. For burnt pots, scorch marks on the induction top and tough water stains on faucets (rub with a towel, then rinse).\n카올린·이산화규소 미세 연마 크림. 탄 냄비·인덕션 탄 자국·수전 찌든 물때용(타올로 문질러 헹굼)"
+      memo: "Move Habi's phone and internet billing to Coway Hyundai Card, and check whether Mini's 5 insurance policies can be paid by card.\n하비 폰·인터넷 결제를 코웨이 현대카드로 옮기고, 미니 보험 5건 카드납 전환 가능 여부 확인"
     },
     {
       id: "preset-home-supp",
@@ -1214,13 +1659,6 @@
       category: "Home",
       status: "관심 / 예정",
       memo: "Zippers need repairing.\n지퍼 고장 수선 필요"
-    },
-    {
-      id: "preset-home-stock",
-      title: "Stock: refill cycle for daily supplies (pee pads, wet wipes, cleaner)\n[재고] 생필품(배변패드·물티슈·세정제) 리필 주기",
-      category: "Home",
-      status: "관심 / 예정",
-      memo: "Check pee pads, wet wipes and cleaner before they run out, and note where to reorder at the lowest price.\n배변패드·물티슈·세정제 등 떨어지기 전 체크 및 최저가 재주문 메모"
     },
     {
       id: "preset-home-goodwill",
@@ -1269,26 +1707,24 @@
     }
   ];
 
-  /* 더 이상 쓰지 않는 프리셋: 이미 브라우저에 저장된 항목도 load()에서 걷어냅니다. */
-  var DEPRECATED_PRESET_IDS = ["preset-home-2", "preset-home-3", "preset-home-4", "preset-home-5"];
+  /* 더 이상 쓰지 않는 프리셋: 이미 브라우저에 저장된 항목도 load()에서 걷어냅니다.
+     일반 샘플 금융·집 체크리스트는 사용자가 넣으라고 한 구체 항목이 아니라서 걷어냈습니다. */
+  var DEPRECATED_PRESET_IDS = [
+    "preset-fin-1", "preset-fin-2", "preset-fin-3", "preset-fin-4", "preset-fin-5", "preset-fin-6",
+    "preset-home-1", "preset-home-stock",
+    "preset-home-2", "preset-home-3", "preset-home-4", "preset-home-5"
+  ];
 
   /* 이번 영문+국문 리비전 이전에 쓰던 프리셋 제목(국문).
      저장된 항목 제목이 이 값과 같을 때만 새 내용으로 바꿔,
      사용자가 직접 고쳐 둔 프리셋은 덮어쓰지 않습니다. */
   var LEGACY_PRESET_TITLES = {
-    "preset-fin-1": "[카드 분산] 공통·고정비 카드 (통신비·보험 등)",
-    "preset-fin-2": "[카드 분산] 개인 메인 카드 (일상 소비·주유·관리비)",
-    "preset-fin-3": "[카드 분산] 철도·교통·외식 특화 카드 비교",
-    "preset-fin-4": "[소비 절감] 미사용 카드 정리 및 해지 전 체크",
-    "preset-fin-5": "[소비 절감] 정기구독·멤버십·통신요금 점검",
-    "preset-home-1": "[청소용품] 라티티 나노핏 마이크로 샌더 (위시/추천)",
     "preset-home-supp": [
       "[영양제] 코큐텐 & 고함량 B콤플렉스",
       "Supplements: CoQ10 & high-dose B complex\n[영양제] 코큐텐 & 고함량 B콤플렉스"
     ],
     "preset-home-sofa-inv": "[가구·재고] 소파 좌방석 커버 3개 보유 · 쿠션 보풀 제거 예정",
     "preset-home-sofa-fix": "[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
-    "preset-home-stock": "[재고] 생필품(배변패드·물티슈·세정제) 리필 주기",
     "preset-home-goodwill": "[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
     "preset-home-books": "[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)"
   };
@@ -1407,7 +1843,8 @@
 
     var presetsChanged = mergePresets();
     var purged = purgeDeprecated();
-    if (!raw || presetsChanged || purged) save();
+    var samplesPurged = purgeSamples();
+    if (!raw || presetsChanged || purged || samplesPurged) save();
   }
 
   function purgeDeprecated() {
@@ -1517,6 +1954,15 @@
 
   function render() {
     var rows = visibleItems();
+
+    /* Finance 필터일 때만 현금흐름 대시보드를 보여 줍니다(다른 탭에서는 숨김). */
+    var isFinance = filterCategory === "Finance";
+    var cfEl = document.getElementById("cashflow");
+    var teaserEl = document.getElementById("cfTeaser");
+    var labelEl = document.getElementById("listLabel");
+    if (cfEl) cfEl.hidden = !isFinance;
+    if (teaserEl) teaserEl.hidden = isFinance;
+    if (labelEl) labelEl.hidden = !isFinance;
 
     listEl.innerHTML = rows.length
       ? rows.map(cardHtml).join("")
@@ -1709,6 +2155,16 @@
     filterStatus = chip.getAttribute("data-value");
     render();
   });
+
+  var cfTeaserEl = document.getElementById("cfTeaser");
+  if (cfTeaserEl) {
+    cfTeaserEl.addEventListener("click", function () {
+      filterCategory = "Finance";
+      render();
+      var cf = document.getElementById("cashflow");
+      if (cf && cf.scrollIntoView) cf.scrollIntoView({ block: "start" });
+    });
+  }
 
   searchEl.addEventListener("input", function () {
     query = searchEl.value;
