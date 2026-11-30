@@ -2436,7 +2436,7 @@
         '<span class="acc-title">할 일 · To-Do</span>' +
         '<span class="acc-count">' + rows.length + "</span>" +
       "</div>" +
-      '<ul class="acc-list">' + rows.map(itemRowHtml).join("") + "</ul>" +
+      '<ul class="acc-list">' + rows.map(function (r) { return itemRowHtml(r, false); }).join("") + "</ul>" +
     "</section>";
   }
 
