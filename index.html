@@ -305,6 +305,106 @@
   .summary .sum-ko { font-size: 11.5px; color: #8a93a0; }
   .summary .sum-filter { margin-top: 2px; font-size: 11px; color: #8a93a0; }
 
+  /* ── 세로 아코디언 (레벨 2 · 3) ────────── */
+  .stack { display: block; }
+
+  .acc {
+    display: block;
+    margin: 0 0 10px;
+    background: #ffffff;
+    border: 1px solid #eceef2;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    overflow: hidden;
+  }
+
+  .acc-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 11px 14px;
+    font: inherit;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .acc-head::-webkit-details-marker { display: none; }
+  .acc > summary.acc-head:hover { background: #fafbfc; }
+
+  .acc-title { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: 0; }
+  .acc-sub { margin-left: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #a0a8b4; }
+  .acc-count {
+    margin-left: auto;
+    padding: 1px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #8a93a0;
+    background: #f3f4f6;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .acc-chev { color: #9aa3b0; font-size: 11px; transition: transform .18s ease; }
+  .acc[open] > .acc-head .acc-chev { transform: rotate(180deg); }
+  .acc[open] > .acc-head { border-bottom: 1px solid #f1f3f6; }
+
+  .acc-list { margin: 0; padding: 0; list-style: none; }
+
+  .acc--todo { background: #fffdf8; border-color: #ede1c8; }
+  .acc--todo .acc-head { cursor: default; }
+  .acc--todo .acc-count { background: #f7efdd; color: #8c6b32; }
+
+  /* 레벨 3: 항목 한 줄 + 펼치면 상세 */
+  .item { border-top: 1px solid #f1f3f6; }
+  .item:first-child { border-top: 0; }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .item-row::-webkit-details-marker { display: none; }
+  .item-row:hover { background: #fafbfc; }
+
+  .item-main { flex: 1 1 auto; min-width: 0; }
+  .item-en { display: block; font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .item-ko { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: #6b7280; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .item-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; }
+  .item-dot.s-wish { background: #d9c07f; }
+  .item-dot.s-doing { background: #6fa8d0; }
+  .item-dot.s-done { background: #c3ccd6; }
+  .item-chev { flex: 0 0 auto; color: #b0b8c4; font-size: 10px; transition: transform .18s ease; }
+  .item[open] > .item-row .item-chev { transform: rotate(180deg); }
+  .item[open] > .item-row { background: #fafbfc; }
+  .item.is-done .item-en { color: #8a93a0; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .item.is-done .item-ko { color: #a0a8b4; }
+
+  .item-body { padding: 2px 14px 14px; }
+  .item-body .thumb { margin: 0 0 9px; border-radius: 12px; border: 1px solid #eceef2; }
+  .item-body .memo { padding: 0 0 0 10px; }
+
+  .item-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .item-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .item-link {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #3b82b6;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(59, 130, 182, .25);
+  }
+  .item-link:hover { border-bottom-color: #3b82b6; }
+
+  .acc-empty { margin: 0; padding: 12px 14px; font-size: 12px; color: #8a93a0; }
+  .acc-body { padding: 12px 14px 14px; }
+  .acc--idea { margin-top: 10px; }
+  .acc--idea .acc-body { border-top: 0; }
+
+  /* ── 카드 그리드 (기타 카테고리 기록) ──── */
   .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
   @media (min-width: 640px) {
@@ -1043,20 +1143,6 @@
   .fin-item.is-done .fin-date { color: #b0b8c4; }
 
   /* Finance Idea — to-do와 구분되는 후보 요약 상자 */
-  .fin-idea {
-    margin: 10px 0 0;
-    padding: 10px 12px 11px;
-    background: #f4f9fd;
-    border: 1px solid #dceaf5;
-    border-left: 3px solid #4a90c4;
-    border-radius: 10px;
-  }
-
-  .fin-idea-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
-
-  .fin-idea-title { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3b82b6; }
-  .fin-idea-title .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #7c97ab; }
-
   .fin-idea-lead { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
   .fin-idea-lead .ko { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: #5b6470; }
 
@@ -1522,18 +1608,22 @@
         </ul>
       </div>
 
-      <div class="fin-idea" id="finIdea">
-        <div class="fin-idea-head">
-          <p class="fin-idea-title"><img class="ico3d ico3d--sm" src="assets/icons/idea.png" alt="" aria-hidden="true" />Finance Idea <span class="ko">카드 후보 요약</span></p>
+      <details class="acc acc--idea" id="finIdea">
+        <summary class="acc-head">
           <span class="kind kind--idea"><img class="ico3d" src="assets/icons/idea.png" alt="" aria-hidden="true" />Idea</span>
+          <span class="acc-title">카드 후보 요약</span>
+          <span class="acc-count">1순위</span>
+          <span class="acc-chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="acc-body">
+          <p class="fin-idea-lead">신한카드 처음(ANNIVERSE) 1순위 — KTX·택시·고속버스·외식 5%<span class="ko">하비 소비형태에 맞춰 추린 개인카드 후보 · 12/20 연회비·신규 캐시백 반영 후 최종 결정</span></p>
+          <ul class="fin-idea-list">
+            <li><b>1순위</b><span>신한카드 처음(ANNIVERSE) · KTX·택시·고속버스·외식 5%<span class="ko">교통·외식 비중이 큰 하비 소비에 맞는 1순위</span></span></li>
+            <li><b>비교군</b><span>KB WE:SH Travel · 신한 B.Big · NH 올바른지구<span class="ko">연회비·혜택 조건 비교용</span></span></li>
+            <li><b>결정</b><span>12/20 연회비·신규 캐시백 반영 후 최종 발급<span class="ko">발급은 위 To-Do 4번과 같이 진행</span></span></li>
+          </ul>
         </div>
-        <p class="fin-idea-lead">신한카드 처음(ANNIVERSE) 1순위 — KTX·택시·고속버스·외식 5%<span class="ko">하비 소비형태에 맞춰 추린 개인카드 후보 · 12/20 연회비·신규 캐시백 반영 후 최종 결정</span></p>
-        <ul class="fin-idea-list">
-          <li><b>1순위</b><span>신한카드 처음(ANNIVERSE) · KTX·택시·고속버스·외식 5%<span class="ko">교통·외식 비중이 큰 하비 소비에 맞는 1순위</span></span></li>
-          <li><b>비교군</b><span>KB WE:SH Travel · 신한 B.Big · NH 올바른지구<span class="ko">연회비·혜택 조건 비교용</span></span></li>
-          <li><b>결정</b><span>12/20 연회비·신규 캐시백 반영 후 최종 발급<span class="ko">발급은 위 To-Do 4번과 같이 진행</span></span></li>
-        </ul>
-      </div>
+      </details>
 
       <p class="cf-note">“카드” means billed to a card; “–” means the due date isn't confirmed yet. Shared items (water purifiers, Coupang Wow) sit under whoever's card pays them — Mini's Coway Hyundai Card. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
         <span class="ko">카드 = 카드 결제분, ‘–’ = 지출예정일 아직 확인 전이에요. 정수기·쿠팡 와우 같은 공통 항목은 결제 카드 기준으로 미니(코웨이 현대카드) 쪽에 넣었어요. 차량 · 반려견 · 생활비 · 저축 차감 전 · 네이버플러스(연 43,800원)는 결제월에만 반영.</span></p>
@@ -1541,9 +1631,9 @@
 
     <p class="summary" id="summary"></p>
 
-    <main id="list" class="grid" aria-live="polite"></main>
+    <main id="list" class="stack" aria-live="polite"></main>
 
-    <details class="routine" open>
+    <details class="routine" id="routineBlock" open>
       <summary>
         <img class="ico3d emoji" src="assets/icons/broom.png" alt="" aria-hidden="true" />
         <span class="routine-title">
@@ -1638,6 +1728,8 @@
         </div>
       </div>
     </details>
+
+    <div id="listMore" class="stack"></div>
 
     <footer class="foot">
       <div class="foot-actions">
@@ -2265,54 +2357,132 @@
     "</article>";
   }
 
-  /* Home 목록은 카드들을 To-Do → Wish → Idea → Stock 순서로 묶어 보여 줍니다. */
-  function groupHeadHtml(key, count) {
-    var meta = KIND_META[key];
-    return '<div class="group-head">' +
-      (meta ? '<span class="kind ' + meta.cls + '"><img class="ico3d" src="' + esc(meta.icon) + '" alt="" aria-hidden="true" />' + esc(meta.en) + "</span>" +
-        '<span class="g-ko">' + esc(meta.ko) + "</span>" :
-        '<span class="g-ko">More · 기타</span>') +
-      '<span class="g-line" aria-hidden="true"></span>' +
-      '<span class="g-count">' + count + "</span>" +
-    "</div>";
+  /* ── 세로 아코디언 렌더 ─────────────────── */
+  var openItems = {};                                             /* 펼쳐 둔 항목 기억 */
+  var GROUP_OPEN = { wish: false, idea: false, stock: false };     /* 레벨 2 기본은 접힘 */
+
+  function kindBadgeHtml(kind) {
+    var m = KIND_META[kind];
+    if (!m) return "";
+    return '<span class="kind ' + m.cls + '"><img class="ico3d" src="' + esc(m.icon) +
+      '" alt="" aria-hidden="true" />' + esc(m.en) + "</span>";
   }
 
-  function groupedHtml(rows) {
-    var buckets = {};
-    rows.forEach(function (row) {
-      var key = KIND_META[row.kind] ? row.kind : "";
-      if (!buckets[key]) buckets[key] = [];
-      buckets[key].push(row);
-    });
+  function itemRowHtml(item) {
+    var parts = textLines(item.title);
+    var en = parts.length ? parts[0] : "";
+    var ko = parts.length > 1 ? parts.slice(1).join(" ") : "";
+    var sm = STATUS_META[item.status] || STATUS_META[STATUSES[0]];
+
+    var thumb = item.thumb
+      ? '<figure class="thumb"><img src="' + esc(item.thumb) + '" alt="" loading="lazy" ' +
+        'onerror="this.closest(\'.thumb\').hidden=true"></figure>'
+      : "";
+    var memo = item.memo ? '<div class="memo">' + bi(item.memo, "m-en", "m-ko") + "</div>" : "";
+    var link = item.url
+      ? '<a class="item-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Open · 열기</a>'
+      : "";
+
+    return '<li><details class="item' + (item.status === "완료" ? " is-done" : "") + '"' +
+      (openItems[item.id] ? " open" : "") + ' data-id="' + esc(item.id) + '">' +
+      '<summary class="item-row">' +
+        '<span class="item-dot ' + sm.cls + '" aria-hidden="true"></span>' +
+        '<span class="item-main">' +
+          (en ? '<span class="item-en" lang="en">' + esc(en) + "</span>" : "") +
+          (ko ? '<span class="item-ko" lang="ko">' + esc(ko) + "</span>" : "") +
+        "</span>" +
+        '<span class="item-chev" aria-hidden="true">▼</span>' +
+      "</summary>" +
+      '<div class="item-body">' + thumb + memo +
+        '<div class="item-foot">' +
+          '<button type="button" class="status-chip ' + sm.cls + '" data-act="status" data-id="' + esc(item.id) +
+            '" title="Click to change status · 눌러서 상태 바꾸기" aria-label="Status ' + esc(sm.en) + " · " + esc(sm.ko) + '">' +
+            '<span class="st-en" lang="en">' + esc(sm.en) + "</span>" +
+            '<span class="st-ko" lang="ko">' + esc(sm.ko) + "</span></button>" +
+          '<div class="item-actions">' + link +
+            '<button type="button" class="icon-btn" data-act="edit" data-id="' + esc(item.id) + '">Edit<span class="b-ko">수정</span></button>' +
+            '<button type="button" class="icon-btn icon-btn--danger" data-act="delete" data-id="' + esc(item.id) + '">Delete<span class="b-ko">삭제</span></button>' +
+          "</div>" +
+        "</div>" +
+      "</div></details></li>";
+  }
+
+  /* 레벨 1: 늘 보이는 Home To-Do 목록 */
+  function homeTodoSection(rows) {
+    if (!rows.length) return "";
+    return '<section class="acc acc--todo">' +
+      '<div class="acc-head">' + kindBadgeHtml("todo") +
+        '<span class="acc-title">할 일 <span class="acc-sub">To-Do</span></span>' +
+        '<span class="acc-count">' + rows.length + "</span>" +
+      "</div>" +
+      '<ul class="acc-list">' + rows.map(itemRowHtml).join("") + "</ul>" +
+    "</section>";
+  }
+
+  /* 레벨 2: Wish · Idea · Stock 접힌 섹션 */
+  function moreSections(rows) {
     var html = "";
-    KINDS.concat([""]).forEach(function (key) {
-      var list = buckets[key];
-      if (!list || !list.length) return;
-      html += groupHeadHtml(key, list.length) + list.map(cardHtml).join("");
+    ["wish", "idea", "stock"].forEach(function (kind) {
+      var list = rows.filter(function (r) { return r.kind === kind; });
+      if (!list.length) return;
+      var m = KIND_META[kind];
+      html += '<details class="acc acc--' + kind + '" data-group="' + kind + '"' + (GROUP_OPEN[kind] ? " open" : "") + ">" +
+        '<summary class="acc-head">' + kindBadgeHtml(kind) +
+          '<span class="acc-title">' + esc(m.ko) + "</span>" +
+          '<span class="acc-count">' + list.length + "</span>" +
+          '<span class="acc-chev" aria-hidden="true">▼</span>' +
+        "</summary>" +
+        '<ul class="acc-list">' + list.map(itemRowHtml).join("") + "</ul>" +
+      "</details>";
     });
     return html;
   }
 
   function render() {
     var rows = visibleItems();
-
-    /* Finance 필터일 때만 현금흐름 대시보드를 보여 줍니다(다른 탭에서는 숨김). */
     var isFinance = filterCategory === "Finance";
     var isHome = filterCategory === "Home";
-    var cfEl = document.getElementById("cashflow");
-    var teaserEl = document.getElementById("cfTeaser");
-    if (cfEl) cfEl.hidden = !isFinance;
-    if (teaserEl) teaserEl.hidden = isFinance;
+    var showFinance = filterCategory === ALL || isFinance;
+    var showHome = filterCategory === ALL || isHome;
 
-    listEl.innerHTML = rows.length
-      ? (isHome ? groupedHtml(rows) : rows.map(cardHtml).join(""))
-      : '<div class="empty"><strong>Nothing here yet</strong><span class="empty-ko">아직 여기에 담긴 게 없어요</span>' +
+    /* Finance 블록은 기본 화면에서도 늘 위에 보입니다. */
+    var cfEl = document.getElementById("cashflow");
+    if (cfEl) cfEl.hidden = !showFinance;
+    var teaserEl = document.getElementById("cfTeaser");
+    if (teaserEl) teaserEl.hidden = true;
+
+    var homeRows = showHome ? rows.filter(function (r) { return r.category === "Home"; }) : [];
+    var recordRows = rows.filter(function (r) { return r.category !== "Home"; });
+
+    var todoRows = [];
+    var moreRows = [];
+    homeRows.forEach(function (r) {
+      if (r.kind === "wish" || r.kind === "idea" || r.kind === "stock") moreRows.push(r);
+      else todoRows.push(r);
+    });
+
+    var html = homeTodoSection(todoRows);
+    if (recordRows.length) {
+      html += '<div class="grid">' + recordRows.map(cardHtml).join("") + "</div>";
+    }
+
+    listEl.innerHTML = html ||
+      ('<div class="empty"><strong>Nothing here yet</strong><span class="empty-ko">아직 여기에 담긴 게 없어요</span>' +
         (isFinance && items.length
           ? "Finance to-dos are in the checklist above. Use ‘＋ Add’ for anything else.<br>금융 할 일은 위 체크리스트에 있어요. 더 담을 것이 있으면 ‘＋ 추가’를 누르세요."
           : items.length
             ? "No items match these filters. Try another filter or search word.<br>조건에 맞는 항목이 없습니다. 필터나 검색어를 바꿔 보세요."
             : "Use ‘＋ Add’ at the top right to save your first scrap.<br>오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
-        "</div>";
+        "</div>");
+
+    var moreEl = document.getElementById("listMore");
+    if (moreEl) {
+      moreEl.innerHTML = moreRows.length ? moreSections(moreRows) : "";
+      moreEl.hidden = !moreRows.length;
+    }
+
+    var routineEl = document.getElementById("routineBlock");
+    if (routineEl) routineEl.hidden = !showHome;
 
     var counts = {};
     STATUSES.forEach(function (s) { counts[s] = 0; });
@@ -2424,7 +2594,7 @@
   });
 
   /* ── events ────────────────────────────── */
-  listEl.addEventListener("click", function (event) {
+  function onItemAction(event) {
     var target = event.target.closest("[data-act]");
     if (!target) return;
     var id = target.getAttribute("data-id");
@@ -2450,7 +2620,26 @@
         toast("Deleted · 삭제했어요");
       }
     }
-  });
+  }
+
+  listEl.addEventListener("click", onItemAction);
+
+  var listMoreEl = document.getElementById("listMore");
+  if (listMoreEl) listMoreEl.addEventListener("click", onItemAction);
+
+  /* 펼친 섹션·항목 상태를 기억해 다시 그려도 접히지 않게 합니다. */
+  function onDetailsToggle(event) {
+    var el = event.target;
+    if (!el || el.tagName !== "DETAILS" || !el.isConnected) return;
+    if (el.classList.contains("item")) {
+      var id = el.getAttribute("data-id");
+      if (id) openItems[id] = el.open;
+    } else if (el.getAttribute("data-group")) {
+      GROUP_OPEN[el.getAttribute("data-group")] = el.open;
+    }
+  }
+
+  document.addEventListener("toggle", onDetailsToggle, true);
 
   categoryChipsEl.addEventListener("click", function (event) {
     var chip = event.target.closest("[data-value]");
