@@ -2973,7 +2973,7 @@
     var done = list.filter(function (r) { return r.status === "완료"; }).length;
     var head = '<summary class="acc-head">' +
         '<img class="ico3d" src="assets/icons/todo.png" alt="" aria-hidden="true" />' +
-        '<span class="acc-title">To-Do<span class="acc-title-ko">할 일</span></span>' +
+        '<span class="acc-title">To-Do<span class="acc-title-ko">· 할 일</span></span>' +
         '<span class="acc-count">' + done + " / " + list.length + "</span>" +
         '<span class="acc-chev" aria-hidden="true">▼</span>' +
       "</summary>";
@@ -3015,7 +3015,7 @@
     return '<details class="acc acc--' + kind + '" data-group="' + kind + '"' + (GROUP_OPEN[kind] ? " open" : "") + ">" +
       '<summary class="acc-head">' +
         '<img class="ico3d" src="' + esc(m.icon) + '" alt="" aria-hidden="true" />' +
-        '<span class="acc-title">' + esc(m.en) + '<span class="acc-title-ko">' + esc(m.ko) + "</span></span>" +
+        '<span class="acc-title">' + esc(m.en) + '<span class="acc-title-ko">· ' + esc(m.ko) + "</span></span>" +
         '<span class="acc-count">' + list.length + "</span>" +
         '<span class="acc-chev" aria-hidden="true">▼</span>' +
       "</summary>" +
