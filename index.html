@@ -739,7 +739,8 @@
   .cf-sub { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #a49b8f; word-break: keep-all; }
   .cf-sub .ko { display: block; color: #b3aa9f; }
 
-  .cf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  /* 하비(위) · 미니(아래) — 카드 한 장이 가로를 다 쓰는 세로 배치 */
+  .cf-pair { display: grid; gap: 10px; }
 
   @media (min-width: 640px) { .cf-pair { gap: 12px; } }
 
@@ -765,6 +766,12 @@
     line-height: 1.5;
     border-radius: 999px;
   }
+
+  .cf-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+  .cf-top .cf-name { margin: 0; }
+  .cf-income-box { margin: 0; text-align: right; }
+  .cf-income-box .cf-income-label { display: block; }
+  .cf-income-box .cf-income { display: block; margin: 0; }
 
   .cf-col--mini .cf-name { color: #8a5a3f; background: #fbf0e7; border: 1px solid #f0e0d2; }
   .cf-col--habi .cf-name { color: #4c6952; background: #f1f6ee; border: 1px solid #dde7d8; }
@@ -806,7 +813,7 @@
   .bk--free .dot { background: #6d8c74; }
   .bk .ko { font-size: 9px; font-weight: 600; opacity: .7; }
 
-  .cf-figures { display: grid; gap: 5px; margin: 0 0 8px; }
+  .cf-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 8px; }
 
   .cf-fig { min-height: 40px; padding: 5px 7px 6px; border: 1px solid var(--line); border-radius: 8px; }
   .cf-fig--fixed { background: #fdf6ef; border-color: #eddccb; }
@@ -819,8 +826,9 @@
   .cf-fig-value .pct { margin-left: 3px; font-size: 9.5px; font-weight: 700; color: #a2927f; }
 
   .cf-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
-  .cf-col-date { width: 24px; }
-  .cf-col-amt { width: 50px; }
+  .cf-col-date { width: 30px; }
+  .cf-col-pay { width: 70px; }
+  .cf-col-amt { width: 66px; }
 
   .cf-table th, .cf-table td { padding: 0; text-align: left; vertical-align: top; }
 
@@ -835,6 +843,8 @@
   }
 
   .cf-table th.c-amt, .cf-table td.c-amt { text-align: right; }
+  .cf-table th.c-pay, .cf-table td.c-pay { text-align: left; padding-right: 4px; }
+  .c-pay { font-size: 8.5px; font-weight: 600; line-height: 1.4; color: #7f7669; word-break: keep-all; }
 
   .cf-table tbody td { padding: 4px 0 3px; border-bottom: 1px solid #f6eee4; }
   .cf-table tbody tr:last-child td { padding-bottom: 1px; border-bottom: 0; }
@@ -855,9 +865,6 @@
   .c-amt span { display: block; }
   .cf-col--habi .c-amt { color: #53705a; }
 
-  .cf-pay-note { margin: 5px 0 0; font-size: 8px; line-height: 1.45; color: #a89d8c; word-break: keep-all; }
-  .cf-pay-note .lbl { display: block; font-size: 6.8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b6aa98; }
-
   /* 넓은 화면에서는 같은 표를 조금 더 크게 */
   @media (min-width: 640px) {
     .cf-col { padding: 12px 12px 13px; }
@@ -867,50 +874,25 @@
     .cf-fig-label { font-size: 9px; }
     .cf-fig-value { font-size: 11.5px; }
     .cf-table thead th { font-size: 8px; }
-    .cf-col-date { width: 32px; }
-    .cf-col-amt { width: 76px; }
+    .cf-col-date { width: 34px; }
+    .cf-col-pay { width: 96px; }
+    .cf-col-amt { width: 82px; }
     .c-date { font-size: 9px; }
+    .c-pay { font-size: 10px; }
     .c-item .i-en { font-size: 7.5px; }
     .c-item .i-ko { font-size: 11px; }
     .c-amt { font-size: 10px; }
-    .cf-pay-note { font-size: 9px; }
-    .cf-pay-note .lbl { font-size: 7.5px; }
-    .cf-table--joint .c-item .i-ko { font-size: 11.5px; }
-    .cf-table--joint .c-amt { font-size: 12px; }
     .fin-title { font-size: 13.5px; }
     .fin-date { font-size: 11px; }
   }
 
-  .cf-joint {
+  .cf-sum {
     margin-top: 11px;
-    padding: 10px 10px 11px;
+    padding: 10px 12px 11px;
     background: linear-gradient(180deg, #fbf7f0, #f5efe4);
     border: 1px solid var(--sand-deep);
     border-radius: 11px;
   }
-
-  .cf-joint-head {
-    margin: 0 0 6px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--clay);
-  }
-
-  .cf-joint-head .ko { margin-left: 4px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #ab9d8a; }
-
-  .cf-joint-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 11px; padding-top: 5px; border-top: 1px solid #e6d9c6; }
-  .cf-joint-total span { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
-  .cf-joint-total .ko { margin-left: 3px; font-size: 9.5px; font-weight: 600; color: #a49b8f; }
-  .cf-joint-total b { font-size: 13px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-
-  .cf-table--joint { margin: 0; }
-  .cf-table--joint .cf-col-date { width: 32px; }
-  .cf-table--joint .cf-col-amt { width: 76px; }
-  .cf-table--joint .c-date { font-size: 9px; }
-  .cf-table--joint .c-item .i-ko { font-size: 10.5px; font-weight: 600; }
-  .cf-table--joint .c-amt { font-size: 10.5px; color: var(--ink); }
 
   .cf-total-fixed { margin: 0 0 6px; font-size: 10px; font-weight: 600; color: #8f8577; }
   .cf-total-fixed b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -1220,84 +1202,15 @@
       </header>
 
       <div class="cf-pair">
-        <article class="cf-col cf-col--mini">
-          <p class="cf-name">Mini <span class="ko">미니</span></p>
-          <p class="cf-income-label">Income <span class="ko">소득</span></p>
-          <p class="cf-income">₩4,571,632</p>
-          <div class="cf-bar" role="img" aria-label="Mini: fixed costs about 63 percent, available cash about 37 percent · 미니 고정비 63%, 가용 현금 37%">
-            <span class="seg seg--fixed" style="width:63%"></span>
-            <span class="seg seg--free" style="width:37%"></span>
-          </div>
-          <p class="cf-bar-key">
-            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 63%<span class="ko">고정비</span></span>
-            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 37%<span class="ko">가용</span></span>
-          </p>
-          <div class="cf-figures">
-            <div class="cf-fig cf-fig--fixed">
-              <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
-              <p class="cf-fig-value">₩2,873,609 <span class="pct">63%</span></p>
-            </div>
-            <div class="cf-fig cf-fig--free">
-              <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
-              <p class="cf-fig-value">₩1,698,023 <span class="pct">37%</span></p>
-            </div>
-          </div>
-          <table class="cf-table">
-            <caption class="sr-only">Mini fixed costs: due date, item and amount · 미니 고정비 지출예정일·항목·금액</caption>
-            <colgroup><col class="cf-col-date" /><col /><col class="cf-col-amt" /></colgroup>
-            <thead>
-              <tr>
-                <th scope="col" class="c-date">예정일</th>
-                <th scope="col">항목</th>
-                <th scope="col" class="c-amt">금액</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">Mortgage</span><span class="i-ko">주담대</span></td>
-                <td class="c-amt"><span>2,100,000</span></td>
-              </tr>
-              <tr>
-                <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">Parents loan</span><span class="i-ko">부모님 차용금</span></td>
-                <td class="c-amt"><span>300,000</span></td>
-              </tr>
-              <tr>
-                <td class="c-date">카드</td>
-                <td class="c-item"><span class="i-en">Maintenance · Cheonan</span><span class="i-ko">천안 관리비</span></td>
-                <td class="c-amt"><span>250,000</span></td>
-              </tr>
-              <tr>
-                <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">Insurance ×5</span><span class="i-ko">보험 5건</span></td>
-                <td class="c-amt"><span>183,609</span></td>
-              </tr>
-              <tr>
-                <td class="c-date">카드</td>
-                <td class="c-item"><span class="i-en">Mobile</span><span class="i-ko">폰요금</span></td>
-                <td class="c-amt"><span>21,000</span></td>
-              </tr>
-              <tr>
-                <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">Alumni fee</span><span class="i-ko">동기회비</span></td>
-                <td class="c-amt"><span>10,000</span></td>
-              </tr>
-              <tr>
-                <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">YouTube ×2</span><span class="i-ko">유튜브 2명</span></td>
-                <td class="c-amt"><span>9,000</span></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="cf-pay-note"><span class="lbl">Pay</span>급여통장 · 신한 딥오일 · 코웨이 현대</p>
-        </article>
-
         <article class="cf-col cf-col--habi">
-          <p class="cf-name">Habi <span class="ko">하비</span></p>
-          <p class="cf-income-label">Income <span class="ko">소득</span></p>
-          <p class="cf-income">₩7,000,000</p>
-          <div class="cf-bar" role="img" aria-label="Habi: fixed costs about 20 percent, available cash about 80 percent · 하비 고정비 약 20%, 가용 현금 약 80%">
+          <div class="cf-top">
+            <p class="cf-name">Habi <span class="ko">하비</span></p>
+            <p class="cf-income-box">
+              <span class="cf-income-label">Income <span class="ko">소득</span></span>
+              <span class="cf-income">₩7,000,000</span>
+            </p>
+          </div>
+          <div class="cf-bar" role="img" aria-label="Habi: fixed costs 20 percent, available cash 80 percent · 하비 고정비 20%, 가용 현금 80%">
             <span class="seg seg--fixed" style="width:20%"></span>
             <span class="seg seg--free" style="width:80%"></span>
           </div>
@@ -1316,12 +1229,13 @@
             </div>
           </div>
           <table class="cf-table">
-            <caption class="sr-only">Habi fixed costs: due date, item and amount · 하비 고정비 지출예정일·항목·금액</caption>
-            <colgroup><col class="cf-col-date" /><col /><col class="cf-col-amt" /></colgroup>
+            <caption class="sr-only">Habi fixed costs by due date, item, payment method and amount · 하비 고정비 지출예정일·항목·결제수단·금액</caption>
+            <colgroup><col class="cf-col-date" /><col /><col class="cf-col-pay" /><col class="cf-col-amt" /></colgroup>
             <thead>
               <tr>
                 <th scope="col" class="c-date">예정일</th>
                 <th scope="col">항목</th>
+                <th scope="col" class="c-pay">결제수단</th>
                 <th scope="col" class="c-amt">금액</th>
               </tr>
             </thead>
@@ -1329,60 +1243,145 @@
               <tr>
                 <td class="c-date">–</td>
                 <td class="c-item"><span class="i-en">Rent · Cheonan</span><span class="i-ko">천안 월세</span></td>
+                <td class="c-pay">급여계좌</td>
                 <td class="c-amt"><span>900,000</span></td>
               </tr>
               <tr>
                 <td class="c-date">–</td>
                 <td class="c-item"><span class="i-en">Parents allowance</span><span class="i-ko">시댁 용돈</span></td>
+                <td class="c-pay">급여계좌</td>
                 <td class="c-amt"><span>250,000</span></td>
               </tr>
               <tr>
                 <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">Insurance ×2</span><span class="i-ko">보험 2건</span></td>
+                <td class="c-item"><span class="i-en">Insurance ×2</span><span class="i-ko">보험 2건 (NH농협·DB손해)</span></td>
+                <td class="c-pay">-</td>
                 <td class="c-amt"><span>188,000</span></td>
               </tr>
               <tr>
                 <td class="c-date">카드</td>
                 <td class="c-item"><span class="i-en">Internet</span><span class="i-ko">인터넷</span></td>
+                <td class="c-pay">하비 카드</td>
                 <td class="c-amt"><span>30,800</span></td>
               </tr>
               <tr>
                 <td class="c-date">카드</td>
-                <td class="c-item"><span class="i-en">Mobile</span><span class="i-ko">폰요금</span></td>
+                <td class="c-item"><span class="i-en">Mobile</span><span class="i-ko">휴대폰 요금</span></td>
+                <td class="c-pay">하비 카드</td>
                 <td class="c-amt"><span>21,000</span></td>
               </tr>
             </tbody>
           </table>
-          <p class="cf-pay-note"><span class="lbl">Pay</span>급여통장 · 하비 카드 → 코웨이 현대(예정)</p>
+        </article>
+
+        <article class="cf-col cf-col--mini">
+          <div class="cf-top">
+            <p class="cf-name">Mini <span class="ko">미니</span></p>
+            <p class="cf-income-box">
+              <span class="cf-income-label">Income <span class="ko">소득</span></span>
+              <span class="cf-income">₩4,571,632</span>
+            </p>
+          </div>
+          <div class="cf-bar" role="img" aria-label="Mini: fixed costs 64 percent, available cash 36 percent · 미니 고정비 64%, 가용 현금 36%">
+            <span class="seg seg--fixed" style="width:64%"></span>
+            <span class="seg seg--free" style="width:36%"></span>
+          </div>
+          <p class="cf-bar-key">
+            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 64%<span class="ko">고정비</span></span>
+            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 36%<span class="ko">가용</span></span>
+          </p>
+          <div class="cf-figures">
+            <div class="cf-fig cf-fig--fixed">
+              <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
+              <p class="cf-fig-value">₩2,911,399 <span class="pct">64%</span></p>
+            </div>
+            <div class="cf-fig cf-fig--free">
+              <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
+              <p class="cf-fig-value">₩1,660,233 <span class="pct">36%</span></p>
+            </div>
+          </div>
+          <table class="cf-table">
+            <caption class="sr-only">Mini fixed costs by due date, item, payment method and amount · 미니 고정비 지출예정일·항목·결제수단·금액</caption>
+            <colgroup><col class="cf-col-date" /><col /><col class="cf-col-pay" /><col class="cf-col-amt" /></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="c-date">예정일</th>
+                <th scope="col">항목</th>
+                <th scope="col" class="c-pay">결제수단</th>
+                <th scope="col" class="c-amt">금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Mortgage · Cheolsan Xi</span><span class="i-ko">철산자이 주담대</span></td>
+                <td class="c-pay">미니 계좌</td>
+                <td class="c-amt"><span>2,100,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Parents loan</span><span class="i-ko">부모님 차용금 상환</span></td>
+                <td class="c-pay">급여계좌</td>
+                <td class="c-amt"><span>300,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Maintenance · Cheonan</span><span class="i-ko">천안 관리비</span></td>
+                <td class="c-pay">신한 Deep Oil</td>
+                <td class="c-amt"><span>250,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Insurance ×5</span><span class="i-ko">보험 5건 (흥국·DB손해)</span></td>
+                <td class="c-pay">급여계좌</td>
+                <td class="c-amt"><span>183,609</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Mobile</span><span class="i-ko">휴대폰 요금</span></td>
+                <td class="c-pay">코웨이 현대카드</td>
+                <td class="c-amt"><span>21,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Water purifier (existing)</span><span class="i-ko">코웨이 정수기 (기존)</span></td>
+                <td class="c-pay">코웨이 현대카드</td>
+                <td class="c-amt"><span>19,900</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Water purifier (new)</span><span class="i-ko">코웨이 정수기 (신규)</span></td>
+                <td class="c-pay">코웨이 현대카드</td>
+                <td class="c-amt"><span>10,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">Alumni fee</span><span class="i-ko">회사 동기회비</span></td>
+                <td class="c-pay">급여계좌</td>
+                <td class="c-amt"><span>10,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">–</td>
+                <td class="c-item"><span class="i-en">YouTube Premium ×2</span><span class="i-ko">유튜브 프리미엄 (2명)</span></td>
+                <td class="c-pay">미니 계좌</td>
+                <td class="c-amt"><span>9,000</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">Coupang Wow</span><span class="i-ko">쿠팡 와우 멤버십</span></td>
+                <td class="c-pay">코웨이 현대카드</td>
+                <td class="c-amt"><span>7,890</span></td>
+              </tr>
+            </tbody>
+          </table>
         </article>
       </div>
 
-      <div class="cf-joint">
-        <p class="cf-joint-head">Joint fixed costs <span class="ko">공통 고정비</span></p>
-        <table class="cf-table cf-table--joint">
-          <colgroup><col class="cf-col-date" /><col /><col class="cf-col-amt" /></colgroup>
-          <tbody>
-            <tr>
-              <td class="c-date">카드</td>
-              <td class="c-item"><span class="i-en">Water purifiers ×2 · Coway Hyundai</span><span class="i-ko">정수기 2대 (기존 19,900 + 신규 10,000)</span></td>
-              <td class="c-amt"><span>29,900</span></td>
-            </tr>
-            <tr>
-              <td class="c-date">카드</td>
-              <td class="c-item"><span class="i-en">Coupang Wow · Coway Hyundai</span><span class="i-ko">쿠팡 와우 멤버십</span></td>
-              <td class="c-amt"><span>7,890</span></td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="cf-joint-total">
-          <span>Joint total <span class="ko">공통 합계</span></span>
-          <b>₩37,790</b>
-        </div>
-
+      <div class="cf-sum">
         <p class="cf-total-label">Household income <span class="ko">부부 총수입</span></p>
         <p class="cf-total">₩11,571,632</p>
         <p class="cf-total-fixed">− Fixed costs 고정비 <b>₩4,301,199</b> <span class="pct">37%</span></p>
-        <div class="cf-bar" role="img" aria-label="Household: fixed costs about 37 percent, available cash about 63 percent · 부부 합계 고정비 약 37%, 가용 현금 약 63%">
+        <div class="cf-bar" role="img" aria-label="Household: fixed costs 37 percent, available cash 63 percent · 부부 합계 고정비 37%, 가용 현금 63%">
           <span class="seg seg--fixed" style="width:37%"></span>
           <span class="seg seg--free" style="width:63%"></span>
         </div>
@@ -1468,8 +1467,8 @@
         </ul>
       </div>
 
-      <p class="cf-note">Dates not confirmed yet — “카드” marks card-billed items. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
-        <span class="ko">지출예정일은 아직 확인 전이라 결제수단만 표시했어요. 차량 · 반려견 · 생활비 · 저축 차감 전 · 네이버플러스(연 43,800원)는 결제월에만 반영.</span></p>
+      <p class="cf-note">“카드” means billed to a card; “–” means the due date isn't confirmed yet. Shared items (water purifiers, Coupang Wow) sit under whoever's card pays them — Mini's Coway Hyundai Card. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
+        <span class="ko">카드 = 카드 결제분, ‘–’ = 지출예정일 아직 확인 전이에요. 정수기·쿠팡 와우 같은 공통 항목은 결제 카드 기준으로 미니(코웨이 현대카드) 쪽에 넣었어요. 차량 · 반려견 · 생활비 · 저축 차감 전 · 네이버플러스(연 43,800원)는 결제월에만 반영.</span></p>
     </section>
 
     <p class="summary" id="summary"></p>
