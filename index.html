@@ -769,7 +769,7 @@
 
   .cf-figures { display: grid; gap: 5px; margin: 0 0 8px; }
 
-  .cf-fig { padding: 5px 7px 6px; border: 1px solid var(--line); border-radius: 8px; }
+  .cf-fig { min-height: 40px; padding: 5px 7px 6px; border: 1px solid var(--line); border-radius: 8px; }
   .cf-fig--fixed { background: #fdf6ef; border-color: #eddccb; }
   .cf-fig--free { background: #f5faf2; border-color: #dde7d8; }
 
@@ -801,6 +801,12 @@
   .cf-table tbody tr:last-child td { padding-bottom: 1px; border-bottom: 0; }
 
   .c-date { font-size: 7.5px; font-weight: 600; line-height: 1.5; color: #b3a99b; white-space: nowrap; }
+  .cf-table thead th.c-date, .cf-table td.c-date { padding-right: 3px; }
+
+  /* 좁은 휴대폰 화면에서는 항목명을 국문만 보여 줄을 정리합니다(영문은 440px 이상에서). */
+  @media (max-width: 440px) {
+    .cf-table .c-item .i-en { display: none; }
+  }
 
   .cf-table td.c-item { padding-right: 3px; }
   .c-item .i-en { display: block; font-size: 6.6px; font-weight: 700; letter-spacing: .01em; line-height: 1.3; color: #b6aa98; text-transform: uppercase; }
@@ -810,8 +816,8 @@
   .c-amt span { display: block; }
   .cf-col--habi .c-amt { color: #53705a; }
 
-  .cf-pay-note { margin: 5px 0 0; font-size: 7.5px; line-height: 1.45; color: #b0a79b; word-break: keep-all; }
-  .cf-pay-note span { display: block; }
+  .cf-pay-note { margin: 5px 0 0; font-size: 8px; line-height: 1.45; color: #a89d8c; word-break: keep-all; }
+  .cf-pay-note .lbl { display: block; font-size: 6.8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b6aa98; }
 
   .cf-joint {
     margin-top: 11px;
@@ -1154,7 +1160,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="cf-pay-note">Pay: 급여통장 · 신한 Deep Oil · 코웨이 현대<span>결제: 급여통장 · 신한 딥오일 · 코웨이 현대카드</span></p>
+          <p class="cf-pay-note"><span class="lbl">Pay</span>급여통장 · 신한 딥오일 · 코웨이 현대</p>
         </article>
 
         <article class="cf-col cf-col--habi">
@@ -1217,7 +1223,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="cf-pay-note">Pay: 급여통장 · 하비 카드(→ 코웨이 현대 예정)<span>결제: 급여통장 · 하비 카드(→ 코웨이 현대 예정)</span></p>
+          <p class="cf-pay-note"><span class="lbl">Pay</span>급여통장 · 하비 카드 → 코웨이 현대(예정)</p>
         </article>
       </div>
 
