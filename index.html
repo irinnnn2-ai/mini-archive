@@ -566,27 +566,115 @@
   .wish-memo .m-en { display: block; font-weight: 600; color: #6b7280; }
   .wish-memo .m-ko { display: block; margin-top: 1px; font-size: 10.8px; color: #98a1ae; }
 
+  /* 최저가 바로가기 — 말랑한 파스텔 젤리 알약 버튼 */
   .wish-cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 10px 12px;
+    gap: 7px;
+    padding: 10px 16px;
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: .01em;
-    color: #ffffff;
+    color: #8e3d59;
     text-decoration: none;
-    background: linear-gradient(180deg, #efa6bd 0%, #de7096 100%);
+    background: linear-gradient(180deg, #fff9fb 0%, #fde9f0 62%, #fbdde8 100%);
+    border: 1px solid #f7d8e3;
     border-radius: 999px;
-    box-shadow: 0 8px 16px -10px rgba(199, 82, 124, .85);
-    transition: filter .15s ease, transform .1s ease;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, .95),
+      inset 0 -2px 3px rgba(226, 150, 178, .18),
+      0 7px 16px -10px rgba(199, 82, 124, .55),
+      0 1px 2px rgba(199, 82, 124, .07);
+    transition: filter .15s ease, transform .12s ease, box-shadow .15s ease;
   }
-  .wish-cta:hover { filter: brightness(1.04); }
-  .wish-cta:active { transform: translateY(1px); }
-  .wish-cta img { display: block; width: 18px; height: 18px; }
+  .wish-cta .cta-ko {
+    margin-left: 1px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #b4698a;
+  }
+  .wish-cta:hover {
+    filter: brightness(1.015);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, .98),
+      inset 0 -2px 3px rgba(226, 150, 178, .2),
+      0 10px 20px -11px rgba(199, 82, 124, .6),
+      0 1px 2px rgba(199, 82, 124, .07);
+  }
+  .wish-cta:active {
+    transform: translateY(1px) scale(.994);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .9),
+      inset 0 2px 4px rgba(226, 150, 178, .22),
+      0 3px 8px -7px rgba(199, 82, 124, .5);
+  }
+  .wish-cta img {
+    display: block;
+    width: 19px;
+    height: 19px;
+    filter: drop-shadow(0 1px 1px rgba(199, 82, 124, .22));
+  }
 
   .acc-empty { margin: 0; padding: 12px 14px; font-size: 12px; color: #8a93a0; }
+
+  /* ── 통합 To-Do (아침 브리핑 바로 아래) ── */
+  .todo-board { margin: 0 0 12px; }
+  .todo-board[hidden] { display: none; }
+
+  .acc--todo-board { border-color: #ece1c7; box-shadow: 0 1px 2px rgba(180, 140, 80, .05), 0 12px 26px -22px rgba(140, 107, 50, .28); }
+  .acc--todo-board .acc-head { padding: 12px 14px 11px; cursor: pointer; }
+  .acc--todo-board[open] > .acc-head { border-bottom: 1px solid #f4ecda; }
+  .acc--todo-board .acc-title { font-size: 14.5px; }
+
+  /* 섹션 제목: 영문 크게 + 국문 작게 */
+  .acc-title-ko {
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #98a1ae;
+  }
+
+  .acc--wish .acc-head > .ico3d { width: 17px; height: 17px; }
+  .acc--idea .acc-head > .ico3d { width: 17px; height: 17px; }
+  .acc--stock .acc-head > .ico3d { width: 17px; height: 17px; }
+
+  /* To-Do 행: 체크박스 + 종류/담당/예정일 */
+  .item-row .fin-check { flex: 0 0 auto; }
+
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+  }
+
+  .item-meta .who { margin: 0; }
+
+  .item-when {
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #8a93a0;
+    background: #f6f7f9;
+    border: 1px solid #eceef2;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .acc--todo-board .item-tag { color: #8c6b32; background: #fbf3de; border-color: #ebd9b4; }
+  .acc--todo-board .item-meta .item-tag { margin: 0; }
+
+  @media (max-width: 400px) {
+    .acc--todo-board .item-row { align-items: flex-start; }
+    .acc--todo-board .item-meta { margin-top: 6px; }
+    .acc--todo-board .item-meta .item-tag { font-size: 9px; padding: 1px 6px; }
+  }
   .acc-body { padding: 12px 14px 14px; }
   .acc--idea { margin-top: 10px; }
   .acc--idea .acc-body { border-top: 0; }
@@ -1572,6 +1660,9 @@
       <!-- MORNING_BRIEFING_END -->
     </section>
 
+    <!-- 통합 To-Do · 모든 카테고리의 할 일 (아침 브리핑 바로 아래) -->
+    <div class="todo-board" id="todoBoard"></div>
+
     <div class="toolbar">
       <div class="search-row">
         <label class="search">
@@ -1811,61 +1902,6 @@
         </ul>
       </div>
 
-      <div class="fin-todo" id="finTodo">
-        <div class="fin-todo-head">
-          <p class="fin-todo-title"><img class="ico3d ico3d--sm" src="assets/icons/card.png" alt="" aria-hidden="true" />Finance To-Do <span class="ko">금융 할 일</span></p>
-          <span class="fin-todo-count" id="finTodoCount">0 / 5</span>
-        </div>
-        <ul class="fin-todo-list">
-          <li class="fin-item">
-            <input class="fin-check" type="checkbox" data-id="ft-kb-toss" aria-label="KB국민 토스모바일 카드 해지 · Done" />
-            <span class="who who--mini">미니</span>
-            <span class="fin-title">KB국민 토스모바일 카드 해지</span>
-            <span class="fin-date">12/21</span>
-          </li>
-          <li class="fin-item">
-            <input class="fin-check" type="checkbox" data-id="ft-lotte" aria-label="롯데카드 해지 · Done" />
-            <span class="who who--mini">미니</span>
-            <span class="fin-title">롯데카드 해지</span>
-            <span class="fin-date">12/21</span>
-          </li>
-          <li class="fin-item">
-            <input class="fin-check" type="checkbox" data-id="ft-kb" aria-label="KB국민카드 해지 · Done" />
-            <span class="who who--habi">하비</span>
-            <span class="fin-title">KB국민카드 해지</span>
-            <span class="fin-date">12/20</span>
-          </li>
-          <li class="fin-item">
-            <input class="fin-check" type="checkbox" data-id="ft-new-card" aria-label="추천 신용카드 발급 · Done" />
-            <span class="who who--habi">하비</span>
-            <span class="fin-title">추천 신용카드 발급</span>
-            <span class="fin-date">12/20</span>
-          </li>
-          <li class="fin-item">
-            <input class="fin-check" type="checkbox" data-id="ft-pay-route" aria-label="하비 폰요금·인터넷 코웨이 현대카드 결제 변경 · Done" />
-            <span class="who who--both"><svg class="pick" aria-hidden="true"><use href="#pick-mini"></use></svg><svg class="pick" aria-hidden="true"><use href="#pick-habi"></use></svg>미니·하비</span>
-            <span class="fin-title">하비 폰요금(2.1만)·인터넷(3.08만) 코웨이 현대카드 결제 변경</span>
-            <span class="fin-date">결제</span>
-          </li>
-        </ul>
-      </div>
-
-      <details class="fin-idea" id="finIdea">
-        <summary class="fin-idea-head">
-          <span class="fin-idea-title"><img class="ico3d ico3d--sm" src="assets/icons/idea.png" alt="" aria-hidden="true" />Idea <span class="ko">카드 후보</span></span>
-          <span class="fin-idea-count">4</span>
-          <span class="fin-idea-chev" aria-hidden="true">▾</span>
-        </summary>
-        <p class="fin-idea-sub">하비 소비형태(교통·외식 비중)에 맞춰 추린 개인카드 후보 · 순위 없이 조건만 비교</p>
-        <ul class="fin-idea-list">
-          <li><span class="fi-name">신한카드 처음 ANNIVERSE</span><span class="fi-note">KTX · 택시 · 고속버스 · 외식 5%</span></li>
-          <li><span class="fi-name">KB국민 WE:SH Travel</span></li>
-          <li><span class="fi-name">신한카드 B.Big</span></li>
-          <li><span class="fi-name">NH농협 올바른지구</span></li>
-          <li class="fin-idea-when"><span class="fi-name">12/20 최종 확인</span><span class="fi-note">연회비 · 신규 캐시백 반영 후 발급 (위 To-Do와 함께)</span></li>
-        </ul>
-      </details>
-
       <details class="cf-rules" id="cfRules">
         <summary class="cf-rules-head">Display Rules <span class="ko">표시 기준</span><span class="cf-rules-chev" aria-hidden="true">▾</span></summary>
         <ul class="cf-rules-list">
@@ -1977,8 +2013,6 @@
       </div>
     </details>
 
-    <div id="listMore" class="stack"></div>
-
     <footer class="foot">
       <div class="foot-actions">
         <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON<span class="btn-ko"> · 내보내기</span></button>
@@ -2022,6 +2056,21 @@
           <span>Type <span class="f-ko">· 종류</span> <em>optional · 선택</em></span>
           <select id="fKind"></select>
         </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Who <span class="f-ko">· 담당</span> <em>optional · 선택</em></span>
+            <select id="fWho">
+              <option value="">—</option>
+              <option value="mini">Mini · 미니</option>
+              <option value="habi">Habi · 하비</option>
+              <option value="both">Mini &amp; Habi · 미니·하비</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Due <span class="f-ko">· 예정일</span> <em>optional · 선택</em></span>
+            <input id="fDue" type="text" maxlength="16" placeholder="e.g. 12/20" />
+          </label>
+        </div>
         <label class="field">
           <span>Link URL <span class="f-ko">· 링크 주소</span> <em>optional · 선택</em></span>
           <input id="fUrl" type="url" inputmode="url" placeholder="https://" />
@@ -2099,9 +2148,16 @@
   var KINDS = ["todo", "wish", "idea", "stock"];
   var KIND_META = {
     todo: { en: "To-Do", ko: "할 일", cls: "kind--todo", icon: "assets/icons/todo.png" },
-    wish: { en: "Wish", ko: "갖고 싶은 것", cls: "kind--wish", icon: "assets/icons/wish.png" },
+    wish: { en: "Wish", ko: "갈망템", cls: "kind--wish", icon: "assets/icons/wish.png" },
     idea: { en: "Idea", ko: "아이디어", cls: "kind--idea", icon: "assets/icons/idea.png" },
     stock: { en: "Stock", ko: "재고", cls: "kind--stock", icon: "assets/icons/package.png" }
+  };
+
+  /* 할 일 담당 — 미니 / 하비 / 미니·하비 */
+  var WHO_META = {
+    mini: { label: "미니", cls: "who--mini" },
+    habi: { label: "하비", cls: "who--habi" },
+    both: { label: "미니·하비", cls: "who--both" }
   };
 
   var CATEGORY_ICON = {
@@ -2202,6 +2258,9 @@
       category: category,
       status: status,
       kind: KINDS.indexOf(item.kind) >= 0 ? item.kind : "",
+      /* 할 일 담당 · 예정일 (선택) */
+      who: WHO_META[item.who] ? item.who : "",
+      due: String(item.due == null ? "" : item.due).slice(0, 16),
       url: safeUrl(item.url),
       thumb: safeUrl(item.thumb),
       memo: String(item.memo == null ? "" : item.memo).slice(0, 600),
@@ -2261,10 +2320,104 @@
      한 번 주입된 항목은 다시 생기지 않습니다(지우거나 고쳐도 유지).
      제목·메모는 "영어 첫 줄 / 국문 아래 줄" 형식입니다. */
   var PRESETS = [
+    /* ── Finance · 이번 달 금융 할 일 ─────────── */
+    {
+      id: "preset-fin-card-kb-toss",
+      rev: 1,
+      kind: "todo",
+      who: "mini",
+      due: "12/21",
+      title: "Cancel the KB Kookmin Toss Mobile card\nKB국민 토스모바일 카드 해지",
+      category: "Finance",
+      status: "관심 / 예정",
+      memo: "Due 12/21\n12/21까지 해지"
+    },
+    {
+      id: "preset-fin-card-lotte",
+      rev: 1,
+      kind: "todo",
+      who: "mini",
+      due: "12/21",
+      title: "Cancel the Lotte card\n롯데카드 해지",
+      category: "Finance",
+      status: "관심 / 예정",
+      memo: "Due 12/21\n12/21까지 해지"
+    },
+    {
+      id: "preset-fin-card-kb",
+      rev: 1,
+      kind: "todo",
+      who: "habi",
+      due: "12/20",
+      title: "Cancel the KB Kookmin card\nKB국민카드 해지",
+      category: "Finance",
+      status: "관심 / 예정",
+      memo: "Due 12/20\n12/20까지 해지"
+    },
+    {
+      id: "preset-fin-card-new",
+      rev: 1,
+      kind: "todo",
+      who: "habi",
+      due: "12/20",
+      title: "Apply for the recommended credit card\n추천 신용카드 발급",
+      category: "Finance",
+      status: "관심 / 예정",
+      memo: "Final check on 12/20 — apply after the annual fee and the new-card cashback are reflected.\n12/20 최종 확인 · 연회비 · 신규 캐시백 반영 후 발급"
+    },
+    {
+      id: "preset-fin-pay-route",
+      rev: 1,
+      kind: "todo",
+      who: "both",
+      due: "12월",
+      title: "Switch Habi's mobile and internet billing to the Coway Hyundai Card\n하비 폰요금(2.1만)·인터넷(3.08만) 코웨이 현대카드 결제 변경",
+      category: "Finance",
+      status: "관심 / 예정",
+      memo: "Move the two recurring payments to Mini's Coway Hyundai Card, the card that already pays the purifiers.\n정수기를 결제 중인 미니 코웨이 현대카드로 두 자동결제를 옮기기"
+    },
+
+    /* ── Finance · 카드 후보 (Idea) ───────────── */
+    {
+      id: "preset-fin-idea-anniverse",
+      rev: 1,
+      kind: "idea",
+      title: "신한카드 처음 ANNIVERSE",
+      category: "Finance",
+      status: "관심 / 예정",
+      memo: "KTX · 택시 · 고속버스 · 외식 5%"
+    },
+    {
+      id: "preset-fin-idea-wesh",
+      rev: 1,
+      kind: "idea",
+      title: "KB국민 WE:SH Travel",
+      category: "Finance",
+      status: "관심 / 예정"
+    },
+    {
+      id: "preset-fin-idea-bbig",
+      rev: 1,
+      kind: "idea",
+      title: "신한카드 B.Big",
+      category: "Finance",
+      status: "관심 / 예정"
+    },
+    {
+      id: "preset-fin-idea-nh",
+      rev: 1,
+      kind: "idea",
+      title: "NH농협 올바른지구",
+      category: "Finance",
+      status: "관심 / 예정"
+    },
+
+    /* ── Home · 집안 할 일 ───────────────────── */
     {
       id: "preset-home-supp",
-      rev: 3,
+      rev: 4,
       kind: "todo",
+      who: "both",
       title: "[Supplements] Couple's Stack: Shared · Habi · Mini\n[영양제] 부부 조합: 공통 · 하비 · 미니 구분",
       category: "Home",
       status: "관심 / 예정",
@@ -2272,7 +2425,9 @@
     },
     {
       id: "preset-home-sofa-fix",
+      rev: 4,
       kind: "todo",
+      who: "both",
       title: "Furniture & repair: zippers broken on 2 sofa cushions (take to a repair shop)\n[가구·수선] 소파 쿠션 2개 지퍼 고장 (수선집 맡기기)",
       category: "Home",
       status: "관심 / 예정",
@@ -2280,7 +2435,9 @@
     },
     {
       id: "preset-home-goodwill",
+      rev: 4,
       kind: "todo",
+      who: "both",
       title: "Declutter & donate: Goodwill Store clothing donation (free 1-box courier pickup)\n[정리·기부] 굿윌스토어 의류 기부 (1박스 무상 택배수거)",
       category: "Home",
       status: "관심 / 예정",
@@ -2289,7 +2446,9 @@
     },
     {
       id: "preset-home-books",
+      rev: 4,
       kind: "todo",
+      who: "both",
       title: "Declutter & sell: used-book buyback (Aladin · YES24)\n[정리·판매] 일반도서 중고 매입 (알라딘 · YES24)",
       category: "Home",
       status: "관심 / 예정",
@@ -2298,8 +2457,9 @@
     },
     {
       id: "preset-home-wedding-gift",
-      rev: 3,
+      rev: 4,
       kind: "todo",
+      who: "both",
       title: "[Family · Gift] Print wedding photos for parents\n[가족·선물] 부모님 웨딩사진 인화해 드리기",
       category: "Home",
       status: "관심 / 예정",
@@ -2307,15 +2467,19 @@
     },
     {
       id: "preset-home-appliance-filters",
+      rev: 4,
       kind: "todo",
+      who: "both",
       title: "[Cleaning · Home] Minix filter replacement & dryer filter cleaning\n[청소·가전] 미닉스 필터 교체 & 빨래건조기 필터 청소",
       category: "Home",
       status: "관심 / 예정",
       memo: "Replace Minix filter when due and clean the clothes dryer lint/heat-exchanger filter.\n미닉스 필터 교체 주기 확인 후 교체하고 빨래건조기 먼지·열교환기 필터 청소하기"
     },
+
+    /* ── Home · 갈망템 (Wish) ─────────────────── */
     {
       id: "preset-home-wish-sander",
-      rev: 2,
+      rev: 3,
       kind: "wish",
       title: "[Cleaning] LATITI NanoFit Micro Sander 500g\n[청소용품] 라티티 나노핏 마이크로 샌더 500g",
       category: "Home",
@@ -2328,9 +2492,11 @@
       packNote: "2026-12-01 조회",
       features: ["스텐 냄비 탄 자국", "수전 물때", "타일 찌든때", "연마 크림 500g"],
       buyUrl: "https://latiti.co.kr/35",
-      buyLabel: "최저가 바로가기",
+      buyLabel: "Best Price · 최저가 바로가기",
       memo: "₩3,500 shipping extra\n배송비 3,500원 별도"
     },
+
+    /* ── Home · 아이디어 (Idea) · 재고 (Stock) ── */
     {
       id: "preset-home-tapo-strip",
       rev: 3,
@@ -2502,6 +2668,10 @@
       ["price", "priceNote", "pack", "packNote", "buyLabel"].forEach(function (key) {
         if (preset[key] && !item[key]) { item[key] = String(preset[key]); changed = true; }
       });
+
+      /* 담당·예정일은 이번 리비전에 생긴 값이라 비어 있을 때만 채웁니다. */
+      if (preset.who && !item.who) { item.who = preset.who; changed = true; }
+      if (preset.due && !item.due) { item.due = String(preset.due); changed = true; }
       if (preset.buyUrl && !item.buyUrl) { item.buyUrl = safeUrl(preset.buyUrl); changed = true; }
       if (Array.isArray(preset.features) && preset.features.length &&
           !(item.features && item.features.length)) {
@@ -2535,7 +2705,8 @@
     var presetsChanged = mergePresets();
     var purged = purgeDeprecated();
     var samplesPurged = purgeSamples();
-    if (!raw || presetsChanged || purged || samplesPurged) save();
+    var finMigrated = migrateFinTodoDone();
+    if (!raw || presetsChanged || purged || samplesPurged || finMigrated) save();
   }
 
   function purgeDeprecated() {
@@ -2650,7 +2821,7 @@
 
   /* ── 세로 아코디언 렌더 ─────────────────── */
   var openItems = {};                                             /* 펼쳐 둔 항목 기억 */
-  var GROUP_OPEN = { wish: false, idea: false, stock: false };     /* 레벨 2 기본은 접힘 */
+  var GROUP_OPEN = { todo: true, wish: false, idea: false, stock: false };  /* To-Do는 펼침, 나머지는 접힘 */
 
   function kindBadgeHtml(kind) {
     var m = KIND_META[kind];
@@ -2691,10 +2862,21 @@
 
     var memo = item.memo ? '<div class="wish-memo">' + bi(item.memo, "m-en", "m-ko") + "</div>" : "";
 
+    /* 최저가 바로가기 — 3D 카트 아이콘 + 영문 라벨 + 작은 국문 */
+    var buyLabel = item.buyLabel || "Best Price · 최저가 바로가기";
+    var buyLabelHtml;
+    if (buyLabel.indexOf("·") >= 0) {
+      var bits = buyLabel.split("·");
+      buyLabelHtml = '<span class="cta-en">' + esc(bits[0].trim()) + '</span>' +
+        '<span class="cta-ko">· ' + esc(bits.slice(1).join("·").trim()) + "</span>";
+    } else {
+      buyLabelHtml = '<span class="cta-en">' + esc(buyLabel) + "</span>";
+    }
+
     var cta = item.buyUrl
       ? '<a class="wish-cta" href="' + esc(item.buyUrl) + '" target="_blank" rel="noopener noreferrer">' +
         '<img src="assets/icons/cart.png" alt="" aria-hidden="true" />' +
-        '<span>' + esc(item.buyLabel || "최저가 바로가기") + "</span></a>"
+        buyLabelHtml + "</a>"
       : "";
 
     return '<div class="wish-box">' + photo +
@@ -2702,7 +2884,26 @@
       cta + "</div>";
   }
 
-  function itemRowHtml(item, withTag) {
+  /* 할 일 담당 배지 — 미니 / 하비 / 미니·하비 (미니언·하비스 3D 캐릭터) */
+  function whoBadgeHtml(who) {
+    var m = WHO_META[who];
+    if (!m) return "";
+    if (who === "both") {
+      return '<span class="who who--both">' +
+        '<svg class="pick" aria-hidden="true"><use href="#pick-mini"></use></svg>' +
+        '<svg class="pick" aria-hidden="true"><use href="#pick-habi"></use></svg>미니·하비</span>';
+    }
+    return '<span class="who ' + m.cls + '">' + esc(m.label) + "</span>";
+  }
+
+  function categoryTagHtml(category) {
+    if (!category) return "";
+    return '<span class="item-tag">' + esc(category) +
+      (CATEGORY_KO[category] ? " · " + esc(CATEGORY_KO[category]) : "") + "</span>";
+  }
+
+  function itemRowHtml(item, withTag, opts) {
+    opts = opts || {};
     var parts = textLines(item.title);
     var en = parts.length ? parts[0] : "";
     var ko = parts.length > 1 ? parts.slice(1).join(" ") : "";
@@ -2720,18 +2921,32 @@
     var wishDetail = item.kind === "wish" && wishHasDetail(item);
     var body = wishDetail ? wishBoxHtml(item) : thumb + memo;
 
+    /* 통합 To-Do 행: 체크박스(상태와 연결) — 누를 때 상세가 접히지 않게 막습니다. */
+    var check = opts.check
+      ? '<input class="fin-check tb-check" type="checkbox" data-id="' + esc(item.id) + '"' +
+        (item.status === "완료" ? " checked" : "") +
+        ' aria-label="Done · 완료: ' + esc(en || ko) + '" onclick="event.stopPropagation()" />'
+      : "";
+
+    /* 제목 아래 줄: 카테고리 · 담당 · 예정일 */
+    var bits = "";
+    if (opts.check) bits += categoryTagHtml(item.category);
+    bits += whoBadgeHtml(item.who);
+    if (item.due) bits += '<span class="item-when">' + esc(item.due) + "</span>";
+    var meta = bits ? '<span class="item-meta">' + bits + "</span>" : "";
+
+    var rightTag = !opts.check && withTag ? categoryTagHtml(item.category) : "";
+
     return '<li><details class="item' + (item.status === "완료" ? " is-done" : "") + '"' +
       (openItems[item.id] ? " open" : "") + ' data-id="' + esc(item.id) + '">' +
-      '<summary class="item-row">' +
-        '<span class="item-dot ' + sm.cls + '" aria-hidden="true"></span>' +
+      '<summary class="item-row">' + check +
+        (opts.check ? "" : '<span class="item-dot ' + sm.cls + '" aria-hidden="true"></span>') +
         '<span class="item-main">' +
           (en ? '<span class="item-en" lang="en">' + esc(en) + "</span>" : "") +
           (ko ? '<span class="item-ko" lang="ko">' + esc(ko) + "</span>" : "") +
+          meta +
         "</span>" +
-        (withTag && item.category
-          ? '<span class="item-tag">' + esc(item.category) +
-            (CATEGORY_KO[item.category] ? " · " + esc(CATEGORY_KO[item.category]) : "") + "</span>"
-          : "") +
+        rightTag +
         '<span class="item-chev" aria-hidden="true">▼</span>' +
       "</summary>" +
       '<div class="item-body' + (wishDetail ? " item-body--wish" : "") + '">' + body +
@@ -2748,46 +2963,62 @@
       "</div></details></li>";
   }
 
-  /* 레벨 1: 늘 보이는 Home To-Do 목록 */
-  function homeTodoSection(rows) {
-    if (!rows.length) return "";
-    return '<section class="acc acc--todo">' +
-      '<div class="acc-head">' + kindBadgeHtml("todo") +
-        '<span class="acc-title">할 일 · To-Do</span>' +
-        '<span class="acc-count">' + rows.length + "</span>" +
-      "</div>" +
-      '<ul class="acc-list">' + rows.map(function (r) { return itemRowHtml(r, false); }).join("") + "</ul>" +
-    "</section>";
+
+  /* ── 레벨 1: 통합 To-Do ─────────────────────
+     모든 카테고리의 kind === "todo" 항목을 한 목록에 모읍니다.
+     체크는 항목 상태(완료/관심·예정)를 바꾸므로 어느 화면에서 봐도 함께 반영됩니다. */
+  function todoBoardHtml(list) {
+    var done = list.filter(function (r) { return r.status === "완료"; }).length;
+    var head = '<summary class="acc-head">' +
+        '<img class="ico3d" src="assets/icons/todo.png" alt="" aria-hidden="true" />' +
+        '<span class="acc-title">To-Do<span class="acc-title-ko">할 일</span></span>' +
+        '<span class="acc-count">' + done + " / " + list.length + "</span>" +
+        '<span class="acc-chev" aria-hidden="true">▼</span>' +
+      "</summary>";
+    var body = list.length
+      ? '<ul class="acc-list">' + list.map(function (r) { return itemRowHtml(r, false, { check: true }); }).join("") + "</ul>"
+      : '<p class="acc-empty">No To-Dos here · 여기에 담긴 할 일이 없어요</p>';
+    return '<details class="acc acc--todo acc--todo-board" data-group="todo"' + (GROUP_OPEN.todo ? " open" : "") + ">" +
+      head + body + "</details>";
   }
 
-  /* 레벨 2: 공통 Wish List + Home 의 Idea · Stock 접힌 섹션 */
+  /* 통합 To-Do 상자: 필터에 맞는 할 일만 보여 주고, 하나도 없으면 상자를 숨깁니다. */
+  function renderTodoBoard(rows) {
+    var boardEl = document.getElementById("todoBoard");
+    if (!boardEl) return;
+    var everything = items.filter(function (r) { return r.kind === "todo"; });
+    if (!everything.length) {
+      boardEl.innerHTML = "";
+      boardEl.hidden = true;
+      return;
+    }
+    var list = rows.filter(function (r) { return r.kind === "todo"; });
+    list.sort(function (a, b) {
+      var ad = a.status === "완료" ? 1 : 0;
+      var bd = b.status === "완료" ? 1 : 0;
+      if (ad !== bd) return ad - bd;
+      var ac = CATEGORIES.indexOf(a.category);
+      var bc = CATEGORIES.indexOf(b.category);
+      if (ac !== bc) return ac - bc;
+      return a.createdAt - b.createdAt;
+    });
+    boardEl.innerHTML = todoBoardHtml(list);
+    boardEl.hidden = false;
+  }
+
+  /* ── 레벨 2: 종류별 접힌 섹션 (Wish · 갈망템 / Idea · 아이디어 / Stock · 재고) ── */
   function kindSection(kind, list, opts) {
     opts = opts || {};
     var m = KIND_META[kind];
     return '<details class="acc acc--' + kind + '" data-group="' + kind + '"' + (GROUP_OPEN[kind] ? " open" : "") + ">" +
-      '<summary class="acc-head">' + kindBadgeHtml(kind) +
-        '<span class="acc-title">' + esc(opts.title || m.ko) + "</span>" +
+      '<summary class="acc-head">' +
+        '<img class="ico3d" src="' + esc(m.icon) + '" alt="" aria-hidden="true" />' +
+        '<span class="acc-title">' + esc(m.en) + '<span class="acc-title-ko">' + esc(m.ko) + "</span></span>" +
         '<span class="acc-count">' + list.length + "</span>" +
         '<span class="acc-chev" aria-hidden="true">▼</span>' +
       "</summary>" +
       '<ul class="acc-list">' + list.map(function (r) { return itemRowHtml(r, opts.tag); }).join("") + "</ul>" +
     "</details>";
-  }
-
-  /* Wish는 Home을 포함한 모든 카테고리의 위시를 한 목록에 모읍니다. */
-  function wishSection(rows) {
-    var list = rows.filter(function (r) { return r.kind === "wish"; });
-    if (!list.length) return "";
-    return kindSection("wish", list, { title: "Wish List · 위시 리스트", tag: true });
-  }
-
-  function ideaStockSections(rows) {
-    var html = "";
-    ["idea", "stock"].forEach(function (kind) {
-      var list = rows.filter(function (r) { return r.kind === kind; });
-      if (list.length) html += kindSection(kind, list);
-    });
-    return html;
   }
 
   function render() {
@@ -2803,34 +3034,34 @@
     var teaserEl = document.getElementById("cfTeaser");
     if (teaserEl) teaserEl.hidden = true;
 
-    var homeRows = showHome ? rows.filter(function (r) { return r.category === "Home"; }) : [];
-    var recordRows = rows.filter(function (r) { return r.category !== "Home"; });
+    /* 레벨 1: 통합 To-Do — 모든 카테고리의 kind === "todo" */
+    renderTodoBoard(rows);
 
-    var todoRows = homeRows.filter(function (r) {
-      return r.kind !== "wish" && r.kind !== "idea" && r.kind !== "stock";
-    });
-    var wishRows = rows.filter(function (r) { return r.kind === "wish"; });
+    /* 종류가 없는 기록만 카드로 보여 줍니다. */
+    var recordRows = rows.filter(function (r) { return !r.kind; });
 
-    var html = homeTodoSection(todoRows);
+    var html = "";
     if (recordRows.length) {
       html += '<div class="grid">' + recordRows.map(cardHtml).join("") + "</div>";
     }
 
+    /* 레벨 2: Wish · Idea · Stock — 전체 화면에서는 모든 카테고리,
+       카테고리를 고르면 그 카테고리 항목만 보여 줍니다. */
+    var withTag = filterCategory === ALL;
+    ["wish", "idea", "stock"].forEach(function (kind) {
+      var list = rows.filter(function (r) { return r.kind === kind; });
+      if (list.length) html += kindSection(kind, list, { tag: withTag });
+    });
+
     listEl.innerHTML = html ||
-      ('<div class="empty"><strong>Nothing here yet</strong><span class="empty-ko">아직 여기에 담긴 게 없어요</span>' +
-        (isFinance && items.length
-          ? "Finance to-dos are in the checklist above. Use ‘＋ Add’ for anything else.<br>금융 할 일은 위 체크리스트에 있어요. 더 담을 것이 있으면 ‘＋ 추가’를 누르세요."
+      ('<div class="empty"><strong>' + (rows.length ? "Everything here is above" : (items.length ? "Nothing here yet" : "Nothing here yet")) + "</strong>" +
+        '<span class="empty-ko">' + (rows.length ? "이 화면의 항목은 위 To-Do 목록에 모여 있어요" : "아직 여기에 담긴 게 없어요") + "</span>" +
+        (rows.length
+          ? "These items are in the To-Do list above. Use ‘＋ Add’ for anything else.<br>위 To-Do 목록에 있는 항목이에요. 더 담을 것이 있으면 ‘＋ 추가’를 누르세요."
           : items.length
             ? "No items match these filters. Try another filter or search word.<br>조건에 맞는 항목이 없습니다. 필터나 검색어를 바꿔 보세요."
             : "Use ‘＋ Add’ at the top right to save your first scrap.<br>오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
         "</div>");
-
-    var moreHtml = wishSection(wishRows) + ideaStockSections(homeRows);
-    var moreEl = document.getElementById("listMore");
-    if (moreEl) {
-      moreEl.innerHTML = moreHtml;
-      moreEl.hidden = !moreHtml;
-    }
 
     var routineEl = document.getElementById("routineBlock");
     if (routineEl) routineEl.hidden = !showHome;
@@ -2882,6 +3113,8 @@
     document.getElementById("fCategory").value = item ? item.category : CATEGORIES[0];
     document.getElementById("fStatus").value = item ? item.status : STATUSES[0];
     document.getElementById("fKind").value = item && item.kind ? item.kind : "";
+    document.getElementById("fWho").value = item && item.who ? item.who : "";
+    document.getElementById("fDue").value = item ? item.due : "";
     document.getElementById("fUrl").value = item ? item.url : "";
     document.getElementById("fThumb").value = item ? item.thumb : "";
     document.getElementById("fMemo").value = item ? item.memo : "";
@@ -2911,6 +3144,8 @@
       category: document.getElementById("fCategory").value,
       status: document.getElementById("fStatus").value,
       kind: document.getElementById("fKind").value,
+      who: document.getElementById("fWho").value,
+      due: document.getElementById("fDue").value.replace(/\s+/g, " ").trim(),
       url: document.getElementById("fUrl").value,
       thumb: document.getElementById("fThumb").value,
       memo: document.getElementById("fMemo").value.replace(/\r\n/g, "\n").trim().slice(0, 600)
@@ -2923,6 +3158,8 @@
         item.category = payload.category;
         item.status = payload.status;
         item.kind = KINDS.indexOf(payload.kind) >= 0 ? payload.kind : "";
+        item.who = WHO_META[payload.who] ? payload.who : "";
+        item.due = String(payload.due || "").slice(0, 16);
         item.url = safeUrl(payload.url);
         item.thumb = safeUrl(payload.thumb);
         item.memo = payload.memo;
@@ -2975,8 +3212,24 @@
 
   listEl.addEventListener("click", onItemAction);
 
-  var listMoreEl = document.getElementById("listMore");
-  if (listMoreEl) listMoreEl.addEventListener("click", onItemAction);
+  /* ── 통합 To-Do 체크박스 ──────────────────
+     체크가 곧 항목 상태(완료/관심·예정)라서 저장된 목록 하나만 바꾸면
+     브리핑 아래 To-Do와 카테고리 화면이 함께 갱신됩니다. */
+  var todoBoardEl = document.getElementById("todoBoard");
+  if (todoBoardEl) {
+    todoBoardEl.addEventListener("click", onItemAction);
+    todoBoardEl.addEventListener("change", function (event) {
+      var box = event.target.closest(".tb-check");
+      if (!box) return;
+      var item = findItem(box.getAttribute("data-id"));
+      if (!item) return;
+      item.status = box.checked ? "완료" : "관심 / 예정";
+      item.updatedAt = Date.now();
+      save();
+      render();
+      toast(box.checked ? "Done · 완료로 표시했어요" : "To do · 다시 할 일로 표시했어요");
+    });
+  }
 
   /* 펼친 섹션·항목 상태를 기억해 다시 그려도 접히지 않게 합니다. */
   function onDetailsToggle(event) {
@@ -3016,55 +3269,42 @@
     });
   }
 
-  /* ── finance to-do checklist ───────────── */
-  var FIN_TODO_KEY = "mini-archive.fintodo.v1";
-  var finTodoEl = document.getElementById("finTodo");
+  /* ── 옛 Finance To-Do 체크 기록 옮기기 ───
+     예전에는 금융 할 일이 따로 저장되었습니다. 그 체크를 새 항목 상태로 한 번만 옮깁니다. */
+  var LEGACY_FIN_TODO_KEY = "mini-archive.fintodo.v1";
+  var LEGACY_FIN_TODO_MAP = {
+    "ft-kb-toss": "preset-fin-card-kb-toss",
+    "ft-lotte": "preset-fin-card-lotte",
+    "ft-kb": "preset-fin-card-kb",
+    "ft-new-card": "preset-fin-card-new",
+    "ft-pay-route": "preset-fin-pay-route"
+  };
 
-  function readFinDone() {
+  function migrateFinTodoDone() {
     var raw = null;
-    try { raw = localStorage.getItem(FIN_TODO_KEY); } catch (err) { raw = null; }
-    if (!raw) return [];
+    try { raw = localStorage.getItem(LEGACY_FIN_TODO_KEY); } catch (err) { raw = null; }
+    if (raw == null) return false;
+
+    var ids = [];
     try {
       var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed.filter(function (v) { return typeof v === "string"; }) : [];
+      ids = Array.isArray(parsed) ? parsed.filter(function (v) { return typeof v === "string"; }) : [];
     } catch (err) {
-      return [];
+      ids = [];
     }
-  }
 
-  function writeFinDone(list) {
-    try { localStorage.setItem(FIN_TODO_KEY, JSON.stringify(list)); } catch (err) { /* 저장 실패 시 다음 시도 */ }
-  }
-
-  function applyFinDone() {
-    if (!finTodoEl) return;
-    var done = readFinDone();
-    var boxes = finTodoEl.querySelectorAll(".fin-check");
-    var count = 0;
-    Array.prototype.forEach.call(boxes, function (box) {
-      var isDone = done.indexOf(box.getAttribute("data-id")) >= 0;
-      box.checked = isDone;
-      var row = box.closest(".fin-item");
-      if (row) row.classList.toggle("is-done", isDone);
-      if (isDone) count++;
+    var changed = false;
+    ids.forEach(function (oldId) {
+      var item = findItem(LEGACY_FIN_TODO_MAP[oldId]);
+      if (item && item.status !== "완료") {
+        item.status = "완료";
+        item.updatedAt = Date.now();
+        changed = true;
+      }
     });
-    var counter = document.getElementById("finTodoCount");
-    if (counter) counter.textContent = count + " / " + boxes.length;
-  }
 
-  if (finTodoEl) {
-    finTodoEl.addEventListener("change", function (event) {
-      var box = event.target.closest(".fin-check");
-      if (!box) return;
-      var id = box.getAttribute("data-id");
-      var done = readFinDone();
-      var at = done.indexOf(id);
-      if (box.checked && at < 0) done.push(id);
-      if (!box.checked && at >= 0) done.splice(at, 1);
-      writeFinDone(done);
-      applyFinDone();
-      toast(box.checked ? "Done · 완료로 표시했어요" : "To do · 다시 할 일로 표시했어요");
-    });
+    try { localStorage.removeItem(LEGACY_FIN_TODO_KEY); } catch (err) { /* 다음 방문에 다시 시도 */ }
+    return changed;
   }
 
   searchEl.addEventListener("input", function () {
@@ -3151,7 +3391,6 @@
 
   fillSelects();
   load();
-  applyFinDone();
   render();
 })();
 </script>

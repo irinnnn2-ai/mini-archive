@@ -15,11 +15,13 @@
 </head>
 <body>
 <div class="row">
-  <div class="col"><div class="cap">390 · header + weather</div><iframe id="f1" src="index.html?v=12" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · monthly balance</div><iframe id="f2" src="index.html?v=12" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · wish detail</div><iframe id="f3" src="index.html?v=12" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · finance idea</div><iframe id="f4" src="index.html?v=12" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · display rules</div><iframe id="f5" src="index.html?v=12" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · briefing + unified to-do</div><iframe id="f1" src="index.html?v=13" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · to-do checked + wish closed</div><iframe id="f2" src="index.html?v=13" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · wish · 갈망템 open</div><iframe id="f3" src="index.html?v=13" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · wish detail (best price button)</div><iframe id="f4" src="index.html?v=13" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · idea open (all categories)</div><iframe id="f5" src="index.html?v=13" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · finance tab (its own to-do + idea)</div><iframe id="f6" src="index.html?v=13" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · home tab (its own to-do + wish)</div><iframe id="f7" src="index.html?v=13" width="390" height="900"></iframe></div>
 </div>
 <script>
   function scrollToSel(f, sel, offset) {
@@ -31,41 +33,64 @@
     } catch (e) {}
   }
 
-  document.getElementById('f1').addEventListener('load', function () {
-    try { this.contentWindow.scrollTo(0, 0); } catch (e) {}
+  function on(id, fn) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () {
+      try { fn(f.contentDocument, f.contentWindow, f); } catch (e) {}
+    });
+  }
+
+  on('f1', function (d, w) {
+    var board = d.getElementById('todoBoard');
+    if (board) w.scrollTo(0, board.getBoundingClientRect().top + w.scrollY - 300);
   });
 
-  document.getElementById('f2').addEventListener('load', function () {
-    scrollToSel(this, '.cf-result', 330);
+  on('f2', function (d, w) {
+    var box = d.querySelector('#todoBoard .tb-check');
+    if (box) box.click();
+    scrollToSel(null, null, 0);
+    var board = d.getElementById('todoBoard');
+    if (board) w.scrollTo(0, board.getBoundingClientRect().top + w.scrollY - 300);
   });
 
-  document.getElementById('f3').addEventListener('load', function () {
-    try {
-      var d = this.contentDocument;
-      var group = d.querySelector('.acc--wish');
-      if (group) group.open = true;
-      var item = d.querySelector('.item[data-id="preset-home-wish-sander"]');
-      if (item) item.open = true;
-    } catch (e) {}
-    scrollToSel(this, '.item[data-id="preset-home-wish-sander"]', 340);
+  on('f3', function (d, w) {
+    var group = d.querySelector('.acc--wish');
+    if (group) group.open = true;
+    scrollToSel(null, null, 0);
+    var el = d.querySelector('.acc--wish');
+    if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 320);
   });
 
-  document.getElementById('f5').addEventListener('load', function () {
-    try {
-      var d = this.contentDocument;
-      var rules = d.getElementById('cfRules');
-      if (rules) rules.open = true;
-    } catch (e) {}
-    scrollToSel(this, '#cfRules', 320);
+  on('f4', function (d, w) {
+    var group = d.querySelector('.acc--wish');
+    if (group) group.open = true;
+    var item = d.querySelector('.item[data-id="preset-home-wish-sander"]');
+    if (item) item.open = true;
+    var el = d.querySelector('.item[data-id="preset-home-wish-sander"]');
+    if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 330);
   });
 
-  document.getElementById('f4').addEventListener('load', function () {
-    try {
-      var d = this.contentDocument;
-      var idea = d.getElementById('finIdea');
-      if (idea) idea.open = true;
-    } catch (e) {}
-    scrollToSel(this, '#finTodo', 330);
+  on('f5', function (d, w) {
+    var group = d.querySelector('.acc--idea');
+    if (group) group.open = true;
+    var el = d.querySelector('.acc--idea');
+    if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 300);
+  });
+
+  on('f6', function (d, w) {
+    var chip = d.querySelector('#categoryChips [data-value="Finance"]');
+    if (chip) chip.click();
+    var board = d.getElementById('todoBoard');
+    if (board) w.scrollTo(0, board.getBoundingClientRect().top + w.scrollY - 300);
+  });
+
+  on('f7', function (d, w) {
+    var chip = d.querySelector('#categoryChips [data-value="Home"]');
+    if (chip) chip.click();
+    var group = d.querySelector('.acc--wish');
+    if (group) group.open = true;
+    var el = d.querySelector('.acc--wish');
+    if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 300);
   });
 </script>
 </body>
