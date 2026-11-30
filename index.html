@@ -161,6 +161,102 @@
   .briefing-body a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
   .briefing-body hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 
+  /* ── weather & outfit widgets ───────────── */
+  .wx-wrap { display: grid; gap: 8px; margin: 2px 0 1px; }
+
+  .wx-card {
+    padding: 11px 12px 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+    border: 1px solid var(--sand-deep);
+    border-radius: 14px;
+  }
+
+  .wx-cap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 7px !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .wx-cap .ko { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: #a0895d; }
+  .wx-cap .wx-place { margin-left: auto; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; text-transform: none; color: #8a93a0; }
+
+  .wx-halves { display: grid; grid-template-columns: 1fr 1fr; }
+  .wx-half { padding: 0 8px; text-align: center; }
+  .wx-half + .wx-half { border-left: 1px solid var(--line); }
+
+  .wx-when {
+    margin: 0 !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #8a93a0;
+  }
+  .wx-when .ko { margin-left: 3px; font-size: 10px; font-weight: 600; letter-spacing: .01em; text-transform: none; color: #a8b0bc; }
+
+  .wx-ico {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin: 5px auto 2px;
+    filter: drop-shadow(0 3px 5px rgba(15, 23, 42, .14));
+  }
+
+  .wx-temp { margin: 0 !important; font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+  .wx-temp .deg { margin-left: 1px; font-size: 12.5px; font-weight: 700; color: #5b6470; }
+
+  .wx-cond { margin: 1px 0 0 !important; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #3f4653; }
+
+  .wx-pop {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin: 6px 0 0 !important;
+    padding: 2px 8px 2px 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #3b82b6;
+    background: #eef6fc;
+    border-radius: 999px;
+  }
+  .wx-pop img { display: block; width: 13px; height: 13px; }
+
+  .fit-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, #fffaf3 0%, #fdf5ea 100%);
+    border: 1px solid #eee0c9;
+    border-radius: 14px;
+  }
+
+  .fit-ico { flex: 0 0 auto; width: 42px; height: 42px; filter: drop-shadow(0 3px 5px rgba(120, 90, 40, .16)); }
+  .fit-body { min-width: 0; }
+
+  .fit-cap { margin: 0 0 4px !important; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #a0803f; }
+  .fit-cap .ko { margin-left: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: #b09564; }
+
+  .fit-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 !important; padding: 0 !important; list-style: none; }
+  .fit-chips li {
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #6f5a35;
+    background: #ffffff;
+    border: 1px solid #ecd9b8;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .fit-ko { margin: 5px 0 0 !important; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: #8d7d61; }
+
   /* ── toolbar ────────────────────────────── */
   .toolbar {
     position: sticky;
@@ -1308,11 +1404,35 @@
       <!-- MORNING_BRIEFING_START -->
       <div class="briefing-body" id="morningBriefing">
         <p class="briefing-hint">2026-11-30 (Mon)</p>
-        <p><strong>Weather &amp; Outfit</strong><br>
-        Cheonan: 8°C now (feels 4°C) · High 16°C / Low 2°C · Mostly clear today (0% rain) · Air Quality: PM10 21 µg/m³ (Good) / PM2.5 10 µg/m³ (Good).<br>
-        Much milder afternoon than yesterday, though with a 14°C temperature swing — layering is ideal.</p>
-        <p><strong>Today's Focus</strong><br>
-        10:00 housing loan check &amp; Cheongju rental scan · 10:30 clinic scan · 20:00 Aladin book packing · 21:00 Shinbak pad wash · Quiet inbox &amp; GitHub overnight.</p>
+        <div class="wx-wrap" role="group" aria-label="Weather by morning and afternoon · 오전·오후 날씨">
+          <div class="wx-card">
+            <p class="wx-cap">Weather<span class="ko">날씨</span><span class="wx-place">Cheonan · 천안</span></p>
+            <div class="wx-halves">
+              <div class="wx-half">
+                <p class="wx-when">AM<span class="ko">오전</span></p>
+                <img class="wx-ico" src="assets/icons/wx-sun.png" alt="" aria-hidden="true" />
+                <p class="wx-temp">2–8<span class="deg">°C</span></p>
+                <p class="wx-cond">Chilly · Sunny</p>
+                <p class="wx-pop"><img src="assets/icons/wx-droplet.png" alt="" aria-hidden="true" />0–10%</p>
+              </div>
+              <div class="wx-half">
+                <p class="wx-when">PM<span class="ko">오후</span></p>
+                <img class="wx-ico" src="assets/icons/wx-partly.png" alt="" aria-hidden="true" />
+                <p class="wx-temp">14–16<span class="deg">°C</span></p>
+                <p class="wx-cond">Mild · Mostly clear</p>
+                <p class="wx-pop"><img src="assets/icons/wx-droplet.png" alt="" aria-hidden="true" />0–10%</p>
+              </div>
+            </div>
+          </div>
+          <div class="fit-card" role="group" aria-label="Outfit suggestion · 옷차림">
+            <img class="fit-ico" src="assets/icons/wx-coat.png" alt="" aria-hidden="true" />
+            <div class="fit-body">
+              <p class="fit-cap">Outfit<span class="ko">옷차림</span></p>
+              <ul class="fit-chips"><li>Trench or wool coat</li><li>Warm knit</li><li>Scarf</li></ul>
+              <p class="fit-ko">오전 쌀쌀 · 오후 포근 — 레이어링 추천</p>
+            </div>
+          </div>
+        </div>
         <hr>
         <p><strong>Today's English Challenge</strong> <span class="briefing-hint">(Cycle 2 · Week 1 · Day 1)</span></p>
         <ol>
