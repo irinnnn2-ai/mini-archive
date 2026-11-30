@@ -379,6 +379,17 @@
   .item-dot.s-doing { background: #6fa8d0; }
   .item-dot.s-done { background: #c3ccd6; }
   .item-chev { flex: 0 0 auto; color: #b0b8c4; font-size: 10px; transition: transform .18s ease; }
+  .item-tag {
+    flex: 0 0 auto;
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    color: #b25477;
+    background: #fdf0f4;
+    border: 1px solid #f3d8e2;
+    border-radius: 999px;
+  }
   .item[open] > .item-row .item-chev { transform: rotate(180deg); }
   .item[open] > .item-row { background: #fafbfc; }
   .item.is-done .item-en { color: #8a93a0; text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -1814,7 +1825,7 @@
 
   var ALL = "*";
 
-  var CATEGORIES = ["Finance", "Home", "CPLA Exam", "Real Estate", "Clinic Plan", "Assets", "Other"];
+  var CATEGORIES = ["Finance", "Home", "CPLA Exam", "Real Estate", "Clinic Plan", "Assets", "Beauty", "Tech", "Other"];
   var CATEGORY_KO = {
     Finance: "금융",
     Home: "집",
@@ -1822,6 +1833,8 @@
     "Real Estate": "부동산",
     "Clinic Plan": "개원 플랜",
     Assets: "자산관리",
+    Beauty: "뷰티",
+    Tech: "테크",
     Other: "기타"
   };
   var CATEGORY_MIGRATION = {
@@ -1831,6 +1844,8 @@
     "부동산": "Real Estate",
     "개원 플랜": "Clinic Plan",
     "자산관리": "Assets",
+    "뷰티": "Beauty",
+    "테크": "Tech",
     "기타": "Other"
   };
 
@@ -1859,6 +1874,8 @@
     "Real Estate": "assets/icons/office.png",
     "Clinic Plan": "assets/icons/hospital.png",
     Assets: "assets/icons/chart-up.png",
+    Beauty: "assets/icons/sparkles.png",
+    Tech: "assets/icons/laptop.png",
     Other: "assets/icons/package.png"
   };
 
@@ -2368,7 +2385,7 @@
       '" alt="" aria-hidden="true" />' + esc(m.en) + "</span>";
   }
 
-  function itemRowHtml(item) {
+  function itemRowHtml(item, withTag) {
     var parts = textLines(item.title);
     var en = parts.length ? parts[0] : "";
     var ko = parts.length > 1 ? parts.slice(1).join(" ") : "";
@@ -2391,6 +2408,10 @@
           (en ? '<span class="item-en" lang="en">' + esc(en) + "</span>" : "") +
           (ko ? '<span class="item-ko" lang="ko">' + esc(ko) + "</span>" : "") +
         "</span>" +
+        (withTag && item.category
+          ? '<span class="item-tag">' + esc(item.category) +
+            (CATEGORY_KO[item.category] ? " · " + esc(CATEGORY_KO[item.category]) : "") + "</span>"
+          : "") +
         '<span class="item-chev" aria-hidden="true">▼</span>' +
       "</summary>" +
       '<div class="item-body">' + thumb + memo +
@@ -2412,28 +2433,39 @@
     if (!rows.length) return "";
     return '<section class="acc acc--todo">' +
       '<div class="acc-head">' + kindBadgeHtml("todo") +
-        '<span class="acc-title">할 일 <span class="acc-sub">To-Do</span></span>' +
+        '<span class="acc-title">할 일 · To-Do</span>' +
         '<span class="acc-count">' + rows.length + "</span>" +
       "</div>" +
       '<ul class="acc-list">' + rows.map(itemRowHtml).join("") + "</ul>" +
     "</section>";
   }
 
-  /* 레벨 2: Wish · Idea · Stock 접힌 섹션 */
-  function moreSections(rows) {
+  /* 레벨 2: 공통 Wish List + Home 의 Idea · Stock 접힌 섹션 */
+  function kindSection(kind, list, opts) {
+    opts = opts || {};
+    var m = KIND_META[kind];
+    return '<details class="acc acc--' + kind + '" data-group="' + kind + '"' + (GROUP_OPEN[kind] ? " open" : "") + ">" +
+      '<summary class="acc-head">' + kindBadgeHtml(kind) +
+        '<span class="acc-title">' + esc(opts.title || m.ko) + "</span>" +
+        '<span class="acc-count">' + list.length + "</span>" +
+        '<span class="acc-chev" aria-hidden="true">▼</span>' +
+      "</summary>" +
+      '<ul class="acc-list">' + list.map(function (r) { return itemRowHtml(r, opts.tag); }).join("") + "</ul>" +
+    "</details>";
+  }
+
+  /* Wish는 Home을 포함한 모든 카테고리의 위시를 한 목록에 모읍니다. */
+  function wishSection(rows) {
+    var list = rows.filter(function (r) { return r.kind === "wish"; });
+    if (!list.length) return "";
+    return kindSection("wish", list, { title: "Wish List · 위시 리스트", tag: true });
+  }
+
+  function ideaStockSections(rows) {
     var html = "";
-    ["wish", "idea", "stock"].forEach(function (kind) {
+    ["idea", "stock"].forEach(function (kind) {
       var list = rows.filter(function (r) { return r.kind === kind; });
-      if (!list.length) return;
-      var m = KIND_META[kind];
-      html += '<details class="acc acc--' + kind + '" data-group="' + kind + '"' + (GROUP_OPEN[kind] ? " open" : "") + ">" +
-        '<summary class="acc-head">' + kindBadgeHtml(kind) +
-          '<span class="acc-title">' + esc(m.ko) + "</span>" +
-          '<span class="acc-count">' + list.length + "</span>" +
-          '<span class="acc-chev" aria-hidden="true">▼</span>' +
-        "</summary>" +
-        '<ul class="acc-list">' + list.map(itemRowHtml).join("") + "</ul>" +
-      "</details>";
+      if (list.length) html += kindSection(kind, list);
     });
     return html;
   }
@@ -2454,12 +2486,10 @@
     var homeRows = showHome ? rows.filter(function (r) { return r.category === "Home"; }) : [];
     var recordRows = rows.filter(function (r) { return r.category !== "Home"; });
 
-    var todoRows = [];
-    var moreRows = [];
-    homeRows.forEach(function (r) {
-      if (r.kind === "wish" || r.kind === "idea" || r.kind === "stock") moreRows.push(r);
-      else todoRows.push(r);
+    var todoRows = homeRows.filter(function (r) {
+      return r.kind !== "wish" && r.kind !== "idea" && r.kind !== "stock";
     });
+    var wishRows = rows.filter(function (r) { return r.kind === "wish"; });
 
     var html = homeTodoSection(todoRows);
     if (recordRows.length) {
@@ -2475,10 +2505,11 @@
             : "Use ‘＋ Add’ at the top right to save your first scrap.<br>오른쪽 위 ‘＋ 추가’로 첫 스크랩을 담아 보세요.") +
         "</div>");
 
+    var moreHtml = wishSection(wishRows) + ideaStockSections(homeRows);
     var moreEl = document.getElementById("listMore");
     if (moreEl) {
-      moreEl.innerHTML = moreRows.length ? moreSections(moreRows) : "";
-      moreEl.hidden = !moreRows.length;
+      moreEl.innerHTML = moreHtml;
+      moreEl.hidden = !moreHtml;
     }
 
     var routineEl = document.getElementById("routineBlock");
