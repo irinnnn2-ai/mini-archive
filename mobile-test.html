@@ -15,10 +15,10 @@
 </head>
 <body>
 <div class="row">
-  <div class="col"><div class="cap">390 · header + weather</div><iframe id="f1" src="index.html?v=10" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · monthly balance</div><iframe id="f2" src="index.html?v=10" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · wish detail</div><iframe id="f3" src="index.html?v=10" width="390" height="900"></iframe></div>
-  <div class="col"><div class="cap">390 · finance idea</div><iframe id="f4" src="index.html?v=10" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · header + weather</div><iframe id="f1" src="index.html?v=11" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · monthly balance</div><iframe id="f2" src="index.html?v=11" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · wish detail</div><iframe id="f3" src="index.html?v=11" width="390" height="900"></iframe></div>
+  <div class="col"><div class="cap">390 · finance idea</div><iframe id="f4" src="index.html?v=11" width="390" height="900"></iframe></div>
 </div>
 <script>
   function scrollToSel(f, sel, offset) {
@@ -35,7 +35,7 @@
   });
 
   document.getElementById('f2').addEventListener('load', function () {
-    scrollToSel(this, '.cf-result', 150);
+    scrollToSel(this, '.cf-result', 330);
   });
 
   document.getElementById('f3').addEventListener('load', function () {
@@ -46,7 +46,7 @@
       var item = d.querySelector('.item[data-id="preset-home-wish-sander"]');
       if (item) item.open = true;
     } catch (e) {}
-    scrollToSel(this, '.item[data-id="preset-home-wish-sander"]', 8);
+    scrollToSel(this, '.item[data-id="preset-home-wish-sander"]', 340);
   });
 
   document.getElementById('f4').addEventListener('load', function () {
@@ -55,7 +55,7 @@
       var idea = d.getElementById('finIdea');
       if (idea) idea.open = true;
     } catch (e) {}
-    scrollToSel(this, '#finTodo', 60);
+    scrollToSel(this, '#finTodo', 330);
   });
 </script>
 </body>

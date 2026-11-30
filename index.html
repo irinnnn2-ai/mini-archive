@@ -1274,8 +1274,18 @@
   .cf-cat-legend .cl .ko { display: block; font-size: 9px; color: #8a93a0; }
   .cf-cat-legend em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-  .cf-note { margin: 10px 0 0; font-size: 9.5px; line-height: 1.55; color: #98a1ae; word-break: keep-all; }
-  .cf-note .ko { display: block; color: #a3abb7; }
+  .cf-rules { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+  .cf-rules-head { display: flex; align-items: center; gap: 5px; cursor: pointer; list-style: none; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); }
+  .cf-rules-head::-webkit-details-marker { display: none; }
+  .cf-rules-head .ko { letter-spacing: 0; text-transform: none; font-weight: 600; color: #8a93a0; }
+  .cf-rules-chev { margin-left: auto; color: #9aa3b0; font-size: 10px; transition: transform .18s ease; }
+  .cf-rules[open] .cf-rules-chev { transform: rotate(180deg); }
+  .cf-rules-list { display: grid; gap: 6px; margin: 9px 0 0; padding: 0; list-style: none; }
+  .cf-rules-list li { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 6px; row-gap: 1px; font-size: 11px; line-height: 1.45; }
+  .cf-rules-list .r-check { grid-row: 1 / span 2; font-size: 9.5px; line-height: 1.6; }
+  .cf-rules-list .r-en { grid-column: 2; font-weight: 700; color: #4a515c; word-break: keep-all; }
+  .cf-rules-list .r-ko { grid-column: 2; font-size: 10.5px; font-weight: 600; color: #8a93a0; word-break: keep-all; }
+  .cf-rules-list b { font-weight: 800; }
 
   .cashflow .who { margin: 0; }
 
@@ -1856,8 +1866,15 @@
         </ul>
       </details>
 
-      <p class="cf-note">“카드” means billed to a card; “–” means the due date isn't confirmed yet. Shared items (water purifiers, Coupang Wow) sit under whoever's card pays them — Mini's Coway Hyundai Card. Before car, dog, living expenses &amp; savings · Naver Plus Membership (₩43,800/yr) counted only in its billing month.
-        <span class="ko">카드 = 카드 결제분, ‘–’ = 지출예정일 아직 확인 전이에요. 정수기·쿠팡 와우 같은 공통 항목은 결제 카드 기준으로 미니(코웨이 현대카드) 쪽에 넣었어요. 차량 · 반려견 · 생활비 · 저축 차감 전 · 네이버플러스(연 43,800원)는 결제월에만 반영.</span></p>
+      <details class="cf-rules" id="cfRules">
+        <summary class="cf-rules-head">Display Rules <span class="ko">표시 기준</span><span class="cf-rules-chev" aria-hidden="true">▾</span></summary>
+        <ul class="cf-rules-list">
+          <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en"><b>Card</b> = billed to card · <b>–</b> = due date TBD</span><span class="r-ko"><b>카드</b> = 카드 결제분 · <b>–</b> = 지출예정일 확인 전</span></li>
+          <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Shared items follow who pays (purifiers &amp; Wow → Mini)</span><span class="r-ko">공통 항목은 결제 주체 기준 (정수기·와우 → 미니)</span></li>
+          <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Before car, dog, living expenses &amp; savings</span><span class="r-ko">차량 · 반려견 · 생활비 · 저축 차감 전</span></li>
+          <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Naver Plus (₩43,800/yr) counted only in its billing month</span><span class="r-ko">네이버플러스(연 43,800원)는 결제월에만 반영</span></li>
+        </ul>
+      </details>
     </section>
 
     <p class="summary" id="summary"></p>
