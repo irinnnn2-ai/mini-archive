@@ -2229,10 +2229,15 @@
     var parts = textLines(text);
     if (!parts.length) return "";
     if (parts.length === 1) {
-      return '<span class="' + enClass + '" lang="en">' + esc(parts[0]) + "</span>";
+      return '<span class="' + enClass + '" lang="' + langOf(parts[0]) + '">' + esc(parts[0]) + "</span>";
     }
-    return '<span class="' + enClass + '" lang="en">' + esc(parts[0]) + "</span>" +
+    return '<span class="' + enClass + '" lang="' + langOf(parts[0]) + '">' + esc(parts[0]) + "</span>" +
       '<span class="' + koClass + '" lang="ko">' + esc(parts.slice(1).join(" ")) + "</span>";
+  }
+
+  /* 한글만 있는 줄은 lang="ko"로 — 영문 폰트 대신 국문 폰트로 또렷하게 그립니다. */
+  function langOf(text) {
+    return /[\uac00-\ud7a3]/.test(String(text || "")) ? "ko" : "en";
   }
 
   function firstLine(text) {
@@ -2944,7 +2949,7 @@
       '<summary class="item-row">' + check +
         (opts.check ? "" : '<span class="item-dot ' + sm.cls + '" aria-hidden="true"></span>') +
         '<span class="item-main">' +
-          (en ? '<span class="item-en" lang="en">' + esc(en) + "</span>" : "") +
+          (en ? '<span class="item-en" lang="' + langOf(en) + '">' + esc(en) + "</span>" : "") +
           (ko ? '<span class="item-ko" lang="ko">' + esc(ko) + "</span>" : "") +
           meta +
         "</span>" +
