@@ -1134,7 +1134,7 @@
   .cf-total-fixed b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cf-total-fixed .pct { margin-left: 3px; font-weight: 700; color: #8a93a0; }
 
-  /* 둘 합산 가용 현금 — 정돈된 중성 카드 */
+  /* Monthly Balance — 정돈된 중성 카드 */
   .cf-result {
     display: flex;
     flex-wrap: wrap;
@@ -1150,8 +1150,9 @@
   }
 
   .cf-result-text { min-width: 0; }
-  .cf-result-label { margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #33414f; }
-  .cf-result-en { margin: 2px 0 0; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #78818f; }
+  .cf-result-label { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .01em; color: #33414f; }
+  .cf-result-label .pct { margin-left: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: #8a93a0; }
+  .cf-result-ko { margin: 2px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: .01em; color: #98a1ae; }
   .cf-result-val { margin: 0; font-size: clamp(18px, 5vw, 20px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .cf-total-label { margin: 0; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8a93a0; }
@@ -1658,15 +1659,11 @@
           <span class="seg seg--fixed" style="width:37%"></span>
           <span class="seg seg--free" style="width:63%"></span>
         </div>
-        <p class="cf-bar-key">
-          <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 37%<span class="ko">고정비</span></span>
-          <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 63%<span class="ko">가용</span></span>
-        </p>
 
         <div class="cf-result">
           <div class="cf-result-text">
-            <p class="cf-result-label">= 둘 합산 가용 현금</p>
-            <p class="cf-result-en">Combined Available Cash · 63% of household income</p>
+            <p class="cf-result-label">Monthly Balance <span class="pct">· 63%</span></p>
+            <p class="cf-result-ko">부부 월 잔액</p>
           </div>
           <p class="cf-result-val">₩7,270,433</p>
         </div>

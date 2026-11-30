@@ -7,7 +7,7 @@
 <title>mobile preview</title>
 <style>
   body { margin: 0; background: #dfe3e8; font: 12px/1.4 sans-serif; }
-  .row { display: flex; gap: 16px; padding: 14px; align-items: flex-start; }
+  .row { display: flex; gap: 14px; padding: 14px; align-items: flex-start; }
   .col { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
   .cap { padding: 5px 8px; font-weight: 700; color: #333; background: #f1f3f6; }
   iframe { display: block; border: 0; background: #fff; }
@@ -15,18 +15,23 @@
 </head>
 <body>
 <div class="row">
-  <div class="col"><div class="cap">390 · top</div><iframe src="index.html" width="390" height="960"></iframe></div>
-  <div class="col"><div class="cap">390 · morning briefing</div><iframe id="f2" src="index.html" width="390" height="960"></iframe></div>
+  <div class="col"><div class="cap">390 · header + briefing</div><iframe src="index.html" width="390" height="960"></iframe></div>
+  <div class="col"><div class="cap">390 · weather &amp; outfit</div><iframe id="f2" src="index.html" width="390" height="960"></iframe></div>
+  <div class="col"><div class="cap">390 · household balance</div><iframe id="f3" src="index.html" width="390" height="960"></iframe></div>
 </div>
 <script>
-  var f = document.getElementById('f2');
-  f.addEventListener('load', function () {
-    try {
-      var d = f.contentDocument, w = f.contentWindow;
-      var el = d.getElementById('briefingLabel');
-      w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 6);
-    } catch (e) {}
-  });
+  function jump(id, sel, offset) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () {
+      try {
+        var d = f.contentDocument, w = f.contentWindow;
+        var el = d.querySelector(sel);
+        w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - (offset || 6));
+      } catch (e) {}
+    });
+  }
+  jump('f2', '#briefingLabel', 6);
+  jump('f3', '.cf-sum', 40);
 </script>
 </body>
 </html>
