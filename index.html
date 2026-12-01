@@ -2589,11 +2589,12 @@
       var record = meta[preset.id];
       if (record && record.rev >= targetRev) return;
 
-      /* 이번 리비전에서 완료로 확정된 프리셋(예: 결제 통합 완료)은 저장된 항목의 상태도 맞춥니다.
+      /* 이번 리비전에서 완료로 확정된 프리셋(예: 결제 통합 완료)은 저장된 항목의 상태·예정일도 맞춥니다.
          사용자가 직접 고친 상태를 계속 덮어쓰지 않도록 statusOnRev 리비전에서 한 번만 적용합니다. */
       if (preset.statusOnRev && preset.status &&
           (!record || record.rev < preset.statusOnRev)) {
         item.status = preset.status;
+        if (preset.due) item.due = String(preset.due);
         item.updatedAt = Date.now();
         changed = true;
       }
