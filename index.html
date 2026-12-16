@@ -1011,7 +1011,7 @@
 
   .routine-table {
     width: 100%;
-    min-width: 640px;
+    min-width: 720px;
     border-collapse: collapse;
     font-size: 12.5px;
     line-height: 1.5;
@@ -1055,6 +1055,22 @@
 
   .routine-table tbody tr:last-child th,
   .routine-table tbody tr:last-child td { border-bottom: 0; }
+
+  /* 최근 완료(누가·언제) 열 — 날짜와 담당 배지를 한 열에 모아 한눈에 보이게 */
+  .routine-table td.last-done { white-space: nowrap; }
+  .routine-table .last-date { display: block; }
+  .routine-table .last-date .en { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .routine-table .last-date .ko { margin-top: 1px; font-size: 10.5px; color: #9aa3b0; }
+  .routine-table .last-who { display: block; margin-top: 4px; }
+  .routine-table .last-who .who { margin: 0; }
+  .routine-table .last-done--empty .last-date .en { font-size: 12px; font-weight: 600; color: #9aa3b0; letter-spacing: 0; }
+  .routine-table .last-note { display: block; margin-top: 4px; }
+  .routine-table .last-note .en,
+  .routine-table .last-note .ko { margin-top: 0; font-size: 10.5px; line-height: 1.45; color: #9aa3b0; }
+  .routine-table .next-note { display: block; margin-top: 4px; }
+  .routine-table .next-note .en,
+  .routine-table .next-note .ko { margin-top: 0; font-size: 10.5px; line-height: 1.45; color: #9aa3b0; }
+  .routine-table .dash { color: #b3bac4; font-weight: 600; }
 
   .who {
     display: inline-block;
@@ -1863,103 +1879,118 @@
         <span class="routine-meta">14 items · Habi &amp; Mini<span class="ko">14개 항목 · 하비 &amp; 미니</span></span>
       </summary>
       <div class="routine-body">
-        <p class="routine-hint">Usual frequency and recent records. Scroll the table sideways.
-          <span class="ko">평소 실시 주기와 최근 기록이에요. 표는 옆으로 넘겨 볼 수 있어요.</span></p>
+        <p class="routine-hint">Each item shows who did it last and when, then who handles it, usual pace and method. Scroll the table sideways.
+          <span class="ko">항목별로 마지막으로 누가 언제 했는지, 이어서 담당자·평소 주기·방법을 보여 줘요. 표는 옆으로 넘겨 볼 수 있어요.</span></p>
         <div class="routine-scroll">
           <table class="routine-table">
-            <caption class="sr-only">Cleaning routine by area: usual frequency, who does it, method and latest record · 우리 집 청소 항목별 평균 실시 주기, 담당자, 방법과 최근 기록</caption>
+            <caption class="sr-only">Cleaning routine by area: who did it last and when, who handles it, usual pace and method · 우리 집 청소 항목별 마지막으로 완료한 사람과 날짜, 담당자, 평소 주기, 방법</caption>
             <thead>
               <tr>
                 <th scope="col"><span class="en" lang="en">Area / Item</span><span class="ko" lang="ko">구역 · 항목</span></th>
-                <th scope="col"><span class="en" lang="en">Frequency</span><span class="ko" lang="ko">평균 주기</span></th>
-                <th scope="col"><span class="en" lang="en">Who</span><span class="ko" lang="ko">담당</span></th>
-                <th scope="col"><span class="en" lang="en">Method · Recent</span><span class="ko" lang="ko">방법 · 최근 기록</span></th>
+                <th scope="col"><span class="en" lang="en">Last Done</span><span class="ko" lang="ko">최근 완료</span></th>
+                <th scope="col"><span class="en" lang="en">In charge</span><span class="ko" lang="ko">담당</span></th>
+                <th scope="col"><span class="en" lang="en">Usual pace</span><span class="ko" lang="ko">평소 주기</span></th>
+                <th scope="col"><span class="en" lang="en">Method</span><span class="ko" lang="ko">방법</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row"><span class="en" lang="en">Laundry (washing machine)</span><span class="ko" lang="ko">세탁기 돌리기</span></th>
-                <td><span class="en" lang="en">Weekly (Thu)</span><span class="ko" lang="ko">주 1회 (목)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/1 (Tue)</span><span class="ko" lang="ko">12/1(화)</span></span><span class="last-who"><span class="who who--habi">Habi<span class="who-ko">하비</span></span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
-                <td><span class="en" lang="en">Regular routine every Thursday · Last done 12/1 (Tue), Habi</span><span class="ko" lang="ko">매주 목요일 정기 루틴 · 최근 12/1(화) 하비 완료</span></td>
+                <td><span class="en" lang="en">Weekly (Thu)</span><span class="ko" lang="ko">주 1회 (목)</span></td>
+                <td><span class="en" lang="en">Regular routine every Thursday</span><span class="ko" lang="ko">매주 목요일 정기 루틴</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Laundry folding</span><span class="ko" lang="ko">빨래 개기</span></th>
-                <td><span class="en" lang="en">After laundry</span><span class="ko" lang="ko">세탁 후</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/4 (Fri)</span><span class="ko" lang="ko">12/4(금)</span></span><span class="last-who"><span class="who who--mini">Mini<span class="who-ko">미니</span></span></span></td>
                 <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Last done 12/4 (Fri), Mini</span><span class="ko" lang="ko">최근 12/4(금) 미니 완료</span></td>
+                <td><span class="en" lang="en">After laundry</span><span class="ko" lang="ko">세탁 후</span></td>
+                <td><span class="dash">—</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Recycling sorting</span><span class="ko" lang="ko">분리수거</span></th>
-                <td><span class="en" lang="en">Weekly (Thu; Sun if needed)</span><span class="ko" lang="ko">주 1회 (목, 필요 시 일)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/8 (Tue)</span><span class="ko" lang="ko">12/8(화)</span></span><span class="last-who"><span class="who who--habi">Habi<span class="who-ko">하비</span></span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
-                <td><span class="en" lang="en">Weekly on Thu (Sun if needed) · Last done 12/8 (Tue), Habi</span><span class="ko" lang="ko">주 1회 목(필요 시 일) · 최근 12/8(화) 하비 완료</span></td>
+                <td><span class="en" lang="en">Weekly (Thu; Sun if needed)</span><span class="ko" lang="ko">주 1회 (목, 필요 시 일)</span></td>
+                <td><span class="en" lang="en">Weekly on Thu (Sun if needed)</span><span class="ko" lang="ko">주 1회 목(필요 시 일)</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Vacuuming</span><span class="ko" lang="ko">청소기 돌리기</span></th>
-                <td><span class="en" lang="en">Twice a week (Thu · Sun)</span><span class="ko" lang="ko">주 2회 (목·일)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/14 (Mon)</span><span class="ko" lang="ko">12/14(월)</span></span><span class="last-who"><span class="who who--habi">Habi<span class="who-ko">하비</span></span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
-                <td><span class="en" lang="en">Regular routine on Thu &amp; Sun · Last done 12/14 (Mon), Habi</span><span class="ko" lang="ko">목·일 정기 루틴 · 최근 12/14(월) 하비 완료</span></td>
+                <td><span class="en" lang="en">Twice a week (Thu · Sun)</span><span class="ko" lang="ko">주 2회 (목·일)</span></td>
+                <td><span class="en" lang="en">Regular routine on Thu &amp; Sun</span><span class="ko" lang="ko">목·일 정기 루틴</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Mopping</span><span class="ko" lang="ko">물걸레질</span></th>
-                <td><span class="en" lang="en">Weekly (Sun)</span><span class="ko" lang="ko">주 1회 (일)</span></td>
+                <td class="last-done last-done--empty"><span class="last-date"><span class="en" lang="en">Not recorded</span><span class="ko" lang="ko">기록 전</span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
+                <td><span class="en" lang="en">Weekly (Sun)</span><span class="ko" lang="ko">주 1회 (일)</span></td>
                 <td><span class="en" lang="en">Right after vacuuming on Sundays</span><span class="ko" lang="ko">일요일 청소기 직후 실시</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Food waste</span><span class="ko" lang="ko">음식물 쓰레기</span></th>
-                <td><span class="en" lang="en">1–2 times a week (Thu; Sun if needed)</span><span class="ko" lang="ko">주 1~2회 (목·필요 시 일)</span></td>
+                <td class="last-done last-done--empty"><span class="last-date"><span class="en" lang="en">Not recorded</span><span class="ko" lang="ko">기록 전</span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
+                <td><span class="en" lang="en">1–2 times a week (Thu; Sun if needed)</span><span class="ko" lang="ko">주 1~2회 (목·필요 시 일)</span></td>
                 <td><span class="en" lang="en">① Fridge → Minix, ③ take out: Habi / ② move dried bits: Mini</span><span class="ko" lang="ko">① 냉장고→미닉스·③ 배출: 하비 / ② 건조분 옮기기: 미니</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Dog potty tray wash</span><span class="ko" lang="ko">반려견 배변판 세척</span></th>
-                <td><span class="en" lang="en">Every 3 days</span><span class="ko" lang="ko">3일 주기</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/12 (Sat)</span><span class="ko" lang="ko">12/12(토)</span></span><span class="last-who"><span class="who who--mini">Mini<span class="who-ko">미니</span></span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span></td>
-                <td><span class="en" lang="en">Last done 12/12 (Sat), Mini · Next 12/15 (Tue)</span><span class="ko" lang="ko">최근 12/12(토) 미니 완료 · 다음 12/15(화) 예정</span></td>
+                <td><span class="en" lang="en">Every 3 days</span><span class="ko" lang="ko">3일 주기</span><span class="next-note"><span class="en" lang="en">Next 12/15 (Tue)</span><span class="ko" lang="ko">다음 12/15(화)</span></span></td>
+                <td><span class="dash">—</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Sofa cushion lint removal</span><span class="ko" lang="ko">소파 쿠션 보풀 제거</span></th>
-                <td><span class="en" lang="en">As needed</span><span class="ko" lang="ko">비정기 (필요 시)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">11/29 (Sun)</span><span class="ko" lang="ko">11/29(일)</span></span><span class="last-who"><span class="who who--mini">Mini<span class="who-ko">미니</span></span></span></td>
                 <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Using a lint remover · Last done 11/29 (Sun)</span><span class="ko" lang="ko">보풀제거기 사용 · 최근 11/29(일) 완료</span></td>
+                <td><span class="en" lang="en">As needed</span><span class="ko" lang="ko">비정기 (필요 시)</span></td>
+                <td><span class="en" lang="en">Using a lint remover</span><span class="ko" lang="ko">보풀제거기 사용</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Duvet &amp; mattress sheet laundry</span><span class="ko" lang="ko">이불·매트리스 시트 세탁</span></th>
-                <td><span class="en" lang="en">1–2 times a month (as needed)</span><span class="ko" lang="ko">월 1~2회 (비정기)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">11/28 (Sat)</span><span class="ko" lang="ko">11/28(토)</span></span><span class="last-who"><span class="who who--mini">Mini<span class="who-ko">미니</span></span></span></td>
                 <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Last done 11/28 (Sat)</span><span class="ko" lang="ko">최근 11/28(토) 완료</span></td>
+                <td><span class="en" lang="en">1–2 times a month (as needed)</span><span class="ko" lang="ko">월 1~2회 (비정기)</span></td>
+                <td><span class="dash">—</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Pillowcase laundry</span><span class="ko" lang="ko">베개커버 세탁</span></th>
-                <td><span class="en" lang="en">1–2 times a week</span><span class="ko" lang="ko">주 1~2회</span></td>
+                <td class="last-done last-done--empty"><span class="last-date"><span class="en" lang="en">Not recorded</span><span class="ko" lang="ko">기록 전</span></span><span class="last-note"><span class="en" lang="en">Planned for the first weekend of December (12/5–6)</span><span class="ko" lang="ko">12월 첫째 주 주말(12/5~6) 예정</span></span></td>
                 <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Planned for the first weekend of December (12/5–6)</span><span class="ko" lang="ko">12월 첫째 주 주말(12/5~6) 예정</span></td>
+                <td><span class="en" lang="en">1–2 times a week</span><span class="ko" lang="ko">주 1~2회</span></td>
+                <td><span class="dash">—</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Dishwashing</span><span class="ko" lang="ko">설거지</span></th>
-                <td><span class="en" lang="en">Daily (as needed)</span><span class="ko" lang="ko">매일 (수시)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/16 (Wed)</span><span class="ko" lang="ko">12/16(수)</span></span><span class="last-who"><span class="who who--mini">Mini<span class="who-ko">미니</span></span></span></td>
                 <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Last done 12/16 (Wed), Mini</span><span class="ko" lang="ko">최근 12/16(수) 미니 완료</span></td>
+                <td><span class="en" lang="en">Daily (as needed)</span><span class="ko" lang="ko">매일 (수시)</span></td>
+                <td><span class="dash">—</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Bathroom limescale cleaning</span><span class="ko" lang="ko">화장실 물때 청소</span></th>
-                <td><span class="en" lang="en">As needed</span><span class="ko" lang="ko">비정기 (필요 시)</span></td>
+                <td class="last-done"><span class="last-date"><span class="en" lang="en">12/2 (Wed)</span><span class="ko" lang="ko">12/2(수)</span></span><span class="last-who"><span class="who who--mini">Mini<span class="who-ko">미니</span></span></span></td>
                 <td><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Last done 12/2 (Wed), Mini</span><span class="ko" lang="ko">최근 12/2(수) 미니 완료</span></td>
+                <td><span class="en" lang="en">As needed</span><span class="ko" lang="ko">비정기 (필요 시)</span></td>
+                <td><span class="dash">—</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Minix filter replacement</span><span class="ko" lang="ko">미닉스 필터 교체</span></th>
-                <td><span class="en" lang="en">As needed (when due)</span><span class="ko" lang="ko">비정기 (교체 주기 시)</span></td>
+                <td class="last-done last-done--empty"><span class="last-date"><span class="en" lang="en">Not recorded</span><span class="ko" lang="ko">기록 전</span></span><span class="last-note"><span class="en" lang="en">Soon</span><span class="ko" lang="ko">예정</span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Check the replacement cycle, then swap the filter · Soon</span><span class="ko" lang="ko">교체 주기 확인 후 필터 교체 · 예정</span></td>
+                <td><span class="en" lang="en">As needed (when due)</span><span class="ko" lang="ko">비정기 (교체 주기 시)</span></td>
+                <td><span class="en" lang="en">Check the replacement cycle, then swap the filter</span><span class="ko" lang="ko">교체 주기 확인 후 필터 교체</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="en" lang="en">Dryer filter cleaning</span><span class="ko" lang="ko">빨래건조기 필터 청소</span></th>
-                <td><span class="en" lang="en">As needed (regular cleaning)</span><span class="ko" lang="ko">비정기 (수시 청소)</span></td>
+                <td class="last-done last-done--empty"><span class="last-date"><span class="en" lang="en">Not recorded</span><span class="ko" lang="ko">기록 전</span></span><span class="last-note"><span class="en" lang="en">Soon</span><span class="ko" lang="ko">예정</span></span></td>
                 <td><span class="who who--habi">Habi<span class="who-ko">하비</span></span><span class="who who--mini">Mini<span class="who-ko">미니</span></span></td>
-                <td><span class="en" lang="en">Clear the lint filter and heat-exchanger filter · Soon</span><span class="ko" lang="ko">먼지 필터·열교환기 필터 먼지 제거 · 예정</span></td>
+                <td><span class="en" lang="en">As needed (regular cleaning)</span><span class="ko" lang="ko">비정기 (수시 청소)</span></td>
+                <td><span class="en" lang="en">Clear the lint filter and heat-exchanger filter</span><span class="ko" lang="ko">먼지 필터·열교환기 필터 먼지 제거</span></td>
               </tr>
             </tbody>
           </table>
