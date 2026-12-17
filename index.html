@@ -1242,6 +1242,8 @@
   .bk .ko { font-size: 9px; font-weight: 600; opacity: .7; }
 
   .cf-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 8px; }
+  /* 고정비 한 칸만 보여 줄 때 */
+  .cf-figures--solo { grid-template-columns: 1fr; }
 
   .cf-fig { min-height: 40px; padding: 5px 7px 6px; border: 1px solid var(--line); border-radius: 8px; }
   .cf-fig--fixed { background: #fcf4e1; border-color: #eddcbe; }
@@ -1327,7 +1329,7 @@
   .cf-total-fixed b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cf-total-fixed .pct { margin-left: 3px; font-weight: 700; color: #8a93a0; }
 
-  /* Monthly Balance — 정돈된 중성 카드 */
+  /* 합계 — 정돈된 중성 카드 */
   .cf-result {
     display: flex;
     flex-wrap: wrap;
@@ -1360,6 +1362,8 @@
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
+
+  .cf-sum .cf-total:last-child { margin-bottom: 0; }
 
   .cf-cats { margin-top: 12px; }
 
@@ -1640,34 +1644,18 @@
       <header class="cf-head">
         <p class="cf-kicker"><img class="ico3d" src="assets/icons/money-bag.png" alt="" aria-hidden="true" />Monthly Cash Flow · 월 현금흐름</p>
         <h2 class="cf-title" id="cfTitle">December 2026<span class="ko">2026년 12월</span></h2>
-        <p class="cf-sub">Income − fixed costs = available cash<span class="ko">소득 − 고정비 = 가용 현금</span></p>
+        <p class="cf-sub">Fixed costs overview<span class="ko">월 고정비 현황</span></p>
       </header>
 
       <div class="cf-pair">
         <article class="cf-col cf-col--habi">
           <div class="cf-top">
             <p class="cf-name"><svg class="pick" aria-hidden="true"><use href="#pick-habi"></use></svg>Habi <span class="ko">하비</span></p>
-            <p class="cf-income-box">
-              <span class="cf-income-label">Income <span class="ko">소득</span></span>
-              <span class="cf-income">₩7,000,000</span>
-            </p>
           </div>
-          <div class="cf-bar" role="img" aria-label="Habi: fixed costs 19 percent, available cash 81 percent · 하비 고정비 19%, 가용 현금 81%">
-            <span class="seg seg--fixed" style="width:19%"></span>
-            <span class="seg seg--free" style="width:81%"></span>
-          </div>
-          <p class="cf-bar-key">
-            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 19%<span class="ko">고정비</span></span>
-            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 81%<span class="ko">가용</span></span>
-          </p>
-          <div class="cf-figures">
+          <div class="cf-figures cf-figures--solo">
             <div class="cf-fig cf-fig--fixed">
               <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
-              <p class="cf-fig-value">₩1,338,000 <span class="pct">19%</span></p>
-            </div>
-            <div class="cf-fig cf-fig--free">
-              <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
-              <p class="cf-fig-value">₩5,662,000 <span class="pct">81%</span></p>
+              <p class="cf-fig-value">₩1,338,000</p>
             </div>
           </div>
           <table class="cf-table">
@@ -1707,27 +1695,11 @@
         <article class="cf-col cf-col--mini">
           <div class="cf-top">
             <p class="cf-name"><svg class="pick" aria-hidden="true"><use href="#pick-mini"></use></svg>Mini <span class="ko">미니</span></p>
-            <p class="cf-income-box">
-              <span class="cf-income-label">Income <span class="ko">소득</span></span>
-              <span class="cf-income">₩4,571,632</span>
-            </p>
           </div>
-          <div class="cf-bar" role="img" aria-label="Mini: fixed costs 65 percent, available cash 35 percent · 미니 고정비 65%, 가용 현금 35%">
-            <span class="seg seg--fixed" style="width:65%"></span>
-            <span class="seg seg--free" style="width:35%"></span>
-          </div>
-          <p class="cf-bar-key">
-            <span class="bk bk--fixed"><span class="dot" aria-hidden="true"></span>Fixed 65%<span class="ko">고정비</span></span>
-            <span class="bk bk--free"><span class="dot" aria-hidden="true"></span>Cash 35%<span class="ko">가용</span></span>
-          </p>
-          <div class="cf-figures">
+          <div class="cf-figures cf-figures--solo">
             <div class="cf-fig cf-fig--fixed">
               <p class="cf-fig-label">Fixed costs <span class="ko">고정비</span></p>
-              <p class="cf-fig-value">₩2,963,199 <span class="pct">65%</span></p>
-            </div>
-            <div class="cf-fig cf-fig--free">
-              <p class="cf-fig-label">Available cash <span class="ko">가용 현금</span></p>
-              <p class="cf-fig-value">₩1,608,433 <span class="pct">35%</span></p>
+              <p class="cf-fig-value">₩2,963,199</p>
             </div>
           </div>
           <table class="cf-table">
@@ -1820,21 +1792,8 @@
       </div>
 
       <div class="cf-sum">
-        <p class="cf-total-label">Household income <span class="ko">부부 총수입</span></p>
-        <p class="cf-total">₩11,571,632</p>
-        <p class="cf-total-fixed">− Fixed costs 고정비 <b>₩4,301,199</b> <span class="pct">37%</span></p>
-        <div class="cf-bar" role="img" aria-label="Household: fixed costs 37 percent, available cash 63 percent · 부부 합계 고정비 37%, 가용 현금 63%">
-          <span class="seg seg--fixed" style="width:37%"></span>
-          <span class="seg seg--free" style="width:63%"></span>
-        </div>
-
-        <div class="cf-result">
-          <div class="cf-result-text">
-            <p class="cf-result-label">Monthly Balance <span class="pct">· 63%</span></p>
-            <p class="cf-result-ko">부부 월 잔액</p>
-          </div>
-          <p class="cf-result-val">₩7,270,433</p>
-        </div>
+        <p class="cf-total-label">Household Fixed Costs <span class="ko">부부 총 고정비</span></p>
+        <p class="cf-total">₩4,301,199</p>
       </div>
 
       <div class="cf-cats">
@@ -2365,7 +2324,7 @@
       title: "Both mobile & internet bills on the Coway Hyundai Card\n부부 휴대폰·인터넷 코웨이 현대카드 결제 통합 완료 (12/1)",
       category: "Finance",
       status: "완료",
-      memo: "Habi's mobile (₩21,000/mo) and internet (₩30,800/mo) both moved to Mini's Coway Hyundai Card on Dec 1, 2026. Fixed costs now: Habi ₩1,338,000 (19%) · Mini ₩2,963,199 (65%).\n하비 휴대폰(월 2.1만)·인터넷(월 3.08만) 모두 12/1 코웨이 현대카드로 변경 완료 · 고정비 하비 133.8만(19%) · 미니 296.3만(65%)"
+      memo: "Habi's mobile (₩21,000/mo) and internet (₩30,800/mo) both moved to Mini's Coway Hyundai Card on Dec 1, 2026. Fixed costs now: Habi ₩1,338,000 · Mini ₩2,963,199.\n하비 휴대폰(월 2.1만)·인터넷(월 3.08만) 모두 12/1 코웨이 현대카드로 변경 완료 · 고정비 하비 133.8만 · 미니 296.3만"
     },
 
     /* ── Finance · 카드 후보 (Idea) ───────────── */
