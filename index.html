@@ -1762,9 +1762,15 @@
               </tr>
               <tr>
                 <td class="c-date">–</td>
-                <td class="c-item"><span class="i-en">Insurance ×5</span><span class="i-ko">보험 5건 (흥국·DB손해)</span></td>
+                <td class="c-item"><span class="i-en">Insurance ×3</span><span class="i-ko">보험 3건 (흥국2·DB1)</span></td>
                 <td class="c-pay">급여계좌</td>
-                <td class="c-amt"><span>183,609</span></td>
+                <td class="c-amt"><span>163,719</span></td>
+              </tr>
+              <tr>
+                <td class="c-date">카드</td>
+                <td class="c-item"><span class="i-en">DB Insurance ×2</span><span class="i-ko">DB손보 2건 (운전자·순환계)</span></td>
+                <td class="c-pay">코웨이 현대카드</td>
+                <td class="c-amt"><span>19,890</span></td>
               </tr>
               <tr>
                 <td class="c-date">카드</td>
@@ -1858,7 +1864,7 @@
         <ul class="cf-rules-list">
           <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en"><b>Card</b> = billed to card · <b>–</b> = due date TBD</span><span class="r-ko"><b>카드</b> = 카드 결제분 · <b>–</b> = 지출예정일 확인 전</span></li>
           <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Shared items follow who pays (both mobiles, internet, purifiers &amp; Wow → Mini)</span><span class="r-ko">공통 항목은 결제 주체 기준 (부부 휴대폰·인터넷·정수기·와우 → 미니)</span></li>
-          <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Both mobile bills &amp; internet moved to Mini's Coway Hyundai Card (Dec 1) — Habi now pays only with the KB card or his salary account</span><span class="r-ko">부부 휴대폰·인터넷 요금 모두 코웨이 현대카드로 변경 완료(12/1) · 하비 결제수단은 KB카드·급여계좌</span></li>
+          <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Both mobile bills &amp; internet (Dec 1) + Mini's 2 DB Insurance policies (₩19,890, Dec 31) moved to Mini's Coway Hyundai Card · Mini's KB card canceled (Dec 31); Habi's KB card kept</span><span class="r-ko">부부 휴대폰·인터넷(12/1) + 미니 DB손보 2건(19,890원, 12/31) 코웨이 현대카드 결제 전환 · 미니 KB국민카드 해지(12/31) · 하비 KB카드 유지</span></li>
           <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Before car, dog, living expenses &amp; savings</span><span class="r-ko">차량 · 반려견 · 생활비 · 저축 차감 전</span></li>
           <li><span class="r-check" aria-hidden="true">✔️</span><span class="r-en">Naver Plus (₩43,800/yr) counted only in its billing month</span><span class="r-ko">네이버플러스(연 43,800원)는 결제월에만 반영</span></li>
         </ul>
@@ -2313,14 +2319,15 @@
     /* ── Finance · 이번 달 금융 할 일 ─────────── */
     {
       id: "preset-fin-card-kb-toss",
-      rev: 1,
+      rev: 2,
+      statusOnRev: 2,
       kind: "todo",
       who: "mini",
-      due: "12/21",
-      title: "Cancel the KB Kookmin Toss Mobile card\nKB국민 토스모바일 카드 해지",
+      due: "12/31",
+      title: "Cancel the KB Kookmin card (completed 12/31)\nKB국민카드 해지 완료 (12/31)",
       category: "Finance",
-      status: "관심 / 예정",
-      memo: "Due 12/21\n12/21까지 해지"
+      status: "완료",
+      memo: "Mini's KB Kookmin card canceled on Dec 31, 2026. Habi's KB card kept.\n미니 KB국민카드 12/31 해지 완료 · 하비 KB국민카드는 그대로 유지"
     },
     {
       id: "preset-fin-card-lotte",
